@@ -9470,3 +9470,6 @@ msgstr "টিপ: পাশের কার্ট আর উইশলিস্�
 
 msgid "Use on the Cart page only. It shows the products in the cart, quantities and totals. The editor shows a sample cart so you can style it."
 msgstr "শুধু কার্ট পেজে ব্যবহার করুন। এটা কার্টের প্রোডাক্ট, পরিমাণ আর মোট দাম দেখায়। এডিটরে একটা নমুনা কার্ট দেখায়, যাতে ডিজাইন করতে পারেন।"
+
+msgid "Elementor %s is active: 22 widgets are in the \"Kenakata Kit\" category"
+msgstr "Elementor %s চালু আছে: \"Kenakata Kit\" বিভাগে ২২টি উইজেট"

@@ -13,4 +13,5 @@ module.exports = [
 [`ফোনে ৪০px বা তার বেশি রাখুন, যাতে বাটনে সহজে চাপা যায়।`, `On phones keep it 40px or more, so the buttons are easy to tap.`],
 [`টিপ: পাশের কার্ট আর উইশলিস্ট আইকনের সমান সাইজ দিন।`, `Tip: use the same size as the cart and wishlist icons next to it.`],
 [`শুধু কার্ট পেজে ব্যবহার করুন। এটা কার্টের প্রোডাক্ট, পরিমাণ আর মোট দাম দেখায়। এডিটরে একটা নমুনা কার্ট দেখায়, যাতে ডিজাইন করতে পারেন।`, `Use on the Cart page only. It shows the products in the cart, quantities and totals. The editor shows a sample cart so you can style it.`],
+[`Elementor %s চালু আছে: "Kenakata Kit" বিভাগে ২২টি উইজেট`, `Elementor %s is active: 22 widgets are in the "Kenakata Kit" category`],
 ];

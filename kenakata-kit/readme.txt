@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.32.1
+Stable tag: 3.32.2
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -23,13 +23,16 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 * Store dashboard at /dashboard: orders (call / WhatsApp the customer, order history of the number, status, courier & tracking, notes), products (price, stock, pictures, categories, options), blog posts — for a "Store Manager" role that never needs wp-admin. Works on phones.
 
 == Elementor widgets (category "Kenakata Kit") ==
-Products Grid, Products Carousel, Brands, Categories, Buy Now Button, Live Search, Cart Icon, Login / My Account, WhatsApp / Call Button, Delivery Info, Checkout Form, Cart Page, My Account, Order Tracking, Order Confirmation, Add to Cart Form, Product Reviews.
+22 widgets: Products Grid, Products Carousel, Brands, Categories, Add to Cart Form, Buy Now Button, Wishlist Button, Product Reviews, Product Brand, Live Search, Cart Icon, Wishlist Icon, Wishlist Page, Login / My Account, WhatsApp / Call Button, Delivery Info, Free Delivery Bar, Checkout Form, Cart Page, My Account, Order Tracking, Order Confirmation.
 
 == Shortcodes ==
 [kk_products] [kk_brands] [kk_categories] [kk_terms] [kk_live_search] [kk_cart_icon] [kk_account_link] [kk_buy_now] [kk_whatsapp] [kk_delivery_info] [kk_order_tracking] [kk_thank_you] [kk_my_account] [kk_product_brand] [kk_wishlist] [kk_wishlist_link]
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.32.2 =
+* Text: the plugin description, the Status check and the guide now say 22 Elementor widgets (they still said 15); the readme lists all of them.
+
 = 3.32.1 =
 * Fix: after License → "Check for updates now" found a new version, "Update now" could answer "The plugin is at the latest version" until WordPress checked again by itself. A new version the plugin already knows about is now always in WordPress's update list.
 

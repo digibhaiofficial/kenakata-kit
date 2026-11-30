@@ -694,7 +694,7 @@ function kk_render_dashboard() {
 	/* translators: %s: WooCommerce version */
 	$checks[] = array( true, sprintf( __( 'WooCommerce %s is active', 'kenakata-kit' ), defined( 'WC_VERSION' ) ? WC_VERSION : '' ) );
 	/* translators: %s: Elementor version */
-	$checks[] = defined( 'ELEMENTOR_VERSION' ) ? array( true, sprintf( __( 'Elementor %s is active: 15 widgets are in the "Kenakata Kit" category', 'kenakata-kit' ), ELEMENTOR_VERSION ) ) : array( false, __( 'Elementor is not active: use the shortcodes instead of widgets', 'kenakata-kit' ), kk_admin_url( 'shortcodes' ) );
+	$checks[] = defined( 'ELEMENTOR_VERSION' ) ? array( true, sprintf( __( 'Elementor %s is active: 22 widgets are in the "Kenakata Kit" category', 'kenakata-kit' ), ELEMENTOR_VERSION ) ) : array( false, __( 'Elementor is not active: use the shortcodes instead of widgets', 'kenakata-kit' ), kk_admin_url( 'shortcodes' ) );
 	$areas = function_exists( 'kk_area_methods' ) ? kk_area_methods() : array();
 	/* translators: 1: number of delivery areas, 2: their names */
 	$checks[] = $areas ? array( true, sprintf( _n( '%1$d delivery area found (%2$s)', '%1$d delivery areas found (%2$s)', count( $areas ), 'kenakata-kit' ), count( $areas ), implode( ', ', wp_list_pluck( $areas, 'title' ) ) ) ) : array( false, __( 'No shipping methods enabled: add "Inside Dhaka" / "Outside Dhaka" in WooCommerce → Settings → Shipping', 'kenakata-kit' ), admin_url( 'admin.php?page=wc-settings&tab=shipping' ) );

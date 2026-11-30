@@ -16,7 +16,9 @@ kenakata-kit/                    the plugin (this folder is what goes into the z
 ├─ assets/                       name.css / name.js (readable) + name.min.* (made by dev/minify.sh; served by default).
 │                                kenakata-kit.css = core; -checkout/-account/-order/-product = per page type;
 │                                -wishlist/-search/-popup/-bbar/-sticky/-readmore = only when that feature is on;
-│                                -carousel/-terms = only on pages that draw a slider / brand-category cards
+│                                -carousel/-terms = only on pages that draw a slider / brand-category cards;
+│                                -lists = only where a product list shows page numbers / sorting / Load more;
+│                                Elementor editor preview loads every part (widgets are re-drawn by AJAX there)
 ├─ templates/                    WooCommerce template overrides used by the kit
 ├─ languages/                    kenakata-kit-bn_BD.po / .mo (built from dev/i18n)
 ├─ docs/index.html               the shop owner's Bengali user guide (opened from the Help tab)

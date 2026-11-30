@@ -126,7 +126,7 @@ function kk_feature_css_parts( $all = false ) {
  */
 function kk_need_css( $part ) {
 	static $sent = array();
-	$parts = array_merge( array( 'checkout', 'account', 'order', 'product', 'carousel', 'terms' ), array_keys( kk_feature_css_parts( true ) ) );
+	$parts = array_merge( array( 'checkout', 'account', 'order', 'product', 'carousel', 'terms', 'lists' ), array_keys( kk_feature_css_parts( true ) ) );
 	if ( ! in_array( $part, $parts, true ) || isset( $sent[ $part ] ) ) {
 		return '';
 	}
@@ -175,9 +175,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		kk_need_css( 'product' );
 	}
-	// Elementor editor / preview: widgets are drawn and re-drawn by AJAX, so every component style is there from the start.
+	// Elementor editor / preview: widgets are drawn and re-drawn by AJAX (where a widget cannot add a style file itself),
+	// so every page and component style is there from the start (Checkout, Cart, My Account, Order pages too).
 	if ( function_exists( 'kk_is_editor' ) && kk_is_editor() ) {
-		foreach ( array( 'carousel', 'terms', 'product' ) as $part ) {
+		foreach ( array( 'carousel', 'terms', 'lists', 'product', 'checkout', 'account', 'order' ) as $part ) {
 			kk_need_css( $part );
 		}
 	}
@@ -203,7 +204,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	// "Strong styles" come last, as before 3.13 (after the page-only styles too).
 	if ( kk_opt( 'compat_strong' ) ) {
 		$deps = array( 'kenakata-kit' );
-		foreach ( array_merge( array( 'checkout', 'account', 'order', 'product', 'carousel', 'terms' ), array_keys( kk_feature_css_parts( true ) ) ) as $part ) {
+		foreach ( array_merge( array( 'checkout', 'account', 'order', 'product', 'carousel', 'terms', 'lists' ), array_keys( kk_feature_css_parts( true ) ) ) as $part ) {
 			if ( wp_style_is( 'kenakata-kit-' . $part, 'enqueued' ) ) {
 				$deps[] = 'kenakata-kit-' . $part;
 			}

@@ -272,12 +272,14 @@ B_OFF=$(kkbytes /tmp/home_off); B_ON=$(kkbytes /tmp/home_on)
 echo "    home page plugin CSS+JS: $B_OFF bytes (features off), $B_ON bytes (all on)"
 check "speed budget: home page with default features <= 70 KB of plugin CSS+JS" '[ "$B_OFF" -gt 0 ] && [ "$B_OFF" -le 71680 ]'
 check "speed budget: home page with every feature on <= 110 KB of plugin CSS+JS" '[ "$B_ON" -le 112640 ]'
-check "speed budget: core stylesheet <= 40 KB minified" '[ "$(wc -c < "$WP/wp-content/plugins/kenakata-kit/assets/kenakata-kit.min.css")" -le 40960 ]'
+check "speed budget: core stylesheet <= 33 KB minified" '[ "$(wc -c < "$WP/wp-content/plugins/kenakata-kit/assets/kenakata-kit.min.css")" -le 33792 ]'
 CARP=$(wpc post create --post_type=page --post_status=publish --post_title="Carousel test" --post_content='[kk_products source="latest" limit="6" layout="carousel"]' --porcelain)
 BRP=$(wpc post create --post_type=page --post_status=publish --post_title="Categories test" --post_content='[kk_categories hide_empty="no"]' --porcelain)
 check "3.30: slider styles only where a carousel is shown" '! grep -q "kenakata-kit-carousel-css" /tmp/home_off && curl -sL "$URL/?page_id=$CARP" | grep -q "kenakata-kit-carousel-css"'
 check "3.30: brand/category card styles only where cards are shown" '! grep -q "kenakata-kit-terms-css" /tmp/home_off && curl -sL "$URL/?page_id=$BRP" | grep -q "kenakata-kit-terms-css"'
 check "3.30: carousel page draws the slider" 'curl -sL "$URL/?page_id=$CARP" | grep -q "kk-slider__track"'
+PGP=$(wpc post create --post_type=page --post_status=publish --post_title="Paged list" --post_content='[kk_products source="latest" limit="1" pagination="numbers"]' --porcelain)
+check "3.31: page-number styles only where a product list has page numbers" '! grep -q "kenakata-kit-lists-css" /tmp/home_off && curl -sL "$URL/?page_id=$PGP" | grep -q "kenakata-kit-lists-css" && curl -sL "$URL/?page_id=$PGP" | grep -q "kk-pagination"'
 LMS=$(for i in 1 2 3; do curl -s -o /dev/null -w "%{time_total}\n" "$URL/"; done | sort -n | head -1)
 echo "    home page time (fastest of 3): ${LMS}s"
 wpc eval '$s = (array) get_option( "kk_settings", array() ); foreach ( json_decode( file_get_contents( "/tmp/kkfeat" ), true ) ?: array() as $k => $v ) { $s[ $k ] = $v; } kk_update_settings( $s );' >/dev/null
@@ -567,6 +569,19 @@ if command -v node >/dev/null 2>&1; then
 	PASSES=$((PASSES+EP)); FAILS=$((FAILS+EF))
 else
 	echo "  (node not found: browser test skipped)"
+fi
+echo "== Elementor widgets without Elementor (dev/elementor-test)"
+if command -v node >/dev/null 2>&1 && [ -x /usr/bin/google-chrome ] && node -e 'process.exit(typeof WebSocket==="function"?0:1)'; then
+	ET="$(dirname "$0")/../elementor-test"
+	mkdir -p "$WP/wp-content/mu-plugins/kkew"
+	cp "$ET/kk-elementor-stub.php" "$WP/wp-content/mu-plugins/" && cp "$ET/page.php" "$ET/kit73.css" "$WP/wp-content/mu-plugins/kkew/"
+	for W in 1280 390; do node "$ET/measure.js" "$URL/?kkew=all&ed=1&kit=1" /tmp/kkew-ci "$W" ci > /dev/null 2>&1; done
+	check "all 23 widgets draw something in the editor preview (desktop and phone)" 'node -e '"'"'for (const w of [1280,390]) { const d=require("/tmp/kkew-ci/ci-"+w+".json"); if (d.cases.length!==23 || d.cases.some(c=>c.h<4)) process.exit(1); }'"'"''
+	check "no widget makes a phone screen scroll sideways (390 px, theme with pill buttons)" 'node -e '"'"'const d=require("/tmp/kkew-ci/ci-390.json"); process.exit(d.docW<=390?0:1)'"'"''
+	check "no JavaScript errors on the widget page" 'node -e '"'"'for (const w of [1280,390]) { const d=require("/tmp/kkew-ci/ci-"+w+".json"); if (d.errors.some(e=>!/favicon/.test(e))) process.exit(1); }'"'"''
+	rm -rf "$WP/wp-content/mu-plugins/kk-elementor-stub.php" "$WP/wp-content/mu-plugins/kkew"
+else
+	echo "  (node 22 or Chrome not found: widget test skipped)"
 fi
 echo "== Deactivate / activate / uninstall"
 wpc plugin deactivate kenakata-kit >/dev/null

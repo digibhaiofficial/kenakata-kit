@@ -264,7 +264,7 @@ function kk_render_products( array $a ) {
 		ob_start();
 		woocommerce_result_count();
 		woocommerce_catalog_ordering();
-		$out .= '<div class="kk-products-toolbar">' . ob_get_clean() . '</div>';
+		$out .= kk_need_css( 'lists' ) . '<div class="kk-products-toolbar">' . ob_get_clean() . '</div>';
 	}
 
 	if ( '' !== $items && '' !== trim( (string) $a['title'] ) ) {
@@ -292,7 +292,7 @@ function kk_render_products( array $a ) {
 		if ( 'loadmore' === $mode ) {
 			if ( $paged < $total ) {
 				$next = str_replace( '%#%', $paged + 1, $base );
-				$out .= '<div class="kk-loadmore"><a class="kk-loadmore__btn" href="' . esc_url( $next ) . '" data-kk-more rel="nofollow">' . esc_html( $a['load_more_text'] ? $a['load_more_text'] : __( 'Load more', 'kenakata-kit' ) ) . '</a></div>';
+				$out .= kk_need_css( 'lists' ) . '<div class="kk-loadmore"><a class="kk-loadmore__btn" href="' . esc_url( $next ) . '" data-kk-more rel="nofollow">' . esc_html( $a['load_more_text'] ? $a['load_more_text'] : __( 'Load more', 'kenakata-kit' ) ) . '</a></div>';
 			}
 		} else {
 			$links = paginate_links( array(
@@ -306,7 +306,7 @@ function kk_render_products( array $a ) {
 				'end_size'  => 1,
 				'mid_size'  => 1,
 			) );
-			$out .= '<nav class="kk-pagination"' . ( 'ajax' === $mode ? ' data-kk-ajax="1"' : '' ) . ' aria-label="' . esc_attr__( 'Product pages', 'kenakata-kit' ) . '">' . $links . '</nav>';
+			$out .= kk_need_css( 'lists' ) . '<nav class="kk-pagination"' . ( 'ajax' === $mode ? ' data-kk-ajax="1"' : '' ) . ' aria-label="' . esc_attr__( 'Product pages', 'kenakata-kit' ) . '">' . $links . '</nav>';
 		}
 	}
 	if ( ! $main ) {

@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.31.0
+Stable tag: 3.32.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,12 @@ Products Grid, Products Carousel, Brands, Categories, Buy Now Button, Live Searc
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.32.0 =
+* Fix: in the Elementor editor the Checkout, Cart Page, My Account, Order Confirmation and Order Tracking widgets showed without their design (their styles were not loaded in the editor preview since 3.29). Visitors were not affected.
+* Plugin buttons (order tracking, login popup and others) keep their size and shape when the theme or Elementor Kit styles every button (pill shape, large padding). Checked on all shop pages with a real Elementor Kit.
+* Faster pages: the main stylesheet is smaller again (36 KB → 31 KB minified). Page numbers, sorting and "Load more" styles load only where a product list shows them; the "Add to Cart Form" widget, product brand and stock-dot styles load with the product page styles. Screenshots before and after are identical.
+* Tests: all 23 Elementor widgets are now drawn and measured in every automatic test run (desktop and phone, with a theme that styles every button); new size budget for the main stylesheet (33 KB).
+
 = 3.31.0 =
 * Elementor widgets reviewed on computer, tablet and phone, also with a theme that styles every button (an Elementor Kit). Fixes:
 * Product cards: the ♡ button no longer picks up the theme's button border; prices of variable products ("৳300 – ৳450") are bold like the other prices.

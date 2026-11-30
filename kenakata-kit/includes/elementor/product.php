@@ -237,7 +237,7 @@ class KK_EW_Add_To_Cart extends KK_EW_Product_Base {
 		if ( 'yes' !== ( $s['show_buy'] ?? '' ) ) {
 			$cls[] = 'kk-atc--no-buy';
 		}
-		echo '<div class="' . esc_attr( implode( ' ', $cls ) ) . '">';
+		echo kk_need_css( 'product' ) . '<div class="' . esc_attr( implode( ' ', $cls ) ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- our own <link>; classes escaped
 		$GLOBALS['kk_wl_single_force'] = in_array( $s['show_wishlist'] ?? '', array( 'yes', 'no' ), true ) ? $s['show_wishlist'] : '';
 		woocommerce_template_single_add_to_cart();
 		$GLOBALS['kk_wl_single_force'] = '';

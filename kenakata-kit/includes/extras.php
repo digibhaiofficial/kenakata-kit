@@ -301,7 +301,7 @@ function kk_product_brand_html( $product, $a = array() ) {
 			? '<a class="kk-brand__item" href="' . esc_url( $link ) . '">' . $inner . '</a>'
 			: '<span class="kk-brand__item">' . $inner . '</span>';
 	}
-	return '<div class="kk-brand">' . ( '' !== trim( (string) $a['label'] ) ? '<span class="kk-brand__label">' . esc_html( $a['label'] ) . '</span>' : '' ) . '<span class="kk-brand__list">' . $items . '</span></div>';
+	return kk_need_css( 'product' ) . '<div class="kk-brand">' . ( '' !== trim( (string) $a['label'] ) ? '<span class="kk-brand__label">' . esc_html( $a['label'] ) . '</span>' : '' ) . '<span class="kk-brand__list">' . $items . '</span></div>';
 }
 add_shortcode( 'kk_product_brand', function ( $atts ) {
 	$a = shortcode_atts( array( 'label' => __( 'Brand:', 'kenakata-kit' ), 'logo' => 'yes', 'name' => 'yes', 'link' => 'yes', 'fallback' => 'letter', 'id' => 0 ), $atts, 'kk_product_brand' );

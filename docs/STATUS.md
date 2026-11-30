@@ -1,6 +1,6 @@
 # Kenakata Kit — project status (read this first)
 
-Last updated: 30 Nov 2026 · current version **3.31.0** (Elementor widget review and fixes, see `kenakata-kit/readme.txt`).
+Last updated: 30 Nov 2026 · current version **3.32.0** (editor styles fix, theme-proof buttons, smaller main stylesheet, see `kenakata-kit/readme.txt`).
 Owner: DigiBhai.com (talks Bengali; is not a programmer). Kenakata Kit is a stand-alone product sold to any
 Bangladeshi WooCommerce shop; it belongs to no particular website. Docs index: `README.md` in this folder.
 
@@ -37,9 +37,9 @@ every version: `kenakata-kit/readme.txt`.
 
 ## 3. How work is done
 - Code rules, tests and the release steps: `../CLAUDE.md` (also valid for other AI agents; `../AGENTS.md` points there).
-- Tests (all pass on 3.31.0, 30 Nov 2026): `node dev/lint.js` → 0 errors ·
+- Tests (all pass on 3.32.0, 30 Nov 2026): `node dev/lint.js` → 0 errors ·
   `dev/ci/smoke.sh` on real WordPress + WooCommerce (SQLite), including the shop browser test `dev/e2e-shop.js` and a
-  size budget → 220 passed, 0 failed · `node dev/e2e-dashboard.js` → 70 passed, 0 failed (it can fail a few checks when run right after the smoke test on a busy machine: run it again) · Elementor widgets without Elementor: `dev/elementor-test/` (README there; report `docs/reports/ELEMENTOR-WIDGETS-TEST-2026-11-30.md`). GitHub runs lint + smoke on PHP 7.4 and 8.3 on every push.
+  size budget → 224 passed, 0 failed (includes all 23 Elementor widgets drawn without Elementor) · `node dev/e2e-dashboard.js` → 70 passed, 0 failed (it can fail a few checks when run right after the smoke test on a busy machine: run it again) · Elementor widgets without Elementor: `dev/elementor-test/` (README there; report `docs/reports/ELEMENTOR-WIDGETS-TEST-2026-11-30.md`). GitHub runs lint + smoke on PHP 7.4 and 8.3 on every push.
 - Release = commit + tag → push (by the AI directly when the Claude GitHub App is installed, otherwise the owner
   double-clicks `D:\kenakata-kit\PUSH-TO-GITHUB.bat`) → GitHub builds and signs the zip → shops see "Update
   available" (checked every 6 h, or License → "Check for updates now" (or Dashboard → Updates → Check again)). Details: `RELEASE-AND-UPDATES.md`.
@@ -65,10 +65,15 @@ card styles only where shown; screenshots identical to before); browser tests fo
 wishlist, side cart, search, login popup, Q&A, reviews and phone layout; size budget in the tests; Bengali checked
 (2,311 texts, none missing); "could not be reactivated" explained in the Updates box; plain-permalink address fix.
 Still open (small improvements, no new features):
-1. The main stylesheet (37 KB) is still above the old 15 KB goal: what is left is product cards, product lists,
-   Buy Now, WhatsApp/delivery, side cart and variation buttons — on almost every shop page.
-2. Browser tests do not yet cover Elementor widgets inside the Elementor editor.
-3. Store dashboard cannot yet create orders, refunds or coupons (counts as a new feature: discuss first).
+1. Main stylesheet 31 KB (goal was 15 KB): what is left (product cards, side cart, variation buttons, free-delivery
+   bar, form fields) is used on almost every shop page; splitting more saves little and risks unstyled parts in
+   AJAX-loaded content (quick views, side cart). The main script (36 KB, 11 KB compressed) is deferred; splitting it
+   needs a shared-helper refactor — judged not worth the risk now.
+2. Elementor panel: the "Kenakata Kit" category is listed last; Elementor has no public API to move it (search
+   "kenakata" finds every widget).
+3. Cart page "Proceed to checkout" button follows the theme/WooCommerce colour, not the plugin's primary colour —
+   owner to decide.
+4. Store dashboard cannot yet create orders, refunds or coupons (counts as a new feature: discuss first).
 
 ## 7. Roadmap (not started — discuss with the owner before building)
 - Marketing: Meta Pixel + Conversions API, GA4, GTM, TikTok; one light product feed for Google and Facebook

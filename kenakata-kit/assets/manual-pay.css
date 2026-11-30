@@ -22,3 +22,5 @@
 .kk-mp__shot-state{display:block;margin-top:4px;font-size:13px}
 .kk-mp__shot-state.is-ok{color:#0a7d33}.kk-mp__shot-state.is-bad{color:#b32d2e}
 .kk-mp-thanks{padding:12px 14px;border-radius:8px;background:#fff7e0;border:1px solid #f0d58a}
+/* Touch screens (3.32.3): "Copy" (wallet number) is easier to tap. */
+@media (pointer: coarse), (max-width: 767px) { .kk-mp__copy { min-height: 36px !important; padding: 6px 14px !important; font-size: 13px !important; } }

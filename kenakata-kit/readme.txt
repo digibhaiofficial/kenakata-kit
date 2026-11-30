@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.32.2
+Stable tag: 3.32.3
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,9 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.32.3 =
+* Phones: bigger tap areas (they look the same) for the cart's "×" remove link, the brand link on product pages and "Clear" under the variation buttons; the "Copy" button next to a bKash/Nagad number at checkout is taller. Found by checking every shop page of three live shops on a phone screen.
+
 = 3.32.2 =
 * Text: the plugin description, the Status check and the guide now say 22 Elementor widgets (they still said 15); the readme lists all of them.
 

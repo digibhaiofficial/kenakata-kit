@@ -67,3 +67,8 @@
 	.kk-delivery-area .woocommerce-input-wrapper { grid-template-columns: 1fr; }
 	.woocommerce-billing-fields, #order_review { padding: 16px; }
 }
+/* Touch screens (3.32.3): the cart's small "×" (remove) link gets a 40 px tap area; it looks the same. */
+@media (pointer: coarse), (max-width: 767px) {
+	.woocommerce-cart table.cart a.remove { position: relative; }
+	.woocommerce-cart table.cart a.remove::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 40px); height: max(100%, 40px); transform: translate(-50%, -50%); }
+}

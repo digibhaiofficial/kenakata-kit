@@ -538,6 +538,7 @@ form.kk-sw-form table.variations th.label label, form.kk-sw-form table.variation
 .kk-swatch-current { margin-left: 6px; font-weight: 400; color: var(--kk-muted); }
 .kk-swatch-current:not(:empty)::before { content: ': '; margin-left: -6px; }
 form.kk-sw-form .reset_variations { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--kk-muted); }
+@media (pointer: coarse), (max-width: 767px) { form.kk-sw-form .reset_variations { padding: 10px 12px; margin: 0 0 0 -12px; } } /* 40 px tap height for "Clear" on phones */
 form.kk-sw-form.kk-sw-noclear .reset_variations { display: none !important; }
 form.kk-sw-form .woocommerce-variation-price .price { font-size: 20px; font-weight: 700; color: var(--kk-price, var(--kk-text)); }
 

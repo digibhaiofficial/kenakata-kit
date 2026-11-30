@@ -222,3 +222,8 @@ a.kk-brand__item:hover .kk-brand__name { text-decoration: underline; text-underl
 	.kk-atc .single_add_to_cart_button, .kk-atc .kk-buy-now--single { flex-basis: calc(50% - var(--kk-atc-gap)); padding: 0 12px; }
 	.kk-atc--stack-mobile .single_add_to_cart_button, .kk-atc--stack-mobile .kk-buy-now--single { flex-basis: 100%; }
 }
+/* Touch screens (3.32.3): a 40 px tap area around the brand link; it looks the same. */
+@media (pointer: coarse), (max-width: 767px) {
+	.kk-brand__item { position: relative; }
+	.kk-brand__item::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 40px); height: max(100%, 40px); transform: translate(-50%, -50%); }
+}

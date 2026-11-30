@@ -1,6 +1,6 @@
 # Kenakata Kit — project status (read this first)
 
-Last updated: 30 Nov 2026 · current version **3.32.2** (widget count text; 3.32.1: update-list fix; 3.32.0: editor styles fix, theme-proof buttons, smaller main stylesheet, see `kenakata-kit/readme.txt`).
+Last updated: 30 Nov 2026 · current version **3.32.3** (phone tap areas; 3.32.2: widget count text; 3.32.1: update-list fix; 3.32.0: editor styles fix, theme-proof buttons, smaller main stylesheet, see `kenakata-kit/readme.txt`).
 Owner: DigiBhai.com (talks Bengali; is not a programmer). Kenakata Kit is a stand-alone product sold to any
 Bangladeshi WooCommerce shop; it belongs to no particular website. Docs index: `README.md` in this folder.
 
@@ -37,7 +37,7 @@ every version: `kenakata-kit/readme.txt`.
 
 ## 3. How work is done
 - Code rules, tests and the release steps: `../CLAUDE.md` (also valid for other AI agents; `../AGENTS.md` points there).
-- Tests (all pass on 3.32.2, 30 Nov 2026): `node dev/lint.js` → 0 errors ·
+- Tests (all pass on 3.32.3, 30 Nov 2026): `node dev/lint.js` → 0 errors ·
   `dev/ci/smoke.sh` on real WordPress + WooCommerce (SQLite), including the shop browser test `dev/e2e-shop.js` and a
   size budget → 225 passed, 0 failed (includes all 23 Elementor widgets drawn without Elementor) · `node dev/e2e-dashboard.js` → 70 passed, 0 failed (it can fail a few checks when run right after the smoke test on a busy machine: run it again) · Elementor widgets without Elementor: `dev/elementor-test/` (README there; report `docs/reports/ELEMENTOR-WIDGETS-TEST-2026-11-30.md`). GitHub runs lint + smoke on PHP 7.4 and 8.3 on every push.
 - Release = commit + tag → push (by the AI directly when the Claude GitHub App is installed, otherwise the owner

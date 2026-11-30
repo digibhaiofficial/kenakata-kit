@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.32.5
+Stable tag: 3.32.6
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,9 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.32.6 =
+* Phones: the bottom navigation bar no longer jumps into place while the page loads. Its position is now part of the small inline style, so a speed plugin that loads the bar's stylesheet late (LiteSpeed critical CSS / unused-CSS modes, for example) no longer causes a big layout shift (CLS) in PageSpeed.
+
 = 3.32.5 =
 * Faster pages: product-card pictures now tell the browser how wide a card is on each screen (from the column settings), so it downloads a smaller image file when one exists.
 * The first product card gets "high priority" loading only on shop, category, brand and product-search pages, where the product grid is the main content. On other pages (for example a home page with a big banner) it no longer takes bandwidth from the banner, which is usually the most important picture. Developers can change this with the kk_card_fetchpriority filter.

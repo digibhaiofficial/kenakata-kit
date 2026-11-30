@@ -267,6 +267,7 @@ check "features off: none of their styles load" '! grep -qE "kenakata-kit-(wishl
 kkset '{"wl_enable":1,"search_enable":1,"popup_enable":1,"mnav_enable":1,"sticky_enable":1,"rm_enable":1}'
 curl -s "$URL/" > /tmp/home_on
 check "features on: their styles load on the home page" 'for p in wishlist search popup bbar readmore; do grep -q "kenakata-kit-$p-css" /tmp/home_on || exit 1; done; ! grep -q "kenakata-kit-sticky-css" /tmp/home_on'
+check "bottom bar: its fixed position is in the inline CSS (no layout shift when its stylesheet loads late)" 'grep -q "\.kk-bbar{position:fixed" /tmp/home_on'
 check "sticky bar styles only on product pages" 'curl -sL "$URL/?p=$PID" | grep -q "kenakata-kit-sticky-css"'
 check "settings screen loads every feature style for its previews" 'curl -s -b "$JAR" "$URL/wp-admin/admin.php?page=kenakata-kit" | grep -q "kenakata-kit-wishlist-css"'
 # Speed budget: total size of the plugin's CSS + JS files a page loads (minified files on disk).

@@ -221,6 +221,9 @@ function kk_bbar_css() {
 	}
 	$css .= '}';
 	// Shown only below the breakpoint; the spacer keeps page content above the bar.
+	// The bar's place on screen is repeated here (3.32.6): when a speed plugin loads the bar's stylesheet late (critical /
+	// unused-CSS modes), the bar would first appear at the end of the page and then jump down: a big layout shift (CLS).
+	$css .= '.kk-bbar{position:fixed;left:0;right:0;bottom:0;z-index:9994;height:calc(var(--kk-bbar-h) + env(safe-area-inset-bottom))}.kk-bbar--floating{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:var(--kk-bbar-h)}';
 	$css .= '@media (max-width:' . $bp . 'px){.kk-bbar{display:flex}.kk-bbar-spacer{display:block}body.kk-has-bbar .kk-float{bottom:calc(var(--kk-float-offset,20px) + var(--kk-bbar-h) + env(safe-area-inset-bottom))}}';
 	return $css;
 }

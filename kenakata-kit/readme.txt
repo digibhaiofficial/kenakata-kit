@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.30.0
+Stable tag: 3.31.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,17 @@ Products Grid, Products Carousel, Brands, Categories, Buy Now Button, Live Searc
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.31.0 =
+* Elementor widgets reviewed on computer, tablet and phone, also with a theme that styles every button (an Elementor Kit). Fixes:
+* Product cards: the ♡ button no longer picks up the theme's button border; prices of variable products ("৳300 – ৳450") are bold like the other prices.
+* "Wishlist Button" widget keeps its own look when the theme styles all buttons (its Style tab still decides).
+* Phones: the cart, wishlist and account icons in the header get a 40 px tap area (they look the same); the rating stars in the review form are bigger.
+* Checkout on phones and tablets: space above "Your order".
+* Empty brand / category lists show the same grey box as an empty product list.
+* Editor previews now look like the live page: My Account (styles were missing), Checkout (price column, area labels), and new samples for Cart Page, Order Confirmation, Order Tracking results and Wishlist Page, so every Style setting can be seen while designing. Buy Now shows a sample product, Product Reviews prefers a product that has reviews, and empty brand / category widgets explain why they are empty.
+* Login / My Account widget: icon size, icon colour and icon spacing controls.
+* Small: card button height tip ("40 px or more on phones"); "Order on WhatsApp", the empty-products text and the WhatsApp message example are translatable (Bengali added).
+
 = 3.30.0 =
 * Faster pages: the main shop stylesheet is smaller again (44 KB → 37 KB minified; 61 KB in 3.28). Slider (carousel) styles load only on pages with a carousel, brand / category card styles only where those cards are shown; in the Elementor editor everything is loaded. Checked with screenshots: shop, product, carousel and category pages look exactly as before, on computer and phone.
 * "Recently viewed" shown as a carousel gets its slider styles even though its products arrive after the page.

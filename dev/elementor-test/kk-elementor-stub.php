@@ -6,6 +6,7 @@
 namespace Elementor;
 if ( empty( $_GET['kkew'] ) ) { return; }
 define( 'ELEMENTOR_VERSION', '3.30.0' );
+if ( ! empty( $_GET['bn'] ) ) { \add_filter( 'locale', function () { return 'bn_BD'; } ); } // Bengali test
 class Controls_Manager {
 	const TAB_CONTENT='content'; const TAB_STYLE='style'; const TAB_ADVANCED='advanced';
 	const CHOOSE='choose'; const COLOR='color'; const DIMENSIONS='dimensions'; const HIDDEN='hidden'; const ICONS='icons';

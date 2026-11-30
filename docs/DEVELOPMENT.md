@@ -42,8 +42,9 @@ The binding rules and exact commands are in [../CLAUDE.md](../CLAUDE.md). This p
 | `node dev/lint.js` | syntax of every PHP and JS file | 0 errors |
 | `node dev/calls.js includes/<file>.php` | lists external functions used, to confirm they exist | review the list |
 | `node dev/e2e-dashboard.js - <outDir>` | clicks through the store dashboard in headless Chrome | 70 passed, 0 failed |
+| `node dev/elementor-test/measure.js <url> <dir> <width> <label>` | all 23 Elementor widgets rendered without Elementor (stand-in in `dev/elementor-test/`), measured at a width: overflow, tap sizes, tiny text, JS errors, full-page screenshot | no overflow at 1280 / 768 / 390 |
 | `node dev/shots-dashboard.js <outDir> bn` | screenshots of every dashboard screen (look at them) | — |
-| `bash dev/ci/smoke.sh` | installs WordPress + WooCommerce + the plugin and tests shop pages, checkout, guards, settings, license, courier list, feature styles, size budget, uninstall, PHP log; runs `dev/e2e-shop.js` in headless Chrome (cards, wishlist, side cart, search, login popup, Q&A, reviews, phone layout) | 220 passed, 0 failed (3.30.0) |
+| `bash dev/ci/smoke.sh` | installs WordPress + WooCommerce + the plugin and tests shop pages, checkout, guards, settings, license, courier list, feature styles, size budget, uninstall, PHP log; runs `dev/e2e-shop.js` in headless Chrome (cards, wishlist, side cart, search, login popup, Q&A, reviews, phone layout) | 220 passed, 0 failed (3.31.0) |
 GitHub Actions: `check.yml` (lint, minified files), `wp-test.yml` (smoke test on PHP 7.4 and 8.3) on every push.
 
 ## Useful facts

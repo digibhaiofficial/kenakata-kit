@@ -6,7 +6,7 @@ $over = ! empty( $_GET['set'] ) ? json_decode( wp_unslash( $_GET['set'] ), true 
 $blocks = array(); $css = '';
 foreach ( $names as $n ) {
 	if ( empty( $m->w[ $n ] ) ) { $blocks[] = '<p class="kkew-missing">MISSING ' . esc_html( $n ) . '</p>'; continue; }
-	$cls = get_class( $m->w[ $n ] ); $w = new $cls(); $w->kk_overrides = is_array( $over ) ? $over : array();
+	$cls = get_class( $m->w[ $n ] ); $w = new $cls(); $w->kk_overrides = is_array( $over ) ? $over : array(); foreach ( $w->get_script_depends() as $h ) { wp_enqueue_script( $h ); } foreach ( $w->get_style_depends() as $h ) { wp_enqueue_style( $h ); }
 	$html = $w->kk_html(); $css .= $w->kk_css();
 	$blocks[] = '<section class="kkew-case" data-case="' . esc_attr( $n ) . '"><h6 class="kkew-label">' . esc_html( $n ) . '</h6>' . $html . '</section>';
 }

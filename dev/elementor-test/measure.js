@@ -22,7 +22,7 @@ for(const c of document.querySelectorAll('.kkew-case')){const wid=c.querySelecto
   if(!clipped && (b.right>vw+1 || b.left< -1)) {const k='overflow '+tag; if(!seen.has(k)){seen.add(k); o.issues.push(k+' L'+Math.round(b.left)+' R'+Math.round(b.right)+' vw'+vw);} }
   if(!clipped && b.right>r.right+2 && b.width>4){const k='out-of-widget '+tag; if(!seen.has(k)){seen.add(k); o.issues.push(k+' by '+Math.round(b.right-r.right)+'px');}}
   const inter=el.matches('a,button,input:not([type=hidden]),select,textarea,[role=button],label.radio');
-  if(inter && b.width>0 && (b.height<${W<500?40:32}||b.width<${W<500?40:28}) && cs.position!=='absolute'){const k='small-target '+tag; if(!seen.has(k)){seen.add(k); o.issues.push(k+' '+Math.round(b.width)+'x'+Math.round(b.height));}}
+  const pa=getComputedStyle(el,'::after'); const pw=pa.content&&pa.content!=='none'&&pa.position==='absolute'?parseFloat(pa.width)||0:0, ph=pw?parseFloat(pa.height)||0:0; if(inter && b.width>0 && (Math.max(b.height,ph)<${W<500?40:32}||Math.max(b.width,pw)<${W<500?40:28}) && cs.position!=='absolute'){const k='small-target '+tag; if(!seen.has(k)){seen.add(k); o.issues.push(k+' '+Math.round(b.width)+'x'+Math.round(b.height));}}
   if(el.childNodes.length&&[...el.childNodes].some(x=>x.nodeType===3&&x.textContent.trim())){const fs=parseFloat(cs.fontSize); if(fs<12){const k='tiny-text '+tag; if(!seen.has(k)){seen.add(k); o.issues.push(k+' '+fs+'px');}}
    if(el.scrollWidth>el.clientWidth+1 && cs.overflow==='hidden' && cs.textOverflow!=='ellipsis' && cs.webkitLineClamp==='none'){const k='cut-text '+tag; if(!seen.has(k)){seen.add(k); o.issues.push(k);}}}
   if(el.tagName==='IMG' && el.complete && el.naturalWidth===0){o.issues.push('broken-img '+el.src.slice(-40));}

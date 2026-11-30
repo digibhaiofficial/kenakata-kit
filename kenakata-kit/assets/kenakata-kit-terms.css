@@ -35,7 +35,7 @@
 .kk-term-card__mono{ font-size: calc(var(--kk-term-img, 72px) * .4); font-weight: 700; line-height: 1; }
 .kk-term-card__name{ font-size: 15px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; overflow-wrap: anywhere; }
 .kk-term-card__count{ font-size: 13px; color: var(--kk-muted); }
-.kk-terms-empty{ color: var(--kk-muted); }
+.kk-terms-empty{ margin: 0; padding: 32px 16px; text-align: center; color: var(--kk-muted); background: var(--kk-soft); border-radius: var(--kk-radius); } /* same as an empty product list */
 .kk-terms--minimal .kk-term-card > a{ background: transparent; border-color: transparent; }
 .kk-terms--minimal .kk-term-card > a:hover{ box-shadow: none; transform: none; border-color: transparent; }
 .kk-terms--style-circle .kk-term-card > a{ background: transparent; border-color: transparent; padding: 8px 4px; }

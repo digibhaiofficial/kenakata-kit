@@ -34,6 +34,12 @@ class KK_EW_Buy_Now extends KK_EW_Base {
 		$s       = $this->get_settings_for_display();
 		$id      = 'id' === $s['source'] ? absint( $s['product_id'] ) : get_the_ID();
 		$product = $id ? wc_get_product( $id ) : false;
+		if ( kk_is_editor() && 'id' !== $s['source'] && ! $product ) {
+			// Editor, on a page that is not a product: show the button with a sample in-stock simple product so it can be
+			// styled. On a product (template preview) the real product decides, so the editor shows what visitors get.
+			$ids     = wc_get_products( array( 'limit' => 1, 'status' => 'publish', 'type' => array( 'simple' ), 'stock_status' => 'instock', 'return' => 'ids' ) );
+			$product = $ids ? wc_get_product( $ids[0] ) : $product;
+		}
 		if ( ! $product || ! kk_opt( 'buynow_enable' ) || ! kk_can_quick_buy( $product ) ) {
 			$this->editor_note( __( 'Buy Now: choose an in-stock simple product or a variable product with default options (or place the widget on a product template). Check that Buy Now is on in Kenakata Kit.', 'kenakata-kit' ) );
 			return;
@@ -187,6 +193,11 @@ class KK_EW_Account_Link extends KK_EW_Base {
 		$this->add_align_control( '.kk-el-account-wrap' );
 		$this->end_controls_section();
 		$this->add_button_style( '.kk-el-account', 'link', __( 'Link', 'kenakata-kit' ) );
+		$this->start_controls_section( 'acc_icon_style', array( 'label' => __( 'Icon', 'kenakata-kit' ), 'tab' => Controls_Manager::TAB_STYLE ) );
+		$this->add_responsive_control( 'icon_size', array( 'label' => __( 'Icon size', 'kenakata-kit' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 12, 'max' => 48 ) ), 'description' => __( 'Tip: use the same size as the cart and wishlist icons next to it.', 'kenakata-kit' ), 'selectors' => array( '{{WRAPPER}} .kk-el-account i' => 'font-size: {{SIZE}}{{UNIT}};', '{{WRAPPER}} .kk-el-account svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ) ) );
+		$this->add_control( 'acc_icon_color', array( 'label' => __( 'Icon colour', 'kenakata-kit' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .kk-el-account i, {{WRAPPER}} .kk-el-account svg' => 'color: {{VALUE}}; fill: {{VALUE}};' ) ) );
+		$this->add_responsive_control( 'acc_icon_gap', array( 'label' => __( 'Space between icon and text', 'kenakata-kit' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 24 ) ), 'selectors' => array( '{{WRAPPER}} .kk-el-account' => 'gap: {{SIZE}}{{UNIT}};' ), 'condition' => array( 'hide_text!' => 'yes' ) ) );
+		$this->end_controls_section();
 	}
 
 	protected function render() {
@@ -217,9 +228,9 @@ class KK_EW_Contact_Button extends KK_EW_Base {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Button', 'kenakata-kit' ) ) );
 		$this->help_box( __( 'WhatsApp / Call Button', 'kenakata-kit' ), __( 'Leave the number empty to use the one in Kenakata Kit → WhatsApp & Call. On a product page, {product}, {price} and {url} in the message are filled in.', 'kenakata-kit' ) );
 		$this->add_control( 'contact_type', array( 'label' => __( 'Type', 'kenakata-kit' ), 'type' => Controls_Manager::SELECT, 'default' => 'whatsapp', 'options' => array( 'whatsapp' => __( 'WhatsApp chat', 'kenakata-kit' ), 'call' => __( 'Phone call', 'kenakata-kit' ) ) ) );
-		$this->add_control( 'text', array( 'label' => __( 'Text', 'kenakata-kit' ), 'type' => Controls_Manager::TEXT, 'default' => 'Order on WhatsApp' ) );
+		$this->add_control( 'text', array( 'label' => __( 'Text', 'kenakata-kit' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'Order on WhatsApp', 'kenakata-kit' ) ) );
 		$this->add_control( 'number', array( 'label' => __( 'Number (optional)', 'kenakata-kit' ), 'type' => Controls_Manager::TEXT, 'placeholder' => '01XXXXXXXXX' ) );
-		$this->add_control( 'message', array( 'label' => __( 'Pre-filled message (optional)', 'kenakata-kit' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3, 'placeholder' => 'I want to order: {product} ({price})', 'condition' => array( 'contact_type' => 'whatsapp' ) ) );
+		$this->add_control( 'message', array( 'label' => __( 'Pre-filled message (optional)', 'kenakata-kit' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3, 'placeholder' => __( 'I want to order: {product} ({price})', 'kenakata-kit' ), 'condition' => array( 'contact_type' => 'whatsapp' ) ) );
 		$this->add_control( 'full_width', array( 'label' => __( 'Full width', 'kenakata-kit' ), 'type' => Controls_Manager::SWITCHER, 'selectors' => array( '{{WRAPPER}} .kk-contact-btn' => 'width: 100%;' ) ) );
 		$this->add_align_control( '.kk-el-contact-wrap' );
 		$this->end_controls_section();
@@ -361,14 +372,14 @@ class KK_EW_Checkout extends KK_EW_Base {
 		$radios = '';
 		foreach ( $areas as $i => $m ) {
 			$id      = 'kk-mock-area-' . $this->get_id() . '-' . $i;
-			$radios .= '<input type="radio" class="input-radio" name="kk_mock_area_' . esc_attr( $this->get_id() ) . '" id="' . esc_attr( $id ) . '"' . ( 0 === $i ? ' checked' : '' ) . '><label class="radio" for="' . esc_attr( $id ) . '">' . esc_html( $m['title'] ) . ' — ' . wp_kses_post( wc_price( $m['cost'] ) ) . '</label>';
+			$radios .= '<input type="radio" class="input-radio" name="kk_mock_area_' . esc_attr( $this->get_id() ) . '" id="' . esc_attr( $id ) . '"' . ( 0 === $i ? ' checked' : '' ) . '><label class="radio" for="' . esc_attr( $id ) . '">' . esc_html( $m['title'] . ( $m['cost'] > 0 ? ' — ' . wp_strip_all_tags( html_entity_decode( wc_price( $m['cost'] ) ) ) : '' ) ) . '</label>'; // same text as the real checkout
 		}
 		return '<div class="woocommerce"><form class="checkout woocommerce-checkout kk-co-mock" onsubmit="return false"><div id="customer_details" class="col2-set"><div class="col-1"><div class="woocommerce-billing-fields"><h3>' . esc_html( kk_opt( 'co_heading' ) ) . '</h3>'
 			. $field( kk_opt( 'co_name_label' ), kk_opt( 'co_name_placeholder' ) )
 			. $field( kk_opt( 'co_phone_label' ), kk_opt( 'co_phone_placeholder' ) )
 			. $field( kk_opt( 'co_address_label' ), kk_opt( 'co_address_placeholder' ), true )
 			. '<p class="form-row form-row-wide kk-delivery-area"><label>' . esc_html( kk_opt( 'co_area_label' ) ) . ' <abbr class="required">*</abbr></label><span class="woocommerce-input-wrapper">' . $radios . '</span></p>'
-			. '</div></div></div><h3 id="order_review_heading">Your order</h3><div id="order_review"><table class="shop_table"><tbody><tr><td>Sample product × 1</td><td>1,250.00৳</td></tr></tbody><tfoot><tr><th>Subtotal</th><td>1,250.00৳</td></tr><tr><th>Delivery</th><td>100.00৳</td></tr><tr class="order-total"><th>Total</th><td><strong>1,350.00৳</strong></td></tr></tfoot></table>'
+			. '</div></div></div><h3 id="order_review_heading">Your order</h3><div id="order_review"><table class="shop_table woocommerce-checkout-review-order-table"><tbody><tr class="cart_item"><td class="product-name">Sample product × 1</td><td class="product-total">1,250.00৳</td></tr></tbody><tfoot><tr><th>Subtotal</th><td>1,250.00৳</td></tr><tr><th>Delivery</th><td>100.00৳</td></tr><tr class="order-total"><th>Total</th><td><strong>1,350.00৳</strong></td></tr></tfoot></table>'
 			. '<div id="payment"><div class="form-row place-order"><button type="button" class="button alt" id="place_order">' . esc_html( kk_opt( 'co_button_text' ) ) . '</button></div></div></div></form></div>';
 	}
 }
@@ -382,7 +393,7 @@ class KK_EW_Cart extends KK_EW_Base {
 
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Cart', 'kenakata-kit' ) ) );
-		$this->help_box( __( 'Cart Page', 'kenakata-kit' ), __( 'Use on the Cart page only. It shows the products in the cart, quantities and totals. The editor shows a short note instead of the real cart.', 'kenakata-kit' ) );
+		$this->help_box( __( 'Cart Page', 'kenakata-kit' ), __( 'Use on the Cart page only. It shows the products in the cart, quantities and totals. The editor shows a sample cart so you can style it.', 'kenakata-kit' ) );
 		$this->end_controls_section();
 
 		$this->add_box_style( 'cart_box', __( 'Boxes (product list and totals)', 'kenakata-kit' ), 'table.shop_table, .cart_totals' );
@@ -392,11 +403,39 @@ class KK_EW_Cart extends KK_EW_Base {
 	}
 
 	protected function render() {
-		if ( kk_is_editor() || ! function_exists( 'WC' ) || ! WC()->cart ) {
-			echo '<div class="woocommerce kk-ew-note"><p class="cart-empty woocommerce-info">' . esc_html__( 'The customer\'s cart appears here on the live page.', 'kenakata-kit' ) . '</p></div>';
+		if ( kk_is_editor() ) {
+			echo kk_need_css( 'checkout' ) . $this->mock(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- our own <link> + markup escaped inside
+			return;
+		}
+		if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
 			return;
 		}
 		echo kk_need_css( 'checkout' ) . do_shortcode( '[woocommerce_cart]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * Editor only: a sample cart with WooCommerce's own markup and classes, so every Style section can be seen.
+	 * Labels use WooCommerce's text domain: they are WooCommerce's own words and are already translated there.
+	 */
+	protected function mock() {
+		$price = wp_kses_post( wc_price( 1250 ) );
+		$total = wp_kses_post( wc_price( 2500 ) );
+		$row   = '<tr class="woocommerce-cart-form__cart-item cart_item"><td class="product-remove"><a href="#" class="remove" aria-label="' . esc_attr__( 'Remove this item', 'woocommerce' ) . '">&times;</a></td>'
+			. '<td class="product-thumbnail">' . wc_placeholder_img( 'woocommerce_thumbnail', array( 'alt' => '' ) ) . '</td>'
+			. '<td class="product-name" data-title="' . esc_attr__( 'Product', 'woocommerce' ) . '"><a href="#">Sample product</a></td>'
+			. '<td class="product-price" data-title="' . esc_attr__( 'Price', 'woocommerce' ) . '">' . $price . '</td>'
+			. '<td class="product-quantity" data-title="' . esc_attr__( 'Quantity', 'woocommerce' ) . '"><div class="quantity"><input type="number" class="input-text qty text" value="2" min="1" readonly aria-label="' . esc_attr__( 'Quantity', 'woocommerce' ) . '"></div></td>'
+			. '<td class="product-subtotal" data-title="' . esc_attr__( 'Subtotal', 'woocommerce' ) . '">' . $total . '</td></tr>';
+		// "woocommerce-cart" on the wrapper: our cart styles are scoped to the Cart page's body class.
+		return '<div class="woocommerce-cart"><div class="woocommerce"><form class="woocommerce-cart-form" onsubmit="return false"><table class="shop_table shop_table_responsive cart woocommerce-cart-form__contents" cellspacing="0"><thead><tr>'
+			. '<th class="product-remove"><span class="screen-reader-text">' . esc_html__( 'Remove item', 'woocommerce' ) . '</span></th><th class="product-thumbnail"><span class="screen-reader-text">' . esc_html__( 'Thumbnail image', 'woocommerce' ) . '</span></th>'
+			. '<th class="product-name">' . esc_html__( 'Product', 'woocommerce' ) . '</th><th class="product-price">' . esc_html__( 'Price', 'woocommerce' ) . '</th><th class="product-quantity">' . esc_html__( 'Quantity', 'woocommerce' ) . '</th><th class="product-subtotal">' . esc_html__( 'Subtotal', 'woocommerce' ) . '</th>'
+			. '</tr></thead><tbody>' . $row . '</tbody></table></form>'
+			. '<div class="cart-collaterals"><div class="cart_totals"><h2>' . esc_html__( 'Cart totals', 'woocommerce' ) . '</h2><table class="shop_table shop_table_responsive" cellspacing="0">'
+			. '<tr class="cart-subtotal"><th>' . esc_html__( 'Subtotal', 'woocommerce' ) . '</th><td data-title="' . esc_attr__( 'Subtotal', 'woocommerce' ) . '">' . $total . '</td></tr>'
+			. '<tr class="order-total"><th>' . esc_html__( 'Total', 'woocommerce' ) . '</th><td data-title="' . esc_attr__( 'Total', 'woocommerce' ) . '"><strong>' . $total . '</strong></td></tr></table>'
+			. '<div class="wc-proceed-to-checkout"><a href="#" class="checkout-button button alt wc-forward">' . esc_html__( 'Proceed to checkout', 'woocommerce' ) . '</a></div></div></div></div></div>'
+			. '<div class="kk-ew-note">' . esc_html__( 'Editor preview: a sample cart. Customers see their own cart here.', 'kenakata-kit' ) . '</div>';
 	}
 }
 
@@ -470,7 +509,7 @@ class KK_EW_My_Account extends KK_EW_Base {
 	protected function render() {
 		$a = $this->args();
 		if ( kk_is_editor() ) {
-			echo $this->mock( $a, $this->get_settings_for_display()['preview'] ?? 'guest' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static sample markup
+			echo kk_need_css( 'account' ) . $this->mock( $a, $this->get_settings_for_display()['preview'] ?? 'guest' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- our own <link> + static sample markup
 			return;
 		}
 		echo kk_my_account_render( $a ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce output
@@ -561,10 +600,31 @@ class KK_EW_Wishlist_Page extends KK_EW_Base {
 			return;
 		}
 		if ( kk_is_editor() ) {
-			echo '<p class="kk-ew-note">' . esc_html__( 'The visitor\'s saved products appear here as product cards on the live page.', 'kenakata-kit' ) . '</p>';
+			echo $this->sample( $s ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
 			return;
 		}
 		echo kk_wl_page( array( 'columns' => $s['columns'] ?? '', 'columns_tablet' => $s['columns_tablet'] ?? '', 'columns_mobile' => $s['columns_mobile'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+	}
+
+	/**
+	 * Editor only: the newest products as sample saved products, with the same markup as the live page, so the
+	 * columns and the count style can be seen. No data-kk-wl-page attribute, so the wishlist script leaves it alone.
+	 */
+	protected function sample( array $s ) {
+		$cols  = max( 1, absint( $s['columns'] ?? 4 ) );
+		$cards = kk_render_products( array(
+			'source'         => 'latest',
+			'limit'          => $cols,
+			'layout'         => 'grid',
+			'pagination'     => 'none',
+			'columns'        => $s['columns'] ?? '',
+			'columns_tablet' => $s['columns_tablet'] ?? '',
+			'columns_mobile' => $s['columns_mobile'] ?? '',
+		) );
+		/* translators: %d: number of products */
+		$count = sprintf( __( '%d saved products', 'kenakata-kit' ), $cols );
+		return '<div class="kk-wl-page"><div class="kk-wl-page__bar"><span class="kk-wl-page__count">' . esc_html( $count ) . '</span></div><div class="kk-wl-page__list">' . $cards . '</div></div>'
+			. '<div class="kk-ew-note">' . esc_html__( 'Editor preview: the newest products stand in for the visitor\'s saved products.', 'kenakata-kit' ) . '</div>';
 	}
 }
 
@@ -605,7 +665,32 @@ class KK_EW_Order_Tracking extends KK_EW_Box_Widget {
 		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'tr_step_typo', 'label' => __( 'Step typography', 'kenakata-kit' ), 'selector' => '{{WRAPPER}} .kk-step' ) );
 		$this->end_controls_section();
 	}
-	protected function render() { echo kk_tracking_shortcode(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+	protected function render() {
+		echo kk_tracking_shortcode(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+		if ( kk_is_editor() ) {
+			echo $this->sample(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+		}
+	}
+
+	/** Editor only: one sample result with the real classes, so the "Order status and steps" styles can be seen. */
+	protected function sample() {
+		$couriers = kk_couriers();
+		$courier  = $couriers ? reset( $couriers ) : __( 'Courier', 'kenakata-kit' );
+		$steps    = array( __( 'Received', 'kenakata-kit' ), __( 'Processing', 'kenakata-kit' ), __( 'With courier', 'kenakata-kit' ), __( 'Delivered', 'kenakata-kit' ) );
+		$list     = '';
+		foreach ( $steps as $i => $step ) {
+			$list .= '<li class="kk-step' . ( $i <= 2 ? ' is-done' : '' ) . ( 2 === $i ? ' is-current' : '' ) . '"' . ( 2 === $i ? ' aria-current="step"' : '' ) . '>' . esc_html( $step ) . '</li>';
+		}
+		return '<div class="kk-track-results"><article class="kk-box kk-order kk-order--shipped">'
+			. '<header class="kk-order__head"><div><h3>' . esc_html__( 'Order', 'kenakata-kit' ) . ' #1234</h3><span class="kk-muted">' . esc_html( date_i18n( get_option( 'date_format' ) ) ) . ' · ' . wp_kses_post( wc_price( 1350 ) ) . '</span></div>'
+			. '<span class="kk-status kk-status--shipped">' . esc_html__( 'With courier', 'kenakata-kit' ) . '</span></header>'
+			. '<ol class="kk-steps">' . $list . '</ol>'
+			. ( kk_opt( 'tr_text_shipped' ) ? '<p>' . esc_html( kk_opt( 'tr_text_shipped' ) ) . '</p>' : '' )
+			. '<p class="kk-muted kk-order__items">Sample product × 1</p>'
+			. '<div class="kk-order__courier"><div><strong>' . esc_html( $courier ) . '</strong><br><span class="kk-muted">' . esc_html__( 'Tracking ID', 'kenakata-kit' ) . ': 12345678</span></div>'
+			. '<a class="kk-btn kk-btn--primary" href="#">' . esc_html__( 'Track parcel', 'kenakata-kit' ) . '</a></div>'
+			. '</article></div><div class="kk-ew-note">' . esc_html__( 'Editor preview: a sample result. Customers see their own orders after entering their phone number.', 'kenakata-kit' ) . '</div>';
+	}
 }
 
 class KK_EW_Thank_You extends KK_EW_Box_Widget {
@@ -629,5 +714,33 @@ class KK_EW_Thank_You extends KK_EW_Box_Widget {
 		$this->add_text_style( 'ty_totals', __( 'Totals', 'kenakata-kit' ), '.kk-total-row' );
 		$this->add_button_style( '.kk-thanks__actions .kk-btn--outline', 'ty_btn2', __( 'Second button (Continue shopping)', 'kenakata-kit' ), array(), true );
 	}
-	protected function render() { echo kk_thank_you_shortcode(); } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+	protected function render() {
+		if ( kk_is_editor() && empty( $_GET['order'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only
+			echo kk_need_css( 'order' ) . $this->sample(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+			return;
+		}
+		echo kk_thank_you_shortcode(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside
+	}
+
+	/** Editor only: a sample order with the real classes, so every style section can be seen while designing. */
+	protected function sample() {
+		$p     = function ( $n ) { return wp_kses_post( wc_price( $n ) ); };
+		$title = str_replace( '{name}', 'Rahima', (string) kk_opt( 'ty_title' ) );
+		$areas = function_exists( 'kk_area_methods' ) ? array_values( kk_area_methods() ) : array();
+		$area  = $areas && ! empty( $areas[0]['title'] ) ? $areas[0]['title'] : 'Inside Dhaka';
+		$row   = function ( $label, $value ) { return '<div class="kk-total-row"><span>' . esc_html( $label ) . '</span><span>' . $value . '</span></div>'; };
+		return '<div class="kk-thanks"><div class="kk-box kk-thanks__hero"><span class="kk-thanks__icon" aria-hidden="true">✓</span>'
+			. '<h2>' . esc_html( $title ) . '</h2><p>' . esc_html( kk_opt( 'ty_message' ) ) . '</p>'
+			. '<dl class="kk-thanks__meta">'
+			. '<div><dt>' . esc_html__( 'Order number', 'kenakata-kit' ) . '</dt><dd>#1234</dd></div>'
+			. '<div><dt>' . esc_html__( 'Date', 'kenakata-kit' ) . '</dt><dd>' . esc_html( date_i18n( get_option( 'date_format' ) ) ) . '</dd></div>'
+			. '<div><dt>' . esc_html__( 'Total', 'kenakata-kit' ) . '</dt><dd>' . $p( 1350 ) . '</dd></div>'
+			. '<div><dt>' . esc_html__( 'Payment', 'kenakata-kit' ) . '</dt><dd>' . esc_html__( 'Cash on delivery', 'kenakata-kit' ) . '</dd></div>'
+			. '</dl><div class="kk-thanks__actions"><a class="kk-btn kk-btn--primary" href="#">' . esc_html( kk_opt( 'ty_track_text' ) ) . '</a><a class="kk-btn kk-btn--outline" href="#">' . esc_html( kk_opt( 'ty_shop_text' ) ) . '</a></div></div>'
+			. '<div class="kk-thanks__grid"><div class="kk-box"><h3>' . esc_html__( 'Order summary', 'kenakata-kit' ) . '</h3>'
+			. '<ul class="kk-lines"><li class="kk-line"><span class="kk-line__img">' . wc_placeholder_img( 'thumbnail', array( 'alt' => '' ) ) . '</span><span class="kk-line__name">Sample product <small>× 1</small></span><span class="kk-line__total">' . $p( 1250 ) . '</span></li></ul>'
+			. '<div class="kk-totals">' . $row( __( 'Subtotal:', 'kenakata-kit' ), $p( 1250 ) ) . $row( __( 'Delivery:', 'kenakata-kit' ), $p( 100 ) ) . $row( __( 'Total:', 'kenakata-kit' ), $p( 1350 ) ) . '</div></div>'
+			. '<div class="kk-box"><h3>' . esc_html__( 'Delivery details', 'kenakata-kit' ) . '</h3><p class="kk-address"><strong>Rahima Akter</strong><br>01XXXXXXXXX<br>House 12, Road 5, Dhanmondi<br><span class="kk-badge">' . esc_html( $area ) . '</span></p></div></div></div>'
+			. '<div class="kk-ew-note">' . esc_html__( 'Editor preview: a sample order. After ordering, customers see their own order here.', 'kenakata-kit' ) . '</div>';
+	}
 }

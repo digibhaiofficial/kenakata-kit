@@ -265,6 +265,20 @@ class KK_EW_Product_Reviews extends KK_EW_Product_Base {
 	public function get_keywords() { return array( 'reviews', 'rating', 'stars', 'comments', 'photos', 'product', 'kenakata' ); }
 	public function get_script_depends() { return array( 'kenakata-kit', 'wc-single-product' ); }
 
+	/** In the editor (not on a product), prefer a product that already has reviews, so the review cards can be styled. */
+	protected function get_product( array $s ) {
+		global $product;
+		if ( kk_is_editor() && 'id' !== ( $s['source'] ?? 'current' ) && ! $product instanceof WC_Product && ! is_singular( 'product' ) && 'product' !== get_post_type( get_the_ID() ) ) {
+			$c = get_comments( array( 'post_type' => 'product', 'status' => 'approve', 'type' => 'review', 'number' => 1, 'fields' => 'ids' ) );
+			$c = $c ? get_comment( $c[0] ) : null;
+			$p = $c ? wc_get_product( $c->comment_post_ID ) : null;
+			if ( $p ) {
+				return $p;
+			}
+		}
+		return parent::get_product( $s );
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => __( 'Product Reviews', 'kenakata-kit' ) ) );
 		$this->help_box( __( 'Product Reviews', 'kenakata-kit' ), __( 'Rating summary, customer photos, review cards and the review form. To avoid showing reviews twice, turn off "Show reviews in the product tabs" in Kenakata Kit → Reviews. Texts and photo rules are set there too.', 'kenakata-kit' ) );

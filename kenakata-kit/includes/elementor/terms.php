@@ -97,7 +97,11 @@ abstract class KK_EW_Terms_Base extends KK_EW_Base {
 		if ( 'product_cat' === $tax && '' === $a['exclude'] && '' === $a['include'] ) {
 			$a['exclude'] = (string) get_option( 'default_product_cat' ); // hide "Uncategorized"
 		}
-		echo kk_terms_render( array_merge( $a, 'carousel' === $s['layout'] ? $this->carousel_args( $s ) : array() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in kk_terms_render()
+		$html = kk_terms_render( array_merge( $a, 'carousel' === $s['layout'] ? $this->carousel_args( $s ) : array() ) );
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in kk_terms_render()
+		if ( false !== strpos( $html, 'kk-terms-empty' ) ) {
+			$this->editor_note( __( 'Nothing to show: no items match these settings. With "Hide empty ones" on, only items that have products are shown. Brands are added in Products → Brands, categories in Products → Categories.', 'kenakata-kit' ) );
+		}
 	}
 }
 

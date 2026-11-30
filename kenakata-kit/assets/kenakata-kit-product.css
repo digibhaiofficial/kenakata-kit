@@ -175,3 +175,8 @@ body a.kk-reviews__write--big { width: 100%; }
 }
 .kk-rv-no-summary .kk-reviews__summary, .kk-rv-no-gallery .kk-reviews__gallery, .kk-rv-no-form .kk-reviews__form { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .kk-review-photo img { transition: none; } }
+/* Phones: bigger rating stars in the review form, easier to tap (about 40px each). */
+@media (max-width: 767px) {
+	html body .kk-reviews__form p.stars { font-size: 36px; }
+	html body .kk-reviews__form p.stars > span { gap: 6px; }
+}

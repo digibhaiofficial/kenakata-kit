@@ -47,6 +47,7 @@
 @media (max-width: 900px) {
 	.woocommerce form.checkout { display: block; }
 	.woocommerce form.checkout #order_review { position: static; margin-top: 16px; }
+	.woocommerce form.checkout #order_review_heading { margin-top: 24px; } /* one column: keep it off the delivery-details box */
 	.woocommerce-cart .cart-collaterals .cart_totals { float: none; max-width: none; }
 }
 /* "View cart" in the notice is pointless on the cart page itself. */

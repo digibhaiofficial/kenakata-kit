@@ -94,7 +94,7 @@ class KK_EW_Products extends KK_EW_Base {
 		}
 		$this->add_control( 'section_title', array( 'label' => __( 'Section title (optional)', 'kenakata-kit' ), 'type' => Controls_Manager::TEXT, 'default' => '', 'label_block' => true, 'placeholder' => __( 'e.g. Related products', 'kenakata-kit' ), 'description' => __( 'Shown above the products, and hidden together with them when there is nothing to show (useful for "Recently viewed" and "Related").', 'kenakata-kit' ), 'dynamic' => array( 'active' => true ) ) );
 		$this->add_control( 'section_title_tag', array( 'label' => __( 'Title HTML tag', 'kenakata-kit' ), 'type' => Controls_Manager::SELECT, 'default' => 'h2', 'options' => array( 'h2' => 'H2', 'h3' => 'H3', 'h4' => 'H4', 'p' => 'p' ), 'condition' => array( 'section_title!' => '' ) ) );
-		$this->add_control( 'empty_text', array( 'label' => __( 'Text when there are no products', 'kenakata-kit' ), 'type' => Controls_Manager::TEXT, 'default' => 'No products found in this section yet.', 'label_block' => true ) );
+		$this->add_control( 'empty_text', array( 'label' => __( 'Text when there are no products', 'kenakata-kit' ), 'type' => Controls_Manager::TEXT, 'default' => __( 'No products found in this section yet.', 'kenakata-kit' ), 'label_block' => true ) );
 		$this->end_controls_section();
 
 		/* ---------- Content: card ---------- */
@@ -187,7 +187,7 @@ class KK_EW_Products extends KK_EW_Base {
 
 		$this->start_controls_section( 'buttons_style', array( 'label' => __( 'Buttons (both)', 'kenakata-kit' ), 'tab' => Controls_Manager::TAB_STYLE, 'condition' => array( 'actions!' => 'none' ) ) );
 		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'btns_typo', 'label' => __( 'Typography', 'kenakata-kit' ), 'selector' => '{{WRAPPER}} .kk-pcard__btn' ) );
-		$this->add_responsive_control( 'btns_height', array( 'label' => __( 'Height', 'kenakata-kit' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 28, 'max' => 64 ) ), 'selectors' => array( '{{WRAPPER}} .kk-pcard__btn' => 'min-height: {{SIZE}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'btns_height', array( 'label' => __( 'Height', 'kenakata-kit' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 28, 'max' => 64 ) ), 'description' => __( 'On phones keep it 40px or more, so the buttons are easy to tap.', 'kenakata-kit' ), 'selectors' => array( '{{WRAPPER}} .kk-pcard__btn' => 'min-height: {{SIZE}}{{UNIT}};' ) ) );
 		$this->add_responsive_control( 'btns_radius', array( 'label' => __( 'Corner radius', 'kenakata-kit' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 32 ) ), 'selectors' => array( '{{WRAPPER}} .kk-pcard__btn' => 'border-radius: {{SIZE}}{{UNIT}};' ) ) );
 		$this->add_responsive_control( 'btns_gap', array( 'label' => __( 'Gap between buttons', 'kenakata-kit' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 20 ) ), 'selectors' => array( '{{WRAPPER}} .kk-pcard__actions' => 'gap: {{SIZE}}{{UNIT}};' ) ) );
 		$this->end_controls_section();

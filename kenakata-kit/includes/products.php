@@ -235,6 +235,12 @@ function kk_render_products( array $a ) {
 	kk_need_js( true );
 
 	$card  = wp_parse_args( (array) $a['card'], kk_card_defaults() );
+	// Tell the browser how wide a card is (from the column counts), so it picks a small enough image file.
+	$cols = array();
+	foreach ( array( 'columns' => 4, 'columns_tablet' => 3, 'columns_mobile' => 2 ) as $k => $default ) {
+		$cols[ $k ] = absint( $a[ $k ] ) ? min( 8, absint( $a[ $k ] ) ) : $default;
+	}
+	$card['_sizes'] = sprintf( '(max-width: 767px) %1$svw, (max-width: 1024px) %2$svw, %3$svw', round( 100 / $cols['columns_mobile'], 1 ), round( 100 / $cols['columns_tablet'], 1 ), round( 100 / $cols['columns'], 1 ) );
 	$items = '';
 	foreach ( $query->posts as $post ) {
 		$product = wc_get_product( $post );

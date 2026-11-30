@@ -79,6 +79,7 @@ for path in "/" "/?post_type=product" "/?p=$PID" "/?page_id=$(wpc option get woo
 	check "GET $path → $code, no PHP errors" '[ "$code" = 200 ] && clean /tmp/body'
 done
 check "product cards have instant Add to cart + Buy Now" 'curl -sL "$URL/?page_id=$CARDS" | grep -q "data-kk-add" && curl -sL "$URL/?page_id=$CARDS" | grep -q "data-kk-buy"'
+check "card images say how wide a card is (sizes from columns), first card not forced to high priority off the shop" 'curl -sL "$URL/?page_id=$CARDS" | grep -o "<img[^>]*kk-pcard__img[^>]*>" > /tmp/cards.img; grep -q "sizes=\"[^\"]*(max-width: 767px)" /tmp/cards.img && ! grep -q "fetchpriority=\"high\"" /tmp/cards.img'
 check "robots.txt blocks add-to-cart links for bots" 'curl -s "$URL/?robots=1" | grep -qi "add-to-cart"'
 
 echo "== Add to cart"

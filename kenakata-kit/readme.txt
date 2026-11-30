@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.32.4
+Stable tag: 3.32.5
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,11 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.32.5 =
+* Faster pages: product-card pictures now tell the browser how wide a card is on each screen (from the column settings), so it downloads a smaller image file when one exists.
+* The first product card gets "high priority" loading only on shop, category, brand and product-search pages, where the product grid is the main content. On other pages (for example a home page with a big banner) it no longer takes bandwidth from the banner, which is usually the most important picture. Developers can change this with the kk_card_fetchpriority filter.
+* The bigger click area for the brand name in product cards (3.32.4, phones) now applies on every screen, because PageSpeed checks it on computers too. Cards are about 9 px taller.
+
 = 3.32.4 =
 * Phones: the brand name above a product title in product cards now has a 24 px tap area and keeps clear of the title link, so both are easy to tap (PageSpeed "Touch targets" check). The brand text stays in place; the title sits about 9 px lower, so the card is about 9 px taller on phones only.
 

@@ -148,19 +148,28 @@ function kk_card_buttons( $product, $a ) {
 
 /**
  * Image attributes for a card. The first cards of a normal page view are usually above the fold, so they load at
- * once (the first with high priority, which helps Largest Contentful Paint); the rest load lazily.
- * Cards loaded later by AJAX are always lazy.
+ * once; the rest load lazily. Cards loaded later by AJAX are always lazy.
+ * High fetch priority goes to the first card only on shop / category / brand / product-search pages, where the
+ * product grid is the main content. On other pages (a home page with a hero banner, say) the first card is
+ * marked "auto", so it does not take bandwidth from the page's real main image (filter: kk_card_fetchpriority).
+ *
+ * @param string $sizes Optional sizes attribute (how wide the card is on each screen).
  */
-function kk_card_img_attr() {
+function kk_card_img_attr( $sizes = '' ) {
 	static $n = 0;
 	$n++;
 	$attr  = array( 'class' => 'kk-pcard__img', 'alt' => '', 'decoding' => 'async', 'loading' => 'lazy' );
 	$eager = (int) apply_filters( 'kk_card_eager_images', 4 );
 	if ( $n <= $eager && ! wp_doing_ajax() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! is_admin() ) {
 		$attr['loading'] = false; // WordPress leaves the attribute out
-		if ( 1 === $n ) {
-			$attr['fetchpriority'] = 'high';
+		$priority        = ( 1 === $n && function_exists( 'kk_is_product_archive' ) && kk_is_product_archive() ) ? 'high' : 'auto';
+		$priority        = (string) apply_filters( 'kk_card_fetchpriority', $priority, $n );
+		if ( in_array( $priority, array( 'high', 'low', 'auto' ), true ) ) {
+			$attr['fetchpriority'] = $priority; // "auto" also stops WordPress from adding "high" by itself
 		}
+	}
+	if ( '' !== $sizes ) {
+		$attr['sizes'] = $sizes;
 	}
 	return $attr;
 }
@@ -194,7 +203,7 @@ function kk_render_product_card( $product, $args = array() ) {
 			$badges .= '<span class="kk-pcard__badge kk-pcard__badge--stock">' . esc_html( $a['stock_text'] ) . '</span>';
 		}
 		$out .= '<a class="kk-pcard__media" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">'
-			. $product->get_image( $a['image_size'], array_merge( kk_card_img_attr(), array( 'alt' => wp_strip_all_tags( $product->get_name() ) ) ) ) // the link is hidden from screen readers; the alt is for image search
+			. $product->get_image( $a['image_size'], array_merge( kk_card_img_attr( isset( $a['_sizes'] ) ? (string) $a['_sizes'] : '' ), array( 'alt' => wp_strip_all_tags( $product->get_name() ) ) ) ) // the link is hidden from screen readers; the alt is for image search
 			. ( $badges ? '<span class="kk-pcard__badges">' . $badges . '</span>' : '' ) . '</a>';
 		$out .= apply_filters( 'kk_product_card_media_after', '', $product ); // e.g. the wishlist ♡
 	}

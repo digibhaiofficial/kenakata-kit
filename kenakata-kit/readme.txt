@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.32.0
+Stable tag: 3.32.1
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,9 @@ Products Grid, Products Carousel, Brands, Categories, Buy Now Button, Live Searc
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.32.1 =
+* Fix: after License → "Check for updates now" found a new version, "Update now" could answer "The plugin is at the latest version" until WordPress checked again by itself. A new version the plugin already knows about is now always in WordPress's update list.
+
 = 3.32.0 =
 * Fix: in the Elementor editor the Checkout, Cart Page, My Account, Order Confirmation and Order Tracking widgets showed without their design (their styles were not loaded in the editor preview since 3.29). Visitors were not affected.
 * Plugin buttons (order tracking, login popup and others) keep their size and shape when the theme or Elementor Kit styles every button (pill shape, large padding). Checked on all shop pages with a real Elementor Kit.

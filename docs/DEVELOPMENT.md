@@ -44,7 +44,7 @@ The binding rules and exact commands are in [../CLAUDE.md](../CLAUDE.md). This p
 | `node dev/e2e-dashboard.js - <outDir>` | clicks through the store dashboard in headless Chrome | 70 passed, 0 failed |
 | `node dev/elementor-test/measure.js <url> <dir> <width> <label>` | all 23 Elementor widgets rendered without Elementor (stand-in in `dev/elementor-test/`), measured at a width: overflow, tap sizes, tiny text, JS errors, full-page screenshot | no overflow at 1280 / 768 / 390 |
 | `node dev/shots-dashboard.js <outDir> bn` | screenshots of every dashboard screen (look at them) | — |
-| `bash dev/ci/smoke.sh` | installs WordPress + WooCommerce + the plugin and tests shop pages, checkout, guards, settings, license, courier list, feature styles, size budget, uninstall, PHP log; runs `dev/e2e-shop.js` in headless Chrome (cards, wishlist, side cart, search, login popup, Q&A, reviews, phone layout) | 224 passed, 0 failed (3.32.0) |
+| `bash dev/ci/smoke.sh` | installs WordPress + WooCommerce + the plugin and tests shop pages, checkout, guards, settings, license, courier list, feature styles, size budget, uninstall, PHP log; runs `dev/e2e-shop.js` in headless Chrome (cards, wishlist, side cart, search, login popup, Q&A, reviews, phone layout) | 225 passed, 0 failed (3.32.1) |
 GitHub Actions: `check.yml` (lint, minified files), `wp-test.yml` (smoke test on PHP 7.4 and 8.3) on every push.
 
 ## Useful facts

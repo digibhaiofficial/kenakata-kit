@@ -139,6 +139,59 @@ function kk_update_icons() {
 	);
 }
 
+/** The update entry WordPress shows and installs. */
+function kk_update_item( array $latest ) {
+	$file = plugin_basename( KK_FILE );
+	return (object) array(
+		'id'           => $file,
+		'slug'         => 'kenakata-kit',
+		'plugin'       => $file,
+		'new_version'  => $latest['v'],
+		'url'          => $latest['url'],
+		'package'      => kk_update_allowed() ? $latest['zip'] : '',
+		'requires_php' => '7.4',
+		'requires'     => '6.3',
+		'tested'       => KK_TESTED_WP,
+		'icons'        => kk_update_icons(),
+	);
+}
+
+/*
+ * WordPress keeps its own list of updates and refreshes it at most every few hours (and not again within a minute).
+ * When we learn about a new version in between (License → "Check for updates now", the box above), "Update now" would
+ * say "The plugin is at the latest version". So whenever WordPress reads its list, a newer version we already know about
+ * (from our own saved answer, never a new request to GitHub) is added to it.
+ */
+add_filter( 'site_transient_update_plugins', function ( $transient ) {
+	if ( ! is_object( $transient ) ) {
+		return $transient;
+	}
+	$file = plugin_basename( KK_FILE );
+	if ( isset( $transient->response[ $file ] ) ) {
+		return $transient;
+	}
+	$latest = get_site_transient( 'kk_update_latest' );
+	if ( ! is_array( $latest ) || empty( $latest['v'] ) || empty( $latest['zip'] ) ) {
+		return $transient;
+	}
+	// Right after an update WordPress's list may still name the old version, and in that same request the old code
+	// (KK_VERSION) is loaded: the higher of the two is what is installed.
+	$installed = KK_VERSION;
+	if ( isset( $transient->checked[ $file ] ) && version_compare( (string) $transient->checked[ $file ], $installed, '>' ) ) {
+		$installed = (string) $transient->checked[ $file ];
+	}
+	if ( version_compare( $latest['v'], $installed, '>' ) ) {
+		if ( ! isset( $transient->response ) || ! is_array( $transient->response ) ) {
+			$transient->response = array();
+		}
+		$transient->response[ $file ] = kk_update_item( $latest );
+		if ( isset( $transient->no_update[ $file ] ) ) {
+			unset( $transient->no_update[ $file ] );
+		}
+	}
+	return $transient;
+} );
+
 add_filter( 'pre_set_site_transient_update_plugins', function ( $transient ) {
 	if ( ! is_object( $transient ) ) {
 		return $transient;
@@ -155,19 +208,7 @@ add_filter( 'pre_set_site_transient_update_plugins', function ( $transient ) {
 		}
 		return $transient;
 	}
-	$item = (object) array(
-		'id'           => $file,
-		'slug'         => 'kenakata-kit',
-		'plugin'       => $file,
-		'new_version'  => $latest['v'],
-		'url'          => $latest['url'],
-		'package'      => kk_update_allowed() ? $latest['zip'] : '',
-		'requires_php' => '7.4',
-		'requires'     => '6.3',
-		'tested'       => KK_TESTED_WP,
-		'icons'        => kk_update_icons(),
-	);
-	$transient->response[ $file ] = $item;
+	$transient->response[ $file ] = kk_update_item( $latest );
 	return $transient;
 } );
 

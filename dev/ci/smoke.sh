@@ -580,9 +580,19 @@ if command -v node >/dev/null 2>&1 && [ -x /usr/bin/google-chrome ] && node -e '
 	mkdir -p "$WP/wp-content/mu-plugins/kkew"
 	cp "$ET/kk-elementor-stub.php" "$WP/wp-content/mu-plugins/" && cp "$ET/page.php" "$ET/kit73.css" "$WP/wp-content/mu-plugins/kkew/"
 	for W in 1280 390; do node "$ET/measure.js" "$URL/?kkew=all&ed=1&kit=1" /tmp/kkew-ci "$W" ci > /dev/null 2>&1; done
-	check "all 23 widgets draw something in the editor preview (desktop and phone)" 'node -e '"'"'for (const w of [1280,390]) { const d=require("/tmp/kkew-ci/ci-"+w+".json"); if (d.cases.length!==23 || d.cases.some(c=>c.h<4)) process.exit(1); }'"'"''
+	check "all 24 widgets draw something in the editor preview (desktop and phone)" 'node -e '"'"'for (const w of [1280,390]) { const d=require("/tmp/kkew-ci/ci-"+w+".json"); if (d.cases.length!==24 || d.cases.some(c=>c.h<4)) process.exit(1); }'"'"''
 	check "no widget makes a phone screen scroll sideways (390 px, theme with pill buttons)" 'node -e '"'"'const d=require("/tmp/kkew-ci/ci-390.json"); process.exit(d.docW<=390?0:1)'"'"''
 	check "no JavaScript errors on the widget page" 'node -e '"'"'for (const w of [1280,390]) { const d=require("/tmp/kkew-ci/ci-"+w+".json"); if (d.errors.some(e=>!/favicon/.test(e))) process.exit(1); }'"'"''
+	# Menu widget (3.33): a menu with a sub-menu, then desktop drop-downs and every phone panel type in a real browser.
+	KKM=$(wpc menu create "KK smoke menu" --porcelain 2>/dev/null)
+	if [ -n "$KKM" ]; then
+		wpc menu item add-custom "$KKM" "Home" "$URL/" >/dev/null
+		KKP=$(wpc menu item add-custom "$KKM" "Skin care" "#" --porcelain)
+		wpc menu item add-custom "$KKM" "Face wash" "$URL/?p=1" --parent-id="$KKP" >/dev/null
+		wpc menu item add-custom "$KKM" "Contact" "$URL/?p=2" >/dev/null
+		check "menu widget: drop-downs, side / full-screen / drop-down panels, keyboard, no errors" "node '$ET/menu-test.js' '$URL' /tmp/kkew-menu > /tmp/kkew-menu.log 2>&1"
+		wpc menu delete "$KKM" >/dev/null
+	fi
 	rm -rf "$WP/wp-content/mu-plugins/kk-elementor-stub.php" "$WP/wp-content/mu-plugins/kkew"
 else
 	echo "  (node 22 or Chrome not found: widget test skipped)"

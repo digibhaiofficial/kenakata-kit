@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.32.6
+Stable tag: 3.33.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,13 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.33.0 =
+* New Elementor widget "Menu (desktop + mobile)": a menu from Appearance → Menus in a row or a column on computers, with drop-downs, and a menu button on phones (or the screens you choose) that opens a panel sliding in from the left or right, a full-screen menu, or a drop-down below the header. The panel can show a logo, a notice, live search, a call button, social links and a line of text, with sub-menus that open on tap. It closes with ×, a tap outside, the Esc key or a tapped link, keeps keyboard focus inside while open and stops the page behind it from scrolling.
+* The panel is moved to the end of the page when it opens, so a sticky header (or anything else in the header) can never cover it or push it down.
+* Speed: the widget's stylesheet (about 2 KB compressed) and its small script (about 2 KB, no jQuery) load only on pages that show the widget. Nothing changes on a site that does not use it.
+* AI bots: Google-Extended moved from "Block AI training crawlers" to "Block AI answer engines". It is only a name in robots.txt (Google reads pages with its normal crawler, so it costs no server time), and blocking it kept shops out of answers in Google's Gemini apps.
+* robots.txt: when another plugin lists a bot that Kenakata Kit blocks in a group that allows it (for example an "AI agents welcome" block), that bot is taken out of the other group, so the block really works. Kenakata Kit's own rules and every other bot stay as they were.
+
 = 3.32.6 =
 * Phones: the bottom navigation bar no longer jumps into place while the page loads. Its position is now part of the small inline style, so a speed plugin that loads the bar's stylesheet late (LiteSpeed critical CSS / unused-CSS modes, for example) no longer causes a big layout shift (CLS) in PageSpeed.
 

@@ -62,11 +62,18 @@ add_action( 'elementor/widgets/register', function ( $widgets ) {
 		kk_integration_error( $e->getMessage() );
 		return;
 	}
+	// Menu widget (3.33.0), loaded on its own so a problem in it can never stop the other widgets.
+	try {
+		require_once KK_DIR . '/includes/elementor/menu.php';
+	} catch ( \Throwable $e ) {
+		kk_integration_error( 'Menu: ' . $e->getMessage() );
+	}
 	$classes = array(
 		'KK_EW_Products', 'KK_EW_Products_Carousel', 'KK_EW_Brands', 'KK_EW_Categories', 'KK_EW_Terms',
 		'KK_EW_Add_To_Cart', 'KK_EW_Wishlist_Button', 'KK_EW_Product_Reviews', 'KK_EW_Product_Brand',
 		'KK_EW_Buy_Now', 'KK_EW_Live_Search', 'KK_EW_Cart_Icon', 'KK_EW_Wishlist_Icon', 'KK_EW_Wishlist_Page', 'KK_EW_Account_Link', 'KK_EW_Contact_Button',
 		'KK_EW_Delivery_Info', 'KK_EW_Free_Delivery', 'KK_EW_Checkout', 'KK_EW_Cart', 'KK_EW_My_Account', 'KK_EW_Order_Tracking', 'KK_EW_Thank_You',
+		'KK_EW_Menu',
 	);
 	foreach ( $classes as $class ) {
 		try {
@@ -94,6 +101,9 @@ add_action( 'admin_notices', function () {
 // Make sure our CSS/JS are loaded inside the Elementor editor preview too.
 add_action( 'elementor/preview/enqueue_scripts', function () {
 	wp_enqueue_script( 'kenakata-kit' );
+	if ( wp_script_is( 'kenakata-kit-menu', 'registered' ) ) {
+		wp_enqueue_script( 'kenakata-kit-menu' ); // so a Menu widget dragged in works at once
+	}
 } );
 
 // Look of our help boxes in the editor panel.

@@ -12,6 +12,7 @@ class Controls_Manager {
 	const CHOOSE='choose'; const COLOR='color'; const DIMENSIONS='dimensions'; const HIDDEN='hidden'; const ICONS='icons';
 	const NUMBER='number'; const RAW_HTML='raw_html'; const SELECT='select'; const SELECT2='select2'; const SLIDER='slider';
 	const SWITCHER='switcher'; const TEXT='text'; const TEXTAREA='textarea'; const URL='url'; const HEADING='heading';
+	const MEDIA='media'; const REPEATER='repeater';
 }
 class Group_Control_Typography { static function get_type(){ return 'typography'; } }
 class Group_Control_Border { static function get_type(){ return 'border'; } }
@@ -21,6 +22,7 @@ class Icons_Manager { static function render_icon( $icon, $attr = array() ) {
 		echo '<i class="' . esc_attr( $icon['value'] ) . '" aria-hidden="true" style="display:inline-block;width:1em;height:1em;background:currentColor;border-radius:2px"></i>';
 	}
 } }
+class Repeater { public $c = array(); function add_control( $id, $a ) { $this->c[ $id ] = $a; } function get_controls() { return $this->c; } }
 abstract class Widget_Base {
 	public $kkc = array(); public $kk_section = ''; private static $n = 0; private $id;
 	public $kk_overrides = array();
@@ -46,7 +48,7 @@ abstract class Widget_Base {
 			if ( '' === $v || null === $v || ( is_array( $v ) && '' === ( $v['size'] ?? ( $v['top'] ?? '' ) ) ) ) { continue; }
 			if ( ! empty( $c['selectors_dictionary'] ) && is_scalar( $v ) && isset( $c['selectors_dictionary'][ $v ] ) ) { $v = $c['selectors_dictionary'][ $v ]; }
 			foreach ( $c['selectors'] as $sel => $decl ) {
-				$sel = str_replace( '{{WRAPPER}}', $wrap, $sel );
+				$sel = str_replace( array( '{{WRAPPER}}', '{{ID}}' ), array( $wrap, $this->id ), $sel );
 				if ( is_array( $v ) ) {
 					$u = $v['unit'] ?? 'px';
 					$decl = str_replace( array( '{{SIZE}}', '{{UNIT}}', '{{TOP}}', '{{RIGHT}}', '{{BOTTOM}}', '{{LEFT}}' ), array( $v['size'] ?? '', $u, $v['top'] ?? '', $v['right'] ?? '', $v['bottom'] ?? '', $v['left'] ?? '' ), $decl );

@@ -126,7 +126,7 @@ function kk_feature_css_parts( $all = false ) {
  */
 function kk_need_css( $part ) {
 	static $sent = array();
-	$parts = array_merge( array( 'checkout', 'account', 'order', 'product', 'carousel', 'terms', 'lists' ), array_keys( kk_feature_css_parts( true ) ) );
+	$parts = array_merge( array( 'checkout', 'account', 'order', 'product', 'carousel', 'terms', 'lists', 'menu' ), array_keys( kk_feature_css_parts( true ) ) );
 	if ( ! in_array( $part, $parts, true ) || isset( $sent[ $part ] ) ) {
 		return '';
 	}
@@ -214,6 +214,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	add_filter( 'body_class', 'kk_body_classes' );
 
 	wp_register_script( 'kenakata-kit', kk_asset( 'kenakata-kit.js' ), array(), KK_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	// Menu widget (3.33.0): registered only; the widget asks for it on pages that show it.
+	wp_register_script( 'kenakata-kit-menu', kk_asset( 'kenakata-kit-menu.js' ), array(), KK_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_localize_script( 'kenakata-kit', 'kkData', array(
 		'searchUrl'  => esc_url_raw( rest_url( 'kenakata/v1/search' ) ),
 		'minChars'   => max( 1, absint( kk_opt( 'search_min_chars' ) ) ),

@@ -136,10 +136,12 @@ if ( kk_opt( 'speed_block_css' ) ) {
 function kk_bad_bots( $kind ) {
 	$list = array(
 		'seo' => array( 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'BLEXBot', 'DataForSeoBot', 'serpstatbot', 'Barkrowler', 'SeekportBot', 'MegaIndex', 'PetalBot', 'Bytespider', 'ImagesiftBot', 'Amazonbot', 'Baiduspider', 'YandexBot', 'Sogou', 'ZoominfoBot', 'trendictionbot', 'AwarioBot', 'Linguee' ),
-		'ai'  => array( 'GPTBot', 'ClaudeBot', 'anthropic-ai', 'CCBot', 'Google-Extended', 'meta-externalagent', 'Diffbot', 'omgili', 'cohere-ai', 'Timpibot' ),
+		'ai'  => array( 'GPTBot', 'ClaudeBot', 'anthropic-ai', 'CCBot', 'meta-externalagent', 'Diffbot', 'omgili', 'cohere-ai', 'Timpibot' ),
 		// AI answer engines (3.25: a switch of their own): their search crawlers only. Fetches made for one person at that
 		// moment (ChatGPT-User, Claude-User, Perplexity-User: also used by the shop's own AI tools and connectors) are never blocked.
-		'ai_search' => array( 'PerplexityBot', 'OAI-SearchBot', 'Claude-SearchBot', 'YouBot' ),
+		// 3.33: Google-Extended moved here. It is only a robots.txt name (Google fetches with its normal crawler, so it
+		// costs no server time); blocking it keeps the shop out of answers in Google's Gemini apps.
+		'ai_search' => array( 'PerplexityBot', 'OAI-SearchBot', 'Claude-SearchBot', 'YouBot', 'Google-Extended' ),
 	);
 	return (array) apply_filters( 'kk_bad_bots', isset( $list[ $kind ] ) ? $list[ $kind ] : array(), $kind );
 }
@@ -622,3 +624,78 @@ function kk_render_health() {
 	}
 	echo '</section></div>';
 }
+
+/**
+ * robots.txt (3.33): another plugin can list a bot this plugin blocks in a group of its own that allows it (for example
+ * an "AI agents welcome" block). Crawlers combine every group that names them, and an Allow wins a tie, so the block
+ * would not work. While a switch is on, the bots it blocks are taken out of other groups; a group left with no
+ * User-agent line is removed with its rules. Kenakata Kit's own group is never touched.
+ */
+function kk_robots_drop_foreign( $txt ) {
+	$bots = array_map( 'strtolower', kk_blocked_bots() );
+	if ( ! $bots ) {
+		return $txt;
+	}
+	$own_mark = '# Kenakata Kit: bots that bring no customers';
+	$lines    = preg_split( '/\r\n|\n/', (string) $txt );
+	$n        = count( $lines );
+	$group    = array(); // line index => group number (User-agent and rule lines only)
+	$kept     = array(); // group number => User-agent lines that stay
+	$own      = array(); // group number => true for our own group
+	$g        = -1;
+	$prev_ua  = false;
+	$last_txt = '';
+	$changed  = false;
+	for ( $i = 0; $i < $n; $i++ ) {
+		$t = trim( $lines[ $i ] );
+		if ( preg_match( '/^user-agent\s*:\s*(.*)$/i', $t, $m ) ) {
+			if ( ! $prev_ua ) {
+				$g++;
+				$kept[ $g ] = 0;
+				$own[ $g ]  = ( $last_txt === $own_mark );
+			}
+			$prev_ua     = true;
+			$group[ $i ] = $g;
+			$name        = strtolower( trim( preg_replace( '/#.*$/', '', $m[1] ) ) );
+			if ( ! $own[ $g ] && in_array( $name, $bots, true ) ) {
+				$lines[ $i ] = null; // this bot is blocked here: leave it out of the other plugin's group
+				$changed     = true;
+			} else {
+				$kept[ $g ]++;
+			}
+		} else {
+			if ( $g >= 0 && preg_match( '/^(allow|disallow|crawl-delay|content-signal)\s*:/i', $t ) ) {
+				$group[ $i ] = $g;
+			}
+			if ( '' !== $t ) {
+				$prev_ua = false;
+			}
+		}
+		if ( '' !== $t ) {
+			$last_txt = $t;
+		}
+	}
+	if ( ! $changed ) {
+		return $txt;
+	}
+	$out  = array();
+	$gone = array(); // line index => true for a comment that only introduced a removed group
+	foreach ( $group as $i => $k ) {
+		if ( 0 === $kept[ $k ] && ( ! isset( $group[ $i - 1 ] ) || $group[ $i - 1 ] !== $k ) ) {
+			for ( $j = $i - 1; $j >= 0 && null !== $lines[ $j ] && 0 === strpos( ltrim( (string) $lines[ $j ] ), '#' ); $j-- ) {
+				$gone[ $j ] = true;
+			}
+		}
+	}
+	for ( $i = 0; $i < $n; $i++ ) {
+		if ( null === $lines[ $i ] || isset( $gone[ $i ] ) ) {
+			continue;
+		}
+		if ( isset( $group[ $i ] ) && 0 === $kept[ $group[ $i ] ] ) {
+			continue; // every bot of this group is blocked by us: its rules go too
+		}
+		$out[] = $lines[ $i ];
+	}
+	return trim( preg_replace( "/\n{3,}/", "\n\n", implode( "\n", $out ) ) ) . "\n";
+}
+add_filter( 'robots_txt', 'kk_robots_drop_foreign', 1000 );

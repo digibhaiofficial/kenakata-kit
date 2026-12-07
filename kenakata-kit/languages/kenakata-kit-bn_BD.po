@@ -73,7 +73,7 @@ msgstr "\"ঠিক ১১ সংখ্যা\" দিলে বেশিরভ�
 msgid "\"How much does it cost?\" on product pages"
 msgstr "প্রোডাক্ট পাতায় \"দাম কত?\""
 
-#: includes/settings-schema.php:567
+#: includes/settings-schema.php:574
 msgid "\"How much does it cost?\" with the live price on product pages."
 msgstr "প্রোডাক্ট পাতায় এখনকার দামসহ \"দাম কত?\"।"
 
@@ -129,7 +129,7 @@ msgstr "\"আগে পেমেন্ট\"-এর জন্য bKash / Nagad / 
 msgid "\"Pill\" puts a soft coloured pill behind the active icon. \"Floating\" is a rounded bar with space around it."
 msgstr "\"পিল\" দিলে বর্তমান পেজের আইকনের পেছনে হালকা রঙের পিল থাকে। \"ভাসমান\" দিলে চারপাশে ফাঁকা রেখে গোল কোণার বার।"
 
-#: includes/settings-schema.php:562
+#: includes/settings-schema.php:569
 msgid "\"Questions\" tab on product pages."
 msgstr "প্রোডাক্ট পেজে \"প্রশ্ন\" ট্যাব।"
 
@@ -329,7 +329,7 @@ msgstr[1] "%sটি প্রোডাক্ট"
 msgid "%s team"
 msgstr "%s টিম"
 
-#: includes/settings-schema.php:561
+#: includes/settings-schema.php:568
 msgid "♡ button, wishlist page and count."
 msgstr "♡ বাটন, উইশলিস্ট পেজ আর সংখ্যা।"
 
@@ -389,7 +389,7 @@ msgstr "প্রোডাক্ট কার্ড আর প্রোডাক
 msgid "A ♡ link to the wishlist page with the number of saved products. Put it in the header next to the cart."
 msgstr "উইশলিস্ট পেজের ♡ লিংক, সেভ করা প্রোডাক্টের সংখ্যাসহ। হেডারে কার্টের পাশে বসান।"
 
-#: includes/settings-schema.php:564
+#: includes/settings-schema.php:571
 msgid "A cart that slides in from the side."
 msgstr "পাশ থেকে খোলা কার্ট।"
 
@@ -397,7 +397,7 @@ msgstr "পাশ থেকে খোলা কার্ট।"
 msgid "A checkout shows in your list only after the customer has been quiet for this long, so people still typing are not bothered."
 msgstr "ক্রেতা এতক্ষণ চুপ থাকলে তবেই চেকআউট আপনার তালিকায় আসে, তাই যারা এখনো লিখছেন তাদের বিরক্ত করা হয় না।"
 
-#: includes/settings-schema.php:543
+#: includes/settings-schema.php:550
 msgid "A clean, mobile-friendly card for every product list."
 msgstr "সাইটের সব প্রোডাক্ট লিস্টে সুন্দর, মোবাইল-বান্ধব কার্ড।"
 
@@ -409,7 +409,7 @@ msgstr "%s-এ একটি কনফার্মেশন পাঠানো �
 msgid "A direct-to-checkout button for any product."
 msgstr "যেকোনো প্রোডাক্টের জন্য সরাসরি চেকআউট বাটন।"
 
-#: includes/settings-schema.php:530
+#: includes/settings-schema.php:537
 msgid "A free check from Cloudflare that real people usually do not even notice. Get the two keys at dash.cloudflare.com → Turnstile → Add site (your site does not need to use Cloudflare)."
 msgstr "Cloudflare-এর ফ্রি যাচাই, আসল মানুষ সাধারণত টেরও পান না। দুটি কী নিন dash.cloudflare.com → Turnstile → Add site থেকে (আপনার সাইট Cloudflare-এ না থাকলেও চলবে)।"
 
@@ -444,6 +444,10 @@ msgstr "বারসহ রেটিং সারাংশ, ছবিসহ র�
 #: includes/settings-schema.php:207
 msgid "A second order from the same phone number is refused within the time below. Cancelled and failed orders do not count."
 msgstr "নির্দিষ্ট সময়ের মধ্যে একই ফোন নম্বর থেকে দ্বিতীয় অর্ডার নেওয়া হবে না। Cancelled আর Failed অর্ডার গোনা হয় না।"
+
+#: includes/settings-schema.php:530
+msgid "A short linked list of the headings at the top of long descriptions, so readers jump to \"How to use\" or \"Side effects\". Built from the headings already in the text; nothing is written into your products. Rank Math then counts it as a table of contents."
+msgstr "বড় বিবরণের ওপরে হেডিংগুলোর একটি ছোট লিংক-তালিকা, যাতে পাঠক সরাসরি \"ব্যবহারবিধি\" বা \"পার্শ্বপ্রতিক্রিয়া\"-তে যেতে পারেন। লেখায় আগে থেকে থাকা হেডিং থেকে বানানো হয়; আপনার প্রোডাক্টে কিছু লেখা হয় না। Rank Math তখন এটাকে সূচিপত্র হিসেবে গণনা করে।"
 
 #: includes/settings-schema.php:21
 msgid "A simple checkout for Bangladeshi customers: name, phone, address, delivery area and optional email."
@@ -544,6 +548,10 @@ msgstr "\"Shipped\" অর্ডার স্ট্যাটাস যোগ ক
 #: includes/license.php:326
 msgid "Add a license key to turn it on. Your other settings and data are kept."
 msgstr "চালু করতে লাইসেন্স কী দিন। আপনার অন্য সেটিংস আর ডেটা যেমন আছে তেমনই থাকবে।"
+
+#: includes/settings-schema.php:531
+msgid "Add a table of contents"
+msgstr "সূচিপত্র যোগ করুন"
 
 #: includes/settings-schema.php:483
 msgid "Add a team member"
@@ -817,7 +825,7 @@ msgstr "হেডারের কার্ট আইকন থেকেও এ�
 msgid "Also show Add to cart in the sticky bar"
 msgstr "স্টিকি বারে Add to cart বাটনও দেখাও"
 
-#: includes/settings-schema.php:569
+#: includes/settings-schema.php:577
 msgid "Always https"
 msgstr "সবসময় https"
 
@@ -853,7 +861,7 @@ msgstr "এই ইমেইলে আগেই অ্যাকাউন্ট �
 msgid "An account with this phone number already exists. Please log in."
 msgstr "এই ফোন নম্বরে আগেই অ্যাকাউন্ট আছে। লগইন করুন।"
 
-#: includes/settings-schema.php:565
+#: includes/settings-schema.php:572
 msgid "An app-like menu at the bottom on phones."
 msgstr "ফোনে নিচে অ্যাপের মতো মেনু।"
 
@@ -1017,7 +1025,7 @@ msgstr "একটা প্রোডাক্টে সর্বোচ্চ {n}
 msgid "At or above this success rate: cash on delivery is fine."
 msgstr "সফলতার হার এই সংখ্যা বা তার বেশি হলে: ক্যাশ অন ডেলিভারি দেওয়া যায়।"
 
-#: includes/settings-schema.php:559
+#: includes/settings-schema.php:566
 msgid "At the bottom of product pages on mobile."
 msgstr "মোবাইলে প্রোডাক্ট পেজের নিচে।"
 
@@ -1199,7 +1207,7 @@ msgstr "সবচেয়ে বেশি বিক্রি হওয়া �
 msgid "Bill to"
 msgstr "ক্রেতা"
 
-#: includes/settings-schema.php:550
+#: includes/settings-schema.php:557
 msgid "bKash / Nagad / Rocket"
 msgstr "bKash / Nagad / Rocket"
 
@@ -1263,7 +1271,7 @@ msgstr "এই ফোন নম্বর থেকে ভবিষ্যতে�
 msgid "Blocked message"
 msgstr "আটকালে যে মেসেজ দেখাবে"
 
-#: includes/settings-schema.php:195 includes/settings-schema.php:197 includes/settings-schema.php:548
+#: includes/settings-schema.php:195 includes/settings-schema.php:197 includes/settings-schema.php:555
 msgid "Blocked numbers"
 msgstr "ব্লক করা নম্বর"
 
@@ -1279,7 +1287,7 @@ msgstr "ভুল ফোন নম্বর আর একই নম্বর থ
 msgid "Blog"
 msgstr "ব্লগ"
 
-#: includes/store-dashboard.php:450
+#: includes/settings-schema.php:532 includes/store-dashboard.php:450
 msgid "Blog posts"
 msgstr "ব্লগ পোস্ট"
 
@@ -1323,6 +1331,10 @@ msgstr "বর্ডারের পুরুত্ব"
 msgid "Bordered"
 msgstr "বর্ডারসহ"
 
+#: includes/settings-schema.php:532
+msgid "Both"
+msgstr "দুটোতেই"
+
 #: includes/settings-schema.php:190
 msgid "Bots and server load"
 msgstr "বট আর সার্ভারের চাপ"
@@ -1331,7 +1343,7 @@ msgstr "বট আর সার্ভারের চাপ"
 msgid "Bots cannot fill the cart through \"add to cart\" links"
 msgstr "বট \"add to cart\" লিংক দিয়ে কার্ট ভরতে পারে না"
 
-#: includes/settings-schema.php:39 includes/settings-schema.php:407 includes/settings-schema.php:565
+#: includes/settings-schema.php:39 includes/settings-schema.php:407 includes/settings-schema.php:572
 msgid "Bottom Bar"
 msgstr "বটম বার"
 
@@ -1791,7 +1803,7 @@ msgstr "স্ট্যাটাস বদলান"
 msgid "Change status to shipped"
 msgstr "স্ট্যাটাস শিপড করুন"
 
-#: includes/settings-schema.php:558
+#: includes/settings-schema.php:565
 msgid "Charges and time on product pages."
 msgstr "প্রোডাক্ট পেজে চার্জ আর সময়।"
 
@@ -2078,6 +2090,10 @@ msgstr "কী দেখাবে"
 #: includes/elementor/misc.php:485
 msgid "Content box"
 msgstr "কনটেন্ট বক্স"
+
+#: includes/toc.php:68 includes/toc.php:69
+msgid "Contents"
+msgstr "সূচি"
 
 #: includes/elementor/misc.php:546 includes/my-account.php:168 includes/wishlist.php:94
 msgid "Continue shopping"
@@ -2415,7 +2431,7 @@ msgstr "শেষ হওয়া সব অর্ডারের মধ্য�
 msgid "Delivery"
 msgstr "ডেলিভারি"
 
-#: includes/settings-schema.php:566
+#: includes/settings-schema.php:573
 msgid "Delivery & returns for Google"
 msgstr "গুগলের জন্য ডেলিভারি ও রিটার্ন"
 
@@ -2455,7 +2471,7 @@ msgstr "অগ্রিম ডেলিভারি চার্জ"
 msgid "Delivery charge in that area"
 msgstr "ওই এলাকায় ডেলিভারি চার্জ"
 
-#: includes/settings-schema.php:566
+#: includes/settings-schema.php:573
 msgid "Delivery charge, time and return policy in the product data."
 msgstr "প্রোডাক্ট-ডাটায় ডেলিভারি চার্জ, সময় ও রিটার্ন নীতি।"
 
@@ -3011,7 +3027,7 @@ msgstr "ভাসমান বাটন (সব পেজে কোণে দে
 msgid "Floating call button"
 msgstr "ভাসমান কল বাটন"
 
-#: includes/settings-schema.php:556
+#: includes/settings-schema.php:563
 msgid "Floating WhatsApp"
 msgstr "ভাসমান WhatsApp"
 
@@ -3235,7 +3251,7 @@ msgstr "গেটওয়ের ঠিকানা"
 msgid "Gateway request"
 msgstr "গেটওয়ে রিকোয়েস্ট"
 
-#: includes/settings-schema.php:530
+#: includes/settings-schema.php:537
 msgid "Get the keys from Cloudflare (free)"
 msgstr "Cloudflare থেকে কী নিন (ফ্রি)"
 
@@ -3295,7 +3311,7 @@ msgstr "শুভেচ্ছার লেখা"
 msgid "Grid (all at once)"
 msgstr "গ্রিড (সব একসাথে)"
 
-#: kenakata-kit.php:986
+#: kenakata-kit.php:992
 msgid "Guide"
 msgstr "গাইড"
 
@@ -3314,6 +3330,14 @@ msgstr "হেডার"
 #: includes/store-dashboard.php:432
 msgid "Heading"
 msgstr "শিরোনাম"
+
+#: includes/settings-schema.php:533
+msgid "Headings in the list"
+msgstr "তালিকায় কোন হেডিং"
+
+#: includes/settings-schema.php:534
+msgid "headings. Short descriptions stay as they are."
+msgstr "টি হেডিং থাকে। ছোট বিবরণ যেমন আছে তেমনই থাকে।"
 
 #: includes/settings-schema.php:339
 msgid "Heart colour when saved"
@@ -3423,7 +3447,7 @@ msgstr "এই ID-গুলো লুকাও"
 msgid "Hide these menu items"
 msgstr "এই মেনু আইটেমগুলো লুকান"
 
-#: includes/settings-schema.php:568
+#: includes/settings-schema.php:576
 msgid "Hide user names"
 msgstr "ইউজারনেম লুকানো"
 
@@ -3683,7 +3707,7 @@ msgstr "ইনভয়েস"
 msgid "Invoice & label"
 msgstr "ইনভয়েস ও লেবেল"
 
-#: includes/settings-schema.php:552
+#: includes/settings-schema.php:559
 msgid "Invoice & label printing"
 msgstr "ইনভয়েস ও লেবেল প্রিন্ট"
 
@@ -3763,7 +3787,7 @@ msgstr "Kenakata Kit Free"
 msgid "Kenakata Kit guide"
 msgstr "কেনাকাটা কিট গাইড"
 
-#: kenakata-kit.php:932
+#: kenakata-kit.php:938
 msgid "Kenakata Kit is paused: it needs WooCommerce 7.0 or newer. Please update WooCommerce."
 msgstr "কেনাকাটা কিট বন্ধ আছে: WooCommerce 7.0 বা নতুন ভার্সন লাগবে। WooCommerce আপডেট করুন।"
 
@@ -3771,7 +3795,7 @@ msgstr "কেনাকাটা কিট বন্ধ আছে: WooCommerce 7
 msgid "Kenakata Kit itself loads in %s ms"
 msgstr "Kenakata Kit নিজে লোড হয় %s ms-এ"
 
-#: kenakata-kit.php:925
+#: kenakata-kit.php:931
 msgid "Kenakata Kit needs the WooCommerce plugin to be installed and active."
 msgstr "কেনাকাটা কিট চালাতে WooCommerce প্লাগিন ইনস্টল ও চালু থাকতে হবে।"
 
@@ -3795,7 +3819,7 @@ msgstr "Kenakata Kit: এই আপডেটে কোনো স্বাক্�
 msgid "Kenakata Kit: your shop uses WooCommerce's new block cart / checkout."
 msgstr "Kenakata Kit: আপনার শপে WooCommerce-এর নতুন ব্লক কার্ট / চেকআউট চলছে।"
 
-#: includes/settings-schema.php:533
+#: includes/settings-schema.php:540
 msgid "Kept private: only the last 4 characters are ever shown. Leave empty to keep the saved key."
 msgstr "গোপন রাখা হয়: শুধু শেষ ৪টি অক্ষর দেখানো হয়। সেভ করা কী রাখতে ফাঁকা রাখুন।"
 
@@ -4019,6 +4043,10 @@ msgstr "ব্র্যান্ড পেজের লিংক"
 msgid "Linked in the product data. Empty = WooCommerce's \"Refund and Returns Policy\" page."
 msgstr "প্রোডাক্ট-ডাটায় এই পাতার লিংক যাবে। খালি রাখলে WooCommerce-এর \"Refund and Returns Policy\" পাতা।"
 
+#: includes/settings-schema.php:575
+msgid "Linked list of headings on long descriptions."
+msgstr "হেডিংয়ের লিংক-তালিকা, বড় বিবরণে।"
+
 #: includes/store-dashboard.php:435
 msgid "List"
 msgstr "তালিকা"
@@ -4123,7 +4151,7 @@ msgstr "লগইন কার্ড (ভিজিটর)"
 msgid "Login has no bot check: turn on Cloudflare Turnstile on this page (free)"
 msgstr "লগইনে বট যাচাই নেই: এই পেজেই Cloudflare Turnstile চালু করুন (ফ্রি)"
 
-#: includes/settings-schema.php:32 includes/settings-schema.php:555
+#: includes/settings-schema.php:32 includes/settings-schema.php:562
 msgid "Login popup"
 msgstr "লগইন পপআপ"
 
@@ -4135,7 +4163,7 @@ msgstr "লগইন সুরক্ষা"
 msgid "Login tab text"
 msgstr "লগইন ট্যাবের লেখা"
 
-#: includes/settings-schema.php:555
+#: includes/settings-schema.php:562
 msgid "Login/registration with phone number."
 msgstr "ফোন নম্বর দিয়ে লগইন/রেজিস্ট্রেশন।"
 
@@ -4195,13 +4223,17 @@ msgstr "স্টক কম"
 msgid "Low to high / oldest first"
 msgstr "ছোট থেকে বড় / পুরনো আগে"
 
-#: includes/settings-schema.php:568
+#: includes/settings-schema.php:576
 msgid "Lowers hacking risk."
 msgstr "হ্যাকিং ঝুঁকি কমায়।"
 
 #: includes/incomplete.php:433
 msgid "Made from an incomplete checkout by %s."
 msgstr "%s অসমাপ্ত চেকআউট থেকে এটি তৈরি করেছেন।"
+
+#: includes/settings-schema.php:533
+msgid "Main and sub headings (H2 + H3)"
+msgstr "মূল ও উপ-হেডিং (H2 + H3)"
 
 #: includes/store-dashboard.php:507
 msgid "Main category (no parent)"
@@ -4210,6 +4242,10 @@ msgstr "মূল ক্যাটাগরি (উপরে কিছু নে�
 #: includes/settings-schema.php:442
 msgid "Main colour"
 msgstr "মূল রঙ"
+
+#: includes/settings-schema.php:533
+msgid "Main headings (H2)"
+msgstr "মূল হেডিং (H2)"
 
 #: includes/store-dashboard.php:405
 msgid "Main picture"
@@ -4331,7 +4367,7 @@ msgstr "কাস্টমারকে মেসেজ"
 msgid "Message when free delivery is unlocked"
 msgstr "ফ্রি ডেলিভারি পেলে বার্তা"
 
-#: includes/settings-schema.php:557
+#: includes/settings-schema.php:564
 msgid "Message with the product name on product pages."
 msgstr "প্রোডাক্ট পেজে প্রোডাক্টের নামসহ মেসেজ।"
 
@@ -4543,7 +4579,7 @@ msgstr "নামের লেখার সাইজ"
 msgid "Name, email and password"
 msgstr "নাম, ইমেইল ও পাসওয়ার্ড"
 
-#: includes/settings-schema.php:545
+#: includes/settings-schema.php:552
 msgid "Name, phone, address, delivery area."
 msgstr "নাম, ফোন, ঠিকানা, ডেলিভারি এরিয়া।"
 
@@ -4615,7 +4651,7 @@ msgstr "কনফার্ম করার মতো নতুন অর্ড�
 msgid "New product"
 msgstr "নতুন প্রোডাক্ট"
 
-#: includes/settings-schema.php:543
+#: includes/settings-schema.php:550
 msgid "New product card"
 msgstr "নতুন প্রোডাক্ট কার্ড"
 
@@ -4667,7 +4703,7 @@ msgstr "ব্র্যান্ড সিস্টেম নেই: WooCommerce
 msgid "No buttons"
 msgstr "কোনো বাটন না"
 
-#: includes/settings-schema.php:549
+#: includes/settings-schema.php:556
 msgid "No cash on delivery for customers who often refuse parcels."
 msgstr "যারা প্রায়ই পার্সেল নেয় না, তাদের জন্য ক্যাশ অন ডেলিভারি নয়।"
 
@@ -4807,7 +4843,7 @@ msgstr "\"admin\" নামে কোনো ইউজার নেই"
 msgid "No WhatsApp number"
 msgstr "WhatsApp নম্বর দেওয়া নেই"
 
-#: includes/elementor/products.php:84 includes/settings-schema.php:420 includes/settings-schema.php:575
+#: includes/elementor/products.php:84 includes/settings-schema.php:420 includes/settings-schema.php:583
 msgid "None"
 msgstr "নেই"
 
@@ -4995,6 +5031,10 @@ msgstr "বন্ধ = শুধু হার্ট আইকন।"
 msgid "Off = only the Checkout button."
 msgstr "বন্ধ = শুধু Checkout বাটন।"
 
+#: includes/settings-schema.php:536
+msgid "Off: only the title shows until it is tapped."
+msgstr "বন্ধ থাকলে: ট্যাপ না করা পর্যন্ত শুধু শিরোনাম দেখা যায়।"
+
 #: includes/bottom-bar.php:26
 msgid "Offers"
 msgstr "অফার"
@@ -5031,7 +5071,7 @@ msgstr "ব্যস্ত শপে ক্যাশ থেকে দেওয�
 msgid "On backorder"
 msgstr "ব্যাকঅর্ডারে"
 
-#: includes/settings-schema.php:535
+#: includes/settings-schema.php:542
 msgid "On checkout"
 msgstr "চেকআউটে"
 
@@ -5039,7 +5079,7 @@ msgstr "চেকআউটে"
 msgid "On hold"
 msgstr "হোল্ডে আছে"
 
-#: includes/settings-schema.php:534
+#: includes/settings-schema.php:541
 msgid "On login and registration"
 msgstr "লগইন ও রেজিস্ট্রেশনে"
 
@@ -5075,7 +5115,7 @@ msgstr "প্রতি লাইনে একটা তথ্য।"
 msgid "One number per line; anything after the number is your note. Numbers blocked from an order are kept separately and are not shown here."
 msgstr "প্রতি লাইনে একটা নম্বর; নম্বরের পরে যা লিখবেন সেটা আপনার নোট। অর্ডার থেকে ব্লক করা নম্বর আলাদা থাকে, এখানে দেখায় না।"
 
-#: includes/settings-schema.php:546
+#: includes/settings-schema.php:553
 msgid "One order per number within a set time."
 msgstr "একই নম্বর থেকে নির্দিষ্ট সময়ে একটাই অর্ডার।"
 
@@ -5095,7 +5135,7 @@ msgstr "এক ট্যাপে বুকিং"
 msgid "One-tap courier booking is ready: %s"
 msgstr "এক চাপে কুরিয়ার বুকিং তৈরি: %s"
 
-#: includes/settings-schema.php:551
+#: includes/settings-schema.php:558
 msgid "One-tap WhatsApp / email with ready text."
 msgstr "তৈরি লেখাসহ এক চাপে WhatsApp / ইমেইল।"
 
@@ -5170,6 +5210,10 @@ msgstr "শুধু সংখ্যা, যেমন 80। খালি রা�
 #: includes/elementor/terms.php:36
 msgid "Only these IDs"
 msgstr "শুধু এই ID-গুলো"
+
+#: includes/settings-schema.php:534
+msgid "Only when the text has at least"
+msgstr "শুধু তখনই, যখন লেখায় অন্তত"
 
 #: includes/admin.php:483
 msgid "Open"
@@ -5363,7 +5407,7 @@ msgstr "অর্ডার তৈরি হয়েছে।"
 msgid "Order history of this number"
 msgstr "এই নম্বরের অর্ডারের ইতিহাস"
 
-#: includes/settings-schema.php:551
+#: includes/settings-schema.php:558
 msgid "Order messages"
 msgstr "অর্ডারের মেসেজ"
 
@@ -5387,7 +5431,7 @@ msgstr "অর্ডার নম্বর, নাম বা ফোন"
 msgid "Order number, products and address after the order."
 msgstr "অর্ডারের পর অর্ডার নম্বর, প্রোডাক্ট আর ঠিকানা।"
 
-#: includes/elementor/misc.php:231 includes/settings-schema.php:557
+#: includes/elementor/misc.php:231 includes/settings-schema.php:564
 msgid "Order on WhatsApp"
 msgstr "WhatsApp-এ অর্ডার"
 
@@ -5443,7 +5487,7 @@ msgstr "স্ট্যাটাস অনুযায়ী অর্ডার"
 msgid "orders in total"
 msgstr "টি অর্ডার মোট"
 
-#: includes/settings-schema.php:553
+#: includes/settings-schema.php:560
 msgid "Orders, products and stock at /dashboard – no wp-admin needed."
 msgstr "/dashboard-এ অর্ডার, প্রোডাক্ট আর স্টক – wp-admin লাগে না।"
 
@@ -5631,7 +5675,7 @@ msgstr "এখন %1$s দিন (ডেলিভারি চার্জ)। �
 msgid "Pay %s now."
 msgstr "এখন %s দিন।"
 
-#: includes/settings-schema.php:200 includes/settings-schema.php:549
+#: includes/settings-schema.php:200 includes/settings-schema.php:556
 msgid "Pay first after many returns"
 msgstr "বারবার ফেরত দিলে আগে পেমেন্ট"
 
@@ -5647,7 +5691,7 @@ msgstr "যেভাবে দেবেন"
 msgid "Payment"
 msgstr "পেমেন্ট"
 
-#: includes/settings-schema.php:550
+#: includes/settings-schema.php:557
 msgid "Payment by hand with Transaction ID."
 msgstr "Transaction ID দিয়ে ম্যানুয়াল পেমেন্ট।"
 
@@ -5775,7 +5819,7 @@ msgstr "ছবির ঘরের লেবেল"
 msgid "Photo from %s"
 msgstr "%s-এর ছবি"
 
-#: includes/settings-schema.php:563
+#: includes/settings-schema.php:570
 msgid "Photo reviews"
 msgstr "ছবিসহ রিভিউ"
 
@@ -6091,7 +6135,7 @@ msgstr "দাম ও স্টক"
 msgid "Price and stock of the chosen option"
 msgstr "বাছাই করা অপশনের দাম ও স্টক"
 
-#: includes/settings-schema.php:567
+#: includes/settings-schema.php:574
 msgid "Price answer"
 msgstr "দামের উত্তর"
 
@@ -6147,7 +6191,7 @@ msgstr "লেবেল প্রিন্ট"
 msgid "Print labels"
 msgstr "লেবেল প্রিন্ট"
 
-#: includes/settings-schema.php:552
+#: includes/settings-schema.php:559
 msgid "Print one order or many at once."
 msgstr "এক বা একসাথে অনেক অর্ডার প্রিন্ট।"
 
@@ -6213,6 +6257,10 @@ msgstr "প্রোডাক্ট সংখ্যা"
 
 #: includes/settings-schema.php:320
 msgid "Product description"
+msgstr "প্রোডাক্টের বিবরণ"
+
+#: includes/settings-schema.php:532
+msgid "Product descriptions"
 msgstr "প্রোডাক্টের বিবরণ"
 
 #: includes/elementor/misc.php:24 includes/elementor/product.php:18 includes/elementor/products.php:53
@@ -6379,7 +6427,7 @@ msgstr "প্রশ্ন পাওয়া যায়নি।"
 msgid "Questions"
 msgstr "প্রশ্নোত্তর"
 
-#: includes/qa.php:72 includes/settings-schema.php:36 includes/settings-schema.php:562
+#: includes/qa.php:72 includes/settings-schema.php:36 includes/settings-schema.php:569
 msgid "Questions & answers"
 msgstr "প্রশ্ন ও উত্তর"
 
@@ -6439,7 +6487,7 @@ msgstr "রেটিং সারাংশ"
 msgid "Rating summary (average + 5-to-1 star bars)"
 msgstr "রেটিং সারাংশ (গড় + ৫ থেকে ১ তারার বার)"
 
-#: includes/settings-schema.php:563
+#: includes/settings-schema.php:570
 msgid "Rating summary and customer photos."
 msgstr "রেটিং সারাংশ আর কাস্টমারের ছবি।"
 
@@ -6491,7 +6539,7 @@ msgstr "লাল ও হলুদ"
 msgid "Red below (% successful)"
 msgstr "লাল (% সফলতার নিচে)"
 
-#: includes/settings-schema.php:569
+#: includes/settings-schema.php:577
 msgid "Redirects http to https."
 msgstr "http থেকে https-এ পাঠায়।"
 
@@ -6535,7 +6583,7 @@ msgstr "স্ট্যাটাস আপডেট করুন"
 msgid "Refunded"
 msgstr "রিফান্ড হয়েছে"
 
-#: includes/settings-schema.php:548
+#: includes/settings-schema.php:555
 msgid "Refuse orders from numbers you blocked."
 msgstr "ব্লক করা নম্বরের অর্ডার নেওয়া হয় না।"
 
@@ -6595,7 +6643,7 @@ msgstr "শুধু WordPress-এর আর দরকার নেই এমন
 msgid "Removes the version number from the page source, so attackers cannot quickly look up known weaknesses."
 msgstr "পেজের সোর্স থেকে ভার্সন নম্বর সরায়, ফলে হ্যাকাররা দ্রুত জানা দুর্বলতা খুঁজতে পারে না।"
 
-#: includes/settings-schema.php:206 includes/settings-schema.php:546
+#: includes/settings-schema.php:206 includes/settings-schema.php:553
 msgid "Repeat-order block"
 msgstr "বারবার অর্ডার আটকানো"
 
@@ -6647,7 +6695,7 @@ msgstr "\"কতটি প্রোডাক্ট\" লেখা"
 msgid "Results shown"
 msgstr "কতটি রেজাল্ট দেখাবে"
 
-#: includes/settings-schema.php:554
+#: includes/settings-schema.php:561
 msgid "Results with image and price while typing."
 msgstr "টাইপ করলেই ছবি আর দামসহ রেজাল্ট।"
 
@@ -6959,7 +7007,7 @@ msgstr "সেকেন্ড"
 msgid "Seconds between slides"
 msgstr "কত সেকেন্ড পর পর"
 
-#: includes/settings-schema.php:450 includes/settings-schema.php:533
+#: includes/settings-schema.php:450 includes/settings-schema.php:540
 msgid "Secret key"
 msgstr "সিক্রেট কী"
 
@@ -7163,7 +7211,7 @@ msgstr "নতুন পাসওয়ার্ড দিন"
 msgid "Set how many products show per page in Kenakata Kit → Product cards → \"Products per page\". The editor shows the newest products as a sample."
 msgstr "প্রতি পেজে কয়টি প্রোডাক্ট দেখাবে তা ঠিক করুন: কেনাকাটা কিট → প্রোডাক্ট কার্ড → \"প্রতি পেজে কতটি প্রোডাক্ট\"। এডিটরে নমুনা হিসেবে নতুন প্রোডাক্ট দেখায়।"
 
-#: kenakata-kit.php:985
+#: kenakata-kit.php:991
 msgid "Settings"
 msgstr "সেটিংস"
 
@@ -7401,6 +7449,10 @@ msgstr "\"মুছুন\" লিংক দেখান"
 msgid "Show the \"View cart\" button"
 msgstr "\"View cart\" বাটন দেখান"
 
+#: includes/settings-schema.php:536
+msgid "Show the list open"
+msgstr "তালিকা খোলা অবস্থায় দেখান"
+
 #: includes/elementor/menu.php:61
 msgid "Show the menu button on"
 msgstr "মেনু বাটন দেখাবে"
@@ -7525,7 +7577,7 @@ msgstr "ভিজিটর ♡ দিয়ে যেসব প্রোডা�
 msgid "Shows the products this visitor opened most recently (newest first, the current product is left out). Nothing is shown to a first-time visitor, so place it lower on the page. The editor shows the newest products as a sample."
 msgstr "এই ভিজিটর সম্প্রতি যে প্রোডাক্টগুলো খুলেছেন (নতুনটা আগে, এই পেজের প্রোডাক্ট বাদে)। প্রথমবার আসা ভিজিটরকে কিছু দেখায় না, তাই পেজের নিচের দিকে রাখুন। এডিটরে নমুনা হিসেবে নতুন প্রোডাক্ট দেখায়।"
 
-#: includes/settings-schema.php:38 includes/settings-schema.php:564
+#: includes/settings-schema.php:38 includes/settings-schema.php:571
 msgid "Side cart"
 msgstr "সাইড কার্ট"
 
@@ -7601,7 +7653,7 @@ msgstr "সাইড কার্ট: View cart বোতাম"
 msgid "Sign in with your phone number or email and your password."
 msgstr "ফোন নম্বর বা ইমেইল আর পাসওয়ার্ড দিয়ে লগইন করুন।"
 
-#: includes/settings-schema.php:545
+#: includes/settings-schema.php:552
 msgid "Simple checkout"
 msgstr "সহজ চেকআউট"
 
@@ -7621,7 +7673,7 @@ msgstr "সাইট"
 msgid "Site checkup"
 msgstr "সাইট চেকআপ"
 
-#: includes/settings-schema.php:532
+#: includes/settings-schema.php:539
 msgid "Site key"
 msgstr "সাইট কী"
 
@@ -7633,7 +7685,7 @@ msgstr "সাইটের অবস্থা"
 msgid "Size"
 msgstr "সাইজ"
 
-#: includes/settings-schema.php:560
+#: includes/settings-schema.php:567
 msgid "Size/colour options as buttons."
 msgstr "সাইজ/রং অপশন বাটন হিসেবে।"
 
@@ -7877,7 +7929,7 @@ msgstr "স্টিকি বারের ব্যাকগ্রাউন্�
 msgid "Sticky bar on mobile"
 msgstr "মোবাইলে স্টিকি বার"
 
-#: includes/settings-schema.php:372 includes/settings-schema.php:559
+#: includes/settings-schema.php:372 includes/settings-schema.php:566
 msgid "Sticky Buy Now bar"
 msgstr "স্টিকি Buy Now বার"
 
@@ -7889,11 +7941,11 @@ msgstr "স্টক"
 msgid "Stock status"
 msgstr "স্টকের অবস্থা"
 
-#: includes/settings-schema.php:530
+#: includes/settings-schema.php:537
 msgid "Stop bots: Cloudflare Turnstile"
 msgstr "বট থামান: Cloudflare Turnstile"
 
-#: includes/settings-schema.php:535
+#: includes/settings-schema.php:542
 msgid "Stops bots placing fake orders. If Cloudflare cannot be reached, the order still goes through."
 msgstr "বটের ভুয়া অর্ডার আটকায়। Cloudflare-এ যোগাযোগ না হলেও অর্ডার ঠিকই হবে।"
 
@@ -7909,7 +7961,7 @@ msgstr "অন্য সাইট আপনার দোকান ফ্রে�
 msgid "Stops people trying many numbers."
 msgstr "অন্যের নম্বর দিয়ে বারবার খোঁজা আটকায়।"
 
-#: includes/settings-schema.php:24 includes/settings-schema.php:553 includes/store-dashboard.php:165
+#: includes/settings-schema.php:24 includes/settings-schema.php:560 includes/store-dashboard.php:165
 msgid "Store dashboard"
 msgstr "স্টোর ড্যাশবোর্ড"
 
@@ -7925,7 +7977,7 @@ msgstr "স্টোর ম্যানেজার (কেনাকাটা)"
 msgid "Store Managers who open wp-admin are sent to the dashboard, and they do not see the admin bar."
 msgstr "স্টোর ম্যানেজার wp-admin খুললে তাঁকে ড্যাশবোর্ডে পাঠানো হয়, আর তিনি অ্যাডমিন বার দেখেন না।"
 
-#: includes/settings-schema.php:544
+#: includes/settings-schema.php:551
 msgid "Straight to checkout in one click."
 msgstr "এক ক্লিকে সরাসরি চেকআউট।"
 
@@ -8016,6 +8068,10 @@ msgstr "সিস্টেম"
 #: includes/settings-schema.php:343
 msgid "Tab title"
 msgstr "ট্যাবের নাম"
+
+#: includes/settings-schema.php:530 includes/settings-schema.php:575
+msgid "Table of contents"
+msgstr "সূচিপত্র"
 
 #: includes/elementor/terms.php:21
 msgid "Tags"
@@ -8169,7 +8225,7 @@ msgstr "Thank You পেজ"
 msgid "Thank you! Your question was sent. We will answer it soon."
 msgstr "ধন্যবাদ! আপনার প্রশ্ন পাঠানো হয়েছে। শিগগিরই উত্তর দেব।"
 
-#: includes/settings-schema.php:23 includes/settings-schema.php:215 includes/settings-schema.php:547
+#: includes/settings-schema.php:23 includes/settings-schema.php:215 includes/settings-schema.php:554
 msgid "Thank-you page"
 msgstr "থ্যাংক-ইউ পেজ"
 
@@ -8933,7 +8989,7 @@ msgstr "নিজস্ব থ্যাংক-ইউ পেজ ব্যবহ�
 msgid "Use at most 3 option types (for example Size, Colour, Fabric)."
 msgstr "সর্বোচ্চ ৩ ধরনের অপশন দিন (যেমন সাইজ, রং, কাপড়)।"
 
-#: includes/settings-schema.php:531
+#: includes/settings-schema.php:538
 msgid "Use Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile ব্যবহার করুন"
 
@@ -9013,7 +9069,7 @@ msgstr "ইউজার আইডি"
 msgid "Username or email address"
 msgstr "ইউজারনেম বা ইমেইল"
 
-#: includes/settings-schema.php:560
+#: includes/settings-schema.php:567
 msgid "Variation buttons"
 msgstr "ভ্যারিয়েশন বাটন"
 
@@ -9197,7 +9253,7 @@ msgstr "WhatsApp বাটন"
 msgid "WhatsApp button colour"
 msgstr "WhatsApp বাটনের রং"
 
-#: includes/settings-schema.php:556
+#: includes/settings-schema.php:563
 msgid "WhatsApp button in the corner of every page."
 msgstr "সব পেজের কোণে WhatsApp বাটন।"
 
@@ -9256,6 +9312,10 @@ msgstr "কাস্টমার নিচে স্ক্রল করলে �
 #: includes/admin.php:895
 msgid "When the plugin is deleted"
 msgstr "প্লাগইন মুছে ফেললে"
+
+#: includes/settings-schema.php:532
+msgid "Where"
+msgstr "কোথায়"
 
 #: includes/settings-schema.php:426
 msgid "Where and when"
@@ -9397,7 +9457,7 @@ msgstr "খুব পুরোনো ব্রাউজারে ইমোজি
 msgid "WordPress admin"
 msgstr "ওয়ার্ডপ্রেস অ্যাডমিন"
 
-#: includes/settings-schema.php:534
+#: includes/settings-schema.php:541
 msgid "wp-login.php, My Account and the login popup. If your site uses another login form (for example the Elementor \"Login\" widget), log out and test it once."
 msgstr "wp-login.php, My Account আর লগইন পপআপ। সাইটে অন্য কোনো লগইন ফর্ম থাকলে (যেমন Elementor-এর \"Login\" উইজেট) লগআউট করে একবার পরীক্ষা করে নিন।"
 
@@ -9513,7 +9573,7 @@ msgstr "আপনার লগইন শেষ হয়ে গেছে। আ�
 msgid "Your name"
 msgstr "আপনার নাম"
 
-#: includes/settings-schema.php:547
+#: includes/settings-schema.php:554
 msgid "Your own page after ordering."
 msgstr "অর্ডারের পর নিজস্ব সুন্দর পেজ।"
 

@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.33.0
+Stable tag: 3.34.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,11 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.34.0 =
+* New: table of contents (SEO & Google → Table of contents, off by default). Long product descriptions (and blog posts, if you choose) get a short linked list of their headings, so readers can jump to "How to use" or "Side effects". It is built from the headings already in the text when the page is shown; nothing is written into your products, and turning it off removes it everywhere.
+* Only texts with at least 3 headings (you can change the number) get the list. A first heading that just repeats the product name stays above the list. Main headings only, or main and sub headings. Open or folded. Plain HTML, no script.
+* When it is on, Rank Math's "Use a table of contents" test passes for these pages (open and update a product to refresh its stored score).
+
 = 3.33.0 =
 * New Elementor widget "Menu (desktop + mobile)": a menu from Appearance → Menus in a row or a column on computers, with drop-downs, and a menu button on phones (or the screens you choose) that opens a panel sliding in from the left or right, a full-screen menu, or a drop-down below the header. The panel can show a logo, a notice, live search, a call button, social links and a line of text, with sub-menus that open on tap. It closes with ×, a tap outside, the Esc key or a tapped link, keeps keyboard focus inside while open and stops the page behind it from scrolling.
 * The panel is moved to the end of the page when it opens, so a sticky header (or anything else in the header) can never cover it or push it down.

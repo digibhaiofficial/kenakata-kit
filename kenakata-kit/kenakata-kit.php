@@ -3,7 +3,7 @@
  * Plugin Name:       Kenakata Kit – WooCommerce Toolkit for Bangladesh
  * Plugin URI:        https://digibhai.com/
  * Description:       Everything a Bangladeshi WooCommerce store needs: Buy Now, simple checkout with delivery areas, fake-order protection, thank-you page, order tracking by phone, live search, login popup, product cards, brand/category carousels, WhatsApp, variation buttons, photo reviews, side cart, mobile bar, wishlist and 22 Elementor widgets. English and Bengali (বাংলা). Settings: left menu → Kenakata Kit.
- * Version:           3.33.0
+ * Version:           3.34.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 
 $GLOBALS['kk_load_ms'] = -microtime( true ); // time spent loading this plugin (Speed & health shows it)
 
-define( 'KK_VERSION', '3.33.0' );
+define( 'KK_VERSION', '3.34.0' );
 define( 'KK_FILE', __FILE__ );
 define( 'KK_DIR', __DIR__ );
 define( 'KK_URL', plugin_dir_url( __FILE__ ) );
@@ -434,6 +434,12 @@ function kk_defaults() {
 		'seo_pricefaq_tag'      => 'h3',
 		'seo_pricefaq_title'    => 'How much does {name} cost?',
 		'seo_pricefaq_text'     => "{name} costs {price} at {site} right now ({stock}).\nDelivery charge: {delivery}. Cash on delivery all over Bangladesh.\nPrices can change over time; the price shown at checkout is the one you pay.",
+		'seo_toc_enable'        => 0,
+		'seo_toc_where'         => 'product',
+		'seo_toc_levels'        => 'h2',
+		'seo_toc_min'           => 3,
+		'seo_toc_title'         => 'Contents',
+		'seo_toc_open'          => 1,
 		'turnstile_enable'      => 0,
 		'turnstile_site'        => '',
 		'turnstile_login'       => 1,
@@ -943,7 +949,7 @@ add_action( 'plugins_loaded', function () {
 		kk_load_admin();
 		require_once KK_DIR . '/includes/updater.php';
 	}
-	foreach ( array( 'rest', 'assets', 'product-card', 'products', 'buy-now', 'cart-guard', 'checkout', 'free-delivery', 'order-guard', 'shield', 'orders', 'courier', 'print', 'manual-pay', 'messaging', 'incomplete', 'search', 'account', 'my-account', 'wishlist', 'qa', 'terms', 'extras', 'variations', 'reviews', 'bottom-bar', 'security', 'speed', 'seo-extras', 'cron-health', 'store-dashboard', 'elementor' ) as $file ) {
+	foreach ( array( 'rest', 'assets', 'product-card', 'products', 'buy-now', 'cart-guard', 'checkout', 'free-delivery', 'order-guard', 'shield', 'orders', 'courier', 'print', 'manual-pay', 'messaging', 'incomplete', 'search', 'account', 'my-account', 'wishlist', 'qa', 'terms', 'extras', 'variations', 'reviews', 'bottom-bar', 'security', 'speed', 'seo-extras', 'toc', 'cron-health', 'store-dashboard', 'elementor' ) as $file ) {
 		if ( ! $pro && in_array( $file, kk_pro_modules(), true ) ) {
 			continue;
 		}

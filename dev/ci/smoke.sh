@@ -561,6 +561,15 @@ check "price block shows the live price and the delivery charges" 'grep -o "<div
 code=$(get "$URL/wp-admin/admin.php?page=kenakata-kit&tab=seo")
 check "SEO & Google tab opens, no PHP errors" '[ "$code" = 200 ] && grep -q "seo_schema_enable" /tmp/body && clean /tmp/body'
 wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["seo_schema_enable"] = 0; $s["seo_pricefaq_enable"] = 0; kk_update_settings( $s );'
+wpc post update "$PID" --post_content='<h2>Test Saree</h2><p>A cotton saree for daily wear.</p><h2>Fabric</h2><p>Cotton.</p><h3>Care</h3><p>Hand wash.</p><h2>How to wear</h2><p>Drape.</p><h2>Delivery</h2><p>All over Bangladesh.</p>' >/dev/null
+curl -sL -o /tmp/body "$URL/?p=$PID"
+check "table of contents off by default" '! grep -q "kk-toc" /tmp/body'
+wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["seo_toc_enable"] = 1; kk_update_settings( $s );'
+curl -sL -o /tmp/body "$URL/?p=$PID"
+check "table of contents: shown once with links to the headings, no PHP errors" '[ "$(grep -o "class=\"kk-toc\"" /tmp/body | wc -l)" = 1 ] && grep -q "href=\"#fabric\"" /tmp/body && grep -q "<h2 id=\"fabric\"" /tmp/body && clean /tmp/body'
+check "table of contents: starts after the name heading, H3 left out by default" '! grep -q "href=\"#test-saree\"" /tmp/body && ! grep -q "href=\"#care\"" /tmp/body'
+check "table of contents: Rank Math sees Kenakata Kit as a TOC plugin" '[ "$(wpc eval "echo implode(\",\", array_keys( apply_filters( \"rank_math/researches/toc_plugins\", array() ) ) );")" = "kenakata-kit/kenakata-kit.php" ]'
+wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["seo_toc_enable"] = 0; kk_update_settings( $s );'
 
 echo "== Shop features in a real browser (dev/e2e-shop.js)"
 kkset '{"card_enable":1,"cart_drawer_enable":1,"cart_drawer_auto_open":1,"wl_enable":1,"search_enable":1,"popup_enable":1,"qa_enable":1,"rv_enable":1,"mnav_enable":1,"turnstile_enable":0}'

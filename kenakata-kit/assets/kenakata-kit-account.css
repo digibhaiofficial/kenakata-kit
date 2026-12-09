@@ -18,8 +18,8 @@
 .kk-account .woocommerce .button, .kk-account .woocommerce button.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 11px 20px; border: 2px solid var(--kk-primary); border-radius: var(--kk-radius); background: var(--kk-primary); color: var(--kk-btn-text, #fff) !important; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
 .kk-account .woocommerce .button:hover, .kk-account .woocommerce button.button:hover { background: var(--kk-primary-hover, var(--kk-primary)); border-color: var(--kk-primary-hover, var(--kk-primary)); color: var(--kk-btn-text, #fff) !important; }
 .kk-account .woocommerce .button:focus-visible { outline: 3px solid var(--kk-text); outline-offset: 2px; }
-.kk-account .woocommerce .button.kk-acc-btn-ghost { background: transparent !important; border-color: var(--kk-primary) !important; color: var(--kk-primary) !important; } /* !important: some themes force a filled background on every WooCommerce button */
-.kk-account .woocommerce .button.kk-acc-btn-ghost:hover { background: var(--kk-soft-primary) !important; color: var(--kk-primary) !important; }
+.kk-account .woocommerce .button.kk-acc-btn-ghost { background: transparent !important; border-color: var(--kk-primary) !important; color: var(--kk-primary-text, var(--kk-primary)) !important; } /* !important: some themes force a filled background on every WooCommerce button */
+.kk-account .woocommerce .button.kk-acc-btn-ghost:hover { background: var(--kk-soft-primary) !important; color: var(--kk-primary-text, var(--kk-primary)) !important; }
 .kk-account .woocommerce-info, .kk-account .woocommerce-message, .kk-account .woocommerce-error { border-radius: var(--kk-radius); }
 
 /* Visitors: login card */
@@ -33,7 +33,7 @@
 .kk-account .woocommerce-form-login__rememberme { display: inline-flex !important; align-items: center; gap: 8px; margin: 0 !important; font-weight: 500 !important; color: var(--kk-text); }
 .kk-account .woocommerce-form-login__rememberme input { width: 18px; height: 18px; margin: 0; accent-color: var(--kk-primary); }
 .kk-account .lost_password { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--kk-border); text-align: center; font-size: 14px; }
-.kk-account .lost_password a { color: var(--kk-primary); font-weight: 600; }
+.kk-account .lost_password a { color: var(--kk-primary-text, var(--kk-primary)); font-weight: 600; }
 .kk-account.is-guest .u-columns.col2-set { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .kk-account.is-guest .u-columns .u-column1, .kk-account.is-guest .u-columns .u-column2 { float: none; width: auto; }
 
@@ -44,7 +44,7 @@
 .kk-account form.lost_reset_password .form-row-first, .kk-account form.lost_reset_password .form-row-last { float: none; width: 100%; }
 .kk-account form.lost_reset_password .woocommerce-Button, .kk-account form.lost_reset_password button.button { width: 100%; min-height: 52px; margin: 0; font-size: 16px; }
 .kk-account .kk-acc-back { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--kk-border); text-align: center; font-size: 14px; }
-.kk-account .kk-acc-back a, .kk-account .kk-acc-note a { color: var(--kk-primary); font-weight: 600; }
+.kk-account .kk-acc-back a, .kk-account .kk-acc-note a { color: var(--kk-primary-text, var(--kk-primary)); font-weight: 600; }
 .kk-account .kk-acc-note { margin: 12px 0 0; font-size: 14px; color: var(--kk-muted); }
 .kk-account.is-guest > .woocommerce > .woocommerce-message, .kk-account.is-guest > .woocommerce > .woocommerce-info, .kk-account.is-guest > .woocommerce > .woocommerce-error { margin: 0 0 20px; }
 @media (max-width: 767px) { .kk-account .kk-acc-form-title { font-size: 24px; } }
@@ -55,7 +55,7 @@
 .kk-account .woocommerce-MyAccount-navigation ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .kk-account .woocommerce-MyAccount-navigation li { margin: 0; }
 .kk-account .woocommerce-MyAccount-navigation li a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: var(--kk-text); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color .15s, color .15s; }
-.kk-account .woocommerce-MyAccount-navigation li a:hover, .kk-account .woocommerce-MyAccount-navigation li.is-active a { background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-account .woocommerce-MyAccount-navigation li a:hover, .kk-account .woocommerce-MyAccount-navigation li.is-active a { background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-account .woocommerce-MyAccount-navigation-link--customer-logout { margin-top: 6px !important; padding-top: 6px; border-top: 1px solid var(--kk-border); }
 .kk-account .woocommerce-MyAccount-navigation-link--customer-logout a { color: #B42318; }
 .kk-account .woocommerce-MyAccount-navigation-link--customer-logout a:hover { background: #FEF3F2; color: #B42318; }
@@ -76,9 +76,9 @@
 .kk-account--menu-top .woocommerce-MyAccount-navigation-link--customer-logout { margin: 0 0 0 auto !important; padding: 0; border: 0; }
 /* content */
 .kk-account .woocommerce-MyAccount-content { float: none; width: auto; min-height: 320px; padding: 32px; background: #fff; border: 1px solid var(--kk-border); border-radius: 18px; font-size: 16px; line-height: 1.7; }
-.kk-account .woocommerce-MyAccount-content a:not(.button):not(.kk-acc-card) { color: var(--kk-primary); font-weight: 600; }
+.kk-account .woocommerce-MyAccount-content a:not(.button):not(.kk-acc-card) { color: var(--kk-primary-text, var(--kk-primary)); font-weight: 600; }
 .kk-account .woocommerce-MyAccount-content h2, .kk-account .woocommerce-MyAccount-content h3 { margin: 0 0 12px; font-size: 20px; font-weight: 700; line-height: 1.3; }
-.kk-account .woocommerce-MyAccount-content mark { padding: 2px 8px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary); font-weight: 600; }
+.kk-account .woocommerce-MyAccount-content mark { padding: 2px 8px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); font-weight: 600; }
 .kk-account .woocommerce-MyAccount-content:has(.kk-acc-dash) > p { display: none; } /* our dashboard replaces WooCommerce's two text lines */
 /* dashboard */
 .kk-acc-dash { display: grid; gap: 20px; }
@@ -98,7 +98,7 @@
 .kk-account .kk-acc-last__actions .button { min-height: 40px; padding: 8px 16px; font-size: 14px; }
 .kk-acc-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.4; }
 .kk-acc-pill--info { background: #E8F1FD; color: #1D4ED8; }
-.kk-acc-pill--ok { background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-acc-pill--ok { background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-acc-pill--wait { background: #FFF4E5; color: #8A4B00; }
 .kk-acc-pill--bad { background: #FEF3F2; color: #B42318; }
 .kk-acc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
@@ -106,7 +106,7 @@
 .kk-acc-card { display: flex; align-items: center; gap: 14px; height: 100%; padding: 18px; border: 1px solid var(--kk-border); border-radius: 14px; background: #fff; color: var(--kk-text) !important; text-decoration: none !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
 .kk-acc-card:hover { border-color: var(--kk-primary); box-shadow: 0 12px 24px -18px rgba(16, 23, 20, .45); transform: translateY(-2px); }
 .kk-acc-card:focus-visible { outline: 3px solid var(--kk-primary); outline-offset: 2px; }
-.kk-acc-card__icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-acc-card__icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-acc-card__icon .kk-ico { width: 22px; height: 22px; }
 .kk-acc-card__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .kk-acc-card__text strong { font-size: 15px; color: var(--kk-text); }

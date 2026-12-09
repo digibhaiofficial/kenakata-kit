@@ -43,7 +43,7 @@ html body .kk-pcard a.kk-pcard__btn--buy { background-color: var(--kk-accent) !i
 html body .kk-pcard a.kk-pcard__btn--buy:hover { background-color: var(--kk-accent-hover) !important; color: var(--kk-btn-text, #fff) !important; border-color: var(--kk-accent-hover); }
 html body .kk-pcard a.kk-pcard__btn { font-family: var(--kk-font); text-transform: var(--kk-btn-transform); letter-spacing: normal; text-decoration: none; box-shadow: none; }
 html body .kk-pcard .kk-pcard__title a { color: var(--kk-text) !important; text-decoration: none; }
-html body .kk-pcard .kk-pcard__title a:hover { color: var(--kk-primary) !important; }
+html body .kk-pcard .kk-pcard__title a:hover { color: var(--kk-primary-text, var(--kk-primary)) !important; }
 html body ul.products li.product .kk-pcard__price .price { display: flex !important; margin: 0 !important; color: var(--kk-price, var(--kk-text)) !important; font-size: var(--kk-card-price-size, 17px); font-weight: 700; }
 html body ul.products li.product .kk-pcard__price del { display: inline !important; opacity: 1 !important; color: var(--kk-muted) !important; font-size: .8em; font-weight: 400; }
 html body ul.products li.product .kk-pcard__price ins { display: inline !important; font-weight: inherit; }

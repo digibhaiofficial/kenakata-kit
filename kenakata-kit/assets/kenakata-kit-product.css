@@ -15,13 +15,13 @@
 .kk-qa__q, .kk-qa__a { display: flex; gap: 12px; align-items: flex-start; }
 .kk-qa__a { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--kk-border); }
 .kk-qa__mark { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--kk-soft); color: var(--kk-text); font-size: 14px; font-weight: 800; }
-.kk-qa__mark--a { background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-qa__mark--a { background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-qa__text { margin: 0; font-size: 15px; line-height: 1.6; }
 .kk-qa__q .kk-qa__text { font-weight: 600; }
 .kk-qa__text p { margin: 0 0 6px; }
 .kk-qa__text p:last-child { margin-bottom: 0; }
 .kk-qa__meta { margin: 4px 0 0; font-size: 13px; color: var(--kk-muted); }
-.kk-qa__badge { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary); font-weight: 700; }
+.kk-qa__badge { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); font-weight: 700; }
 .kk-qa__empty, .kk-qa__none { margin: 0 0 24px; color: var(--kk-muted); }
 .kk-qa__form { padding: 22px; border-radius: 16px; background: var(--kk-soft); }
 .kk-qa__form h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
@@ -37,7 +37,7 @@
 .kk-qa__field .required { color: var(--kk-accent); text-decoration: none; }
 .kk-qa__msg { min-height: 0; margin: 0 0 12px; font-size: 14px; font-weight: 600; }
 .kk-qa__msg:empty { display: none; }
-.kk-qa__msg.is-ok { color: var(--kk-primary); }
+.kk-qa__msg.is-ok { color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-qa__msg.is-error { color: #B42318; }
 .kk-qa .kk-qa__submit { min-height: 46px; padding: 0 24px; border-radius: var(--kk-radius); background: var(--kk-primary) !important; color: var(--kk-btn-text, #fff) !important; font-weight: 700; }
 .kk-qa .kk-qa__submit:disabled { opacity: .6; }
@@ -51,7 +51,7 @@
 .kk-reviews__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 #reviews.kk-reviews .kk-reviews__title { margin: 0; font-size: 22px; line-height: 1.3; font-weight: 700; color: var(--kk-text); }
 .kk-reviews__count { color: var(--kk-muted); font-weight: 400; }
-body a.kk-reviews__write { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 18px; border: 1.5px solid var(--kk-primary); border-radius: var(--kk-btn-radius, 6px); background: transparent; color: var(--kk-primary); font-weight: 700; font-size: 14px; text-decoration: none; transition: background-color .15s, color .15s; }
+body a.kk-reviews__write { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 18px; border: 1.5px solid var(--kk-primary); border-radius: var(--kk-btn-radius, 6px); background: transparent; color: var(--kk-primary-text, var(--kk-primary)); font-weight: 700; font-size: 14px; text-decoration: none; transition: background-color .15s, color .15s; }
 body a.kk-reviews__write:hover, body a.kk-reviews__write:focus-visible { background: var(--kk-primary); color: var(--kk-btn-text, #fff); }
 .kk-reviews__write .kk-ico { width: 18px; height: 18px; }
 body a.kk-reviews__write--big { min-height: var(--kk-btn-height, 46px); background: var(--kk-primary); color: var(--kk-btn-text, #fff); }
@@ -93,7 +93,7 @@ html body #reviews.kk-reviews #comments ol.commentlist li .comment-text .descrip
 .kk-review__avatar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: hsl(var(--kk-av-h, 150) 45% 92%); color: hsl(var(--kk-av-h, 150) 45% 28%); font-weight: 800; font-size: 15px; letter-spacing: .02em; }
 .kk-review__rating { margin: 0 0 2px; font-size: 15px; line-height: 1; }
 #reviews.kk-reviews .woocommerce-review__author { color: var(--kk-text); font-size: 15px; font-weight: 700; }
-#reviews.kk-reviews .woocommerce-review__verified { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary); font-style: normal; font-size: 12px; font-weight: 600; }
+#reviews.kk-reviews .woocommerce-review__verified { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); font-style: normal; font-size: 12px; font-weight: 600; }
 #reviews.kk-reviews .woocommerce-review__dash { display: none; }
 #reviews.kk-reviews .woocommerce-review__awaiting-approval { display: block; margin-bottom: 6px; padding: 6px 10px; border-radius: 6px; background: #FFF6E5; color: #8A5300; font-size: 13px; font-style: normal; }
 .kk-review__photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -132,7 +132,7 @@ html body .kk-reviews__form p.stars a:focus-visible { outline: 2px solid var(--k
 .kk-photo-field { position: relative; }
 .kk-photo-field__label { display: block; margin: 0 0 6px; font-weight: 600; font-size: 14px; }
 .kk-photo-field__input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
-.kk-photo-field__drop { display: inline-flex !important; align-items: center; gap: 8px; min-height: 44px; margin: 0 !important; padding: 8px 16px; border: 1.5px dashed var(--kk-primary); border-radius: var(--kk-input-radius, 8px); background: var(--kk-soft-primary); color: var(--kk-primary) !important; font-weight: 600 !important; cursor: pointer; }
+.kk-photo-field__drop { display: inline-flex !important; align-items: center; gap: 8px; min-height: 44px; margin: 0 !important; padding: 8px 16px; border: 1.5px dashed var(--kk-primary); border-radius: var(--kk-input-radius, 8px); background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)) !important; font-weight: 600 !important; cursor: pointer; }
 .kk-photo-field__drop .kk-ico { width: 20px; height: 20px; }
 .kk-photo-field__input:focus-visible + .kk-photo-field__drop { outline: 3px solid var(--kk-text); outline-offset: 2px; }
 .kk-photo-field__hint { margin: 6px 0 0; font-size: 12px; color: var(--kk-muted); }
@@ -197,17 +197,17 @@ html body .kk-atc button.single_add_to_cart_button.button:hover { background-col
 .kk-atc--no-qty .quantity { display: none !important; }
 .kk-atc--no-buy .kk-buy-now--single { display: none !important; }
 .kk-atc .stock { margin: 0 0 10px; font-weight: 600; }
-.kk-atc .stock.in-stock { color: var(--kk-primary); }
+.kk-atc .stock.in-stock { color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-atc .stock.out-of-stock { color: #B42318; }
 /* Product brand: "Brand: [logo] Name" */
 .kk-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--kk-brand-gap, 8px); font-family: var(--kk-font); font-size: 14px; line-height: 1.3; }
 .kk-brand__label { font-weight: 700; color: var(--kk-text); }
 .kk-brand__list { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-.kk-brand__item { display: inline-flex; align-items: center; gap: var(--kk-brand-gap, 8px); color: var(--kk-primary); font-weight: 600; text-decoration: none !important; }
+.kk-brand__item { display: inline-flex; align-items: center; gap: var(--kk-brand-gap, 8px); color: var(--kk-primary-text, var(--kk-primary)); font-weight: 600; text-decoration: none !important; }
 a.kk-brand__item:hover .kk-brand__name { text-decoration: underline; text-underline-offset: 3px; }
 .kk-brand__logo { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--kk-brand-logo, 32px); height: var(--kk-brand-logo, 32px); padding: 2px; overflow: hidden; border: 1px solid var(--kk-border); border-radius: 8px; background: #fff; }
 .kk-brand__logo img { display: block; width: 100% !important; height: 100% !important; max-width: none; object-fit: contain; margin: 0; border-radius: 0; }
-.kk-brand__logo--letter { background: var(--kk-soft-primary); color: var(--kk-primary); font-size: calc(var(--kk-brand-logo, 32px) * .45); font-weight: 700; }
+.kk-brand__logo--letter { background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); font-size: calc(var(--kk-brand-logo, 32px) * .45); font-weight: 700; }
 
 /* Stock status (Product Stock widget): small coloured dot before the text */
 .single-product .elementor-widget-woocommerce-product-stock .stock { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }

@@ -27,7 +27,7 @@
 }
 .kk-term-card > a:hover{ border-color: var(--kk-primary); transform: translateY(-2px); box-shadow: 0 10px 24px -18px rgba(16, 23, 20, .45); }
 .kk-term-card > a:focus-visible{ outline: 3px solid var(--kk-primary); outline-offset: 2px; }
-.kk-term-card__media{ display: flex; align-items: center; justify-content: center; flex: none; width: var(--kk-term-img, 72px); max-width: 100%; height: auto; aspect-ratio: 1 / 1; margin-bottom: 6px; border-radius: 50%; overflow: hidden; background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-term-card__media{ display: flex; align-items: center; justify-content: center; flex: none; width: var(--kk-term-img, 72px); max-width: 100%; height: auto; aspect-ratio: 1 / 1; margin-bottom: 6px; border-radius: 50%; overflow: hidden; background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-tone-1 .kk-term-card__media{ background: var(--kk-soft-accent); color: var(--kk-accent); }
 .kk-tone-2 .kk-term-card__media{ background: var(--kk-soft); color: var(--kk-text); }
 .kk-term-card.has-image .kk-term-card__media{ background: #fff; border: 1px solid var(--kk-border); }
@@ -50,6 +50,6 @@
 .kk-terms-all{ margin: 12px 0 0; text-align: center; }
 .kk-terms-all a{ font-weight: 600; text-decoration: none; }
 .kk-terms-all a:hover{ text-decoration: underline; }
-.kk-term-card.has-word .kk-term-card__media{ background: #fff; border: 1px solid var(--kk-border); color: var(--kk-primary); }
+.kk-term-card.has-word .kk-term-card__media{ background: #fff; border: 1px solid var(--kk-border); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-term-card__word{ display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-width: 100%; padding: 0 10%; font-size: max(11px, calc(var(--kk-term-img, 72px) * .14)); font-weight: 800; line-height: 1.15; letter-spacing: .02em; text-align: center; text-transform: uppercase; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .kk-term-card > a, .kk-term-card > a:hover { transition: none !important; transform: none; } }

@@ -21,7 +21,7 @@
 .kk-delivery-area input[type=radio] { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .kk-delivery-area label.radio { display: flex !important; align-items: center; justify-content: center; text-align: center; min-height: var(--kk-input-height, 56px); margin: 0 !important; padding: 10px; border: 2px solid var(--kk-border); border-radius: var(--kk-input-radius, 8px); background: #fff; font-weight: 600; cursor: pointer; transition: border-color .15s, background-color .15s; }
 .kk-delivery-area label.radio:hover { border-color: var(--kk-primary); }
-.kk-delivery-area input[type=radio]:checked + label.radio { border-color: var(--kk-primary); background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-delivery-area input[type=radio]:checked + label.radio { border-color: var(--kk-primary); background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-delivery-area input[type=radio]:focus-visible + label.radio { outline: 3px solid var(--kk-text); outline-offset: 2px; }
 .kk-delivery-area label.radio .required { display: none; } /* newer WooCommerce adds a * to every option */
 .kk-area-prompt { display: none; padding: 12px; margin: 0 0 12px; border-radius: var(--kk-radius); background: #FFF4E5; color: #8A4B00; font-size: 14px; font-weight: 600; text-align: center; }

@@ -41,7 +41,7 @@
 .kk-order__head h3 { margin: 0 0 4px; }
 .kk-status { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; background: var(--kk-soft); color: var(--kk-text); }
 .kk-status--processing { background: #FFF4E5; color: #8A4B00; }
-.kk-status--shipped { background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-status--shipped { background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-status--done { background: var(--kk-primary); color: var(--kk-btn-text, #fff); }
 .kk-status--cancelled { background: #FEF3F2; color: #B42318; }
 .kk-steps { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0 0 16px; padding: 0; counter-reset: s; }

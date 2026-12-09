@@ -74,11 +74,126 @@ function kk_css_vars( $selector = ':root' ) {
 		'--kk-rm-color'        => kk_opt( 'rm_color' ) ? kk_opt( 'rm_color' ) : 'var(--kk-primary)',
 		'--kk-wl-color'        => kk_opt( 'wl_color' ) ? kk_opt( 'wl_color' ) : '#E11D48',
 	);
+	if ( kk_opt( 'auto_contrast' ) ) {
+		$vars = array_merge( $vars, kk_contrast_vars( $el ) );
+	}
 	$css = $selector . '{';
 	foreach ( $vars as $k => $v ) {
 		$css .= $k . ':' . str_replace( array( '{', '}', ';', '<' ), '', wp_strip_all_tags( (string) $v ) ) . ';';
 	}
 	return $css . '}';
+}
+
+/** A #RGB / #RRGGBB colour as #RRGGBB, or '' when it is anything else (empty, var(), rgba…). */
+function kk_hex6( $c ) {
+	$c = trim( (string) $c );
+	if ( preg_match( '/^#([0-9a-f]{3})$/i', $c, $m ) ) {
+		$c = '#' . $m[1][0] . $m[1][0] . $m[1][1] . $m[1][1] . $m[1][2] . $m[1][2];
+	}
+	return preg_match( '/^#[0-9a-f]{6}$/i', $c ) ? strtoupper( $c ) : '';
+}
+
+/** WCAG contrast ratio of two #RRGGBB colours (1 to 21). */
+function kk_contrast( $a, $b ) {
+	$lum = function ( $hex ) {
+		$out = array();
+		foreach ( array( 1, 3, 5 ) as $i ) {
+			$v     = hexdec( substr( $hex, $i, 2 ) ) / 255;
+			$out[] = $v <= 0.03928 ? $v / 12.92 : pow( ( $v + 0.055 ) / 1.055, 2.4 );
+		}
+		return 0.2126 * $out[0] + 0.7152 * $out[1] + 0.0722 * $out[2];
+	};
+	$l1 = $lum( $a );
+	$l2 = $lum( $b );
+	return ( max( $l1, $l2 ) + 0.05 ) / ( min( $l1, $l2 ) + 0.05 );
+}
+
+/**
+ * The same colour made darker (or lighter) in small steps until it reaches the contrast $min against $against.
+ * The hue stays, so a green stays green. Returns the colour unchanged when it is already readable.
+ *
+ * @param string $hex     #RRGGBB colour to change.
+ * @param string $against #RRGGBB colour it has to stand out from.
+ * @param float  $min     Contrast to reach (4.5 = WCAG AA for normal text).
+ * @return string #RRGGBB
+ */
+function kk_shade_for_contrast( $hex, $against, $min = 4.5 ) {
+	if ( kk_contrast( $hex, $against ) >= $min ) {
+		return $hex;
+	}
+	$to_dark = kk_contrast( $against, '#000000' ) > kk_contrast( $against, '#FFFFFF' ); // light background: go darker
+	$rgb     = array( hexdec( substr( $hex, 1, 2 ) ), hexdec( substr( $hex, 3, 2 ) ), hexdec( substr( $hex, 5, 2 ) ) );
+	for ( $step = 1; $step <= 20; $step++ ) {
+		$t   = $step / 20;
+		$out = '#';
+		foreach ( $rgb as $v ) {
+			$out .= sprintf( '%02X', (int) round( $to_dark ? $v * ( 1 - $t ) : $v + ( 255 - $v ) * $t ) );
+		}
+		if ( kk_contrast( $out, $against ) >= $min ) {
+			return $out;
+		}
+	}
+	return $to_dark ? '#000000' : '#FFFFFF';
+}
+
+/**
+ * A colour from Elementor's active kit (Site Settings → Global Colors), e.g. 'primary', or '' when it cannot be read.
+ * Read once per page; only public Elementor methods, and nothing happens without Elementor.
+ */
+function kk_elementor_color( $id ) {
+	static $colors = null;
+	if ( null === $colors ) {
+		$colors = array();
+		if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->kits_manager ) && method_exists( \Elementor\Plugin::$instance->kits_manager, 'get_active_kit_for_frontend' ) ) {
+			try {
+				$kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit_for_frontend();
+				$set = $kit ? $kit->get_settings( 'system_colors' ) : array();
+				foreach ( (array) $set as $c ) {
+					if ( isset( $c['_id'], $c['color'] ) ) {
+						$colors[ $c['_id'] ] = kk_hex6( $c['color'] );
+					}
+				}
+			} catch ( \Throwable $e ) {
+				$colors = array();
+			}
+		}
+	}
+	return isset( $colors[ $id ] ) ? $colors[ $id ] : '';
+}
+
+/**
+ * "Keep text readable" (3.35, off by default): where a chosen colour is too light for the text on it, a slightly
+ * darker shade of the same colour is used. Worked out once in PHP: a few bytes of CSS variables, no script.
+ *
+ * @param bool $el Whether the Elementor global colours are in use.
+ * @return array CSS variable => value (only the ones that change).
+ */
+function kk_contrast_vars( $el ) {
+	$out = array();
+	// Discount badge: keep the text colour, darken (or lighten) the badge until the text reads well.
+	$badge = kk_hex6( kk_opt( 'color_badge' ) );
+	$btext = kk_hex6( kk_opt( 'color_badge_text' ) );
+	if ( $badge && $btext && kk_contrast( $badge, $btext ) < 4.5 ) {
+		$out['--kk-badge'] = kk_shade_for_contrast( $badge, $btext );
+	}
+	// Text on the WhatsApp button (desktop): a dark shade of the button colour when the chosen text colour is too faint.
+	$wa  = kk_hex6( kk_opt( 'wa_float_color' ) );
+	$ico = kk_hex6( kk_opt( 'float_icon_color' ) );
+	if ( $wa && $ico && kk_contrast( $wa, $ico ) < 4.5 ) {
+		$out['--kk-float-text'] = kk_shade_for_contrast( $wa, $wa );
+	}
+	// Links, brand names and small labels in the primary colour.
+	$primary = $el ? kk_elementor_color( 'primary' ) : '';
+	if ( ! $primary ) {
+		$primary = kk_hex6( kk_opt( 'color_primary' ) );
+	}
+	// Measured against the light primary tint too (labels such as the brand letter sit on it): the harder of the two counts.
+	$tint = kk_hex6( kk_opt( 'color_surface_brand' ) );
+	$bg   = $tint && kk_contrast( $primary ? $primary : '#000000', $tint ) < kk_contrast( $primary ? $primary : '#000000', '#FFFFFF' ) ? $tint : '#FFFFFF';
+	if ( $primary && kk_contrast( $primary, $bg ) < 4.5 ) {
+		$out['--kk-primary-text'] = kk_shade_for_contrast( $primary, $bg );
+	}
+	return $out;
 }
 
 /** Body classes describing layout choices (used by the CSS). */

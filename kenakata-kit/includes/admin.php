@@ -284,6 +284,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		'on'     => __( 'On', 'kenakata-kit' ),
 		'off'    => __( 'Off', 'kenakata-kit' ),
 		'icons'  => array_map( 'kk_icon', array_combine( array_keys( kk_bbar_icons() ), array_keys( kk_bbar_icons() ) ) ),
+		'lowContrast' => __( 'Hard to read: contrast %s:1 with its background (4.5:1 or more is easy to read). Pick a darker or lighter colour, or turn on Design → Keep text readable.', 'kenakata-kit' ),
 		'tooMany'=> __( 'More than 5 items are switched on. Labels may get cramped on small phones.', 'kenakata-kit' ),
 	) );
 } );

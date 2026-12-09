@@ -71,6 +71,7 @@ function kk_fields() {
 		/* ---------------- Design ---------------- */
 		'h_colors'             => kk_f( 'design', 'heading', __( 'Colour', 'kenakata-kit' ), __( 'Buttons, links, badges, checkout, search and popup all use these colours.', 'kenakata-kit' ) ),
 		'use_elementor_colors' => kk_f( 'design', 'toggle', __( 'Use Elementor Global Colors', 'kenakata-kit' ), __( 'When on, the Primary, Accent and Text colours from Elementor Site Settings are used instead of the colours below, so the whole site stays consistent.', 'kenakata-kit' ) ),
+		'auto_contrast'        => kk_f( 'design', 'toggle', __( 'Keep text readable', 'kenakata-kit' ), __( 'When a colour is too light for the text on it, a slightly darker shade of the same colour is used: the discount badge, the text on the WhatsApp button, and links or brand names in the primary colour. Colours that are already easy to read stay as they are.', 'kenakata-kit' ) ),
 		'color_primary'        => kk_f( 'design', 'color', __( 'Primary colour', 'kenakata-kit' ), __( 'Add to cart button, links, selected delivery area.', 'kenakata-kit' ) ),
 		'color_primary_hover'  => kk_f( 'design', 'color', __( 'Primary colour: hover', 'kenakata-kit' ) ),
 		'color_accent'         => kk_f( 'design', 'color', __( 'Accent colour', 'kenakata-kit' ), __( 'Buy Now button. Use a dark enough colour for white text.', 'kenakata-kit' ) ),

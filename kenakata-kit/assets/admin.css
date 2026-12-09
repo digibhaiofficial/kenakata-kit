@@ -38,6 +38,7 @@
 .kk-row__label label { font-weight: 600; font-size: 14px; }
 .kk-row__desc { margin: 4px 0 0; color: var(--a-muted); font-size: 13px; line-height: 1.55; }
 .kk-row__control { padding-top: 2px; }
+.kk-contrast-warn { margin: 6px 0 0; padding: 6px 10px; border-left: 3px solid #b45309; background: #fffbeb; color: #78350f; font-size: 13px; }
 .kk-row__control input[type=text], .kk-row__control select, .kk-row__control textarea { width: 100%; max-width: 480px; }
 .kk-row--textarea .kk-row__control textarea { max-width: none; }
 .kk-row__control select { min-height: 36px; }

@@ -129,6 +129,38 @@ jQuery(function ($) {
 		});
 	}
 
+	/* Contrast warning (3.35): a short note under a text colour that is hard to read on its background. */
+	var PAIRS = [['color_badge_text', 'color_badge'], ['btn_text_color', 'color_primary'], ['btn_text_color', 'color_accent'], ['float_icon_color', 'wa_float_color']];
+	function lum(hex) {
+		var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim());
+		if (!m) return null;
+		var h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+		var c = [0, 2, 4].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+		return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+	}
+	function checkContrast() {
+		if (!A.lowContrast) return;
+		var worst = {};
+		PAIRS.forEach(function (p) {
+			var a = lum(valueOf(p[0])), b = lum(valueOf(p[1]));
+			if (a === null || b === null) return;
+			var r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+			if (!(p[0] in worst) || r < worst[p[0]]) worst[p[0]] = r;
+		});
+		Object.keys(worst).forEach(function (k) {
+			var $row = $form.find('.kk-row[data-key="' + k + '"] .kk-row__control');
+			var $note = $row.find('.kk-contrast-warn');
+			if (worst[k] >= 4.5) { $note.remove(); return; }
+			if (!$note.length) $note = $('<p class="kk-contrast-warn" role="status"></p>').appendTo($row);
+			$note.text(A.lowContrast.replace('%s', worst[k].toFixed(1)));
+		});
+	}
+	if ($form.length) {
+		checkContrast();
+		$form.on('input change', 'input', function () { setTimeout(checkContrast, 0); });
+		$('.kk-color').each(function () { $(this).wpColorPicker('option', 'change', (function (input, prev) { return function (e, ui) { if (prev) prev(e, ui); $(input).val(ui.color.toString()); setTimeout(checkContrast, 0); }; })(this, $(this).wpColorPicker('option', 'change'))); });
+	}
+
 	/* Dashboard switches (AJAX) */
 	var $status = $('.kk-module-status');
 	var queue = $.Deferred().resolve().promise(); // one save at a time, so quick clicks never overwrite each other

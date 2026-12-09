@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.34.0
+Stable tag: 3.35.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,11 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.35.0 =
+* Fixed: the sale badge on the product page (and in other WooCommerce lists) now uses Design → Discount badge colour and text colour, like the badge on the product cards. Before, it took the theme's colours, so a shop needed extra CSS to make it readable.
+* New: Design → Keep text readable (off by default). When a colour is too light for the text on it, a slightly darker shade of the same colour is used for the discount badge, the text on the WhatsApp button, and links, brand names and small labels in the primary colour. It also reads the Elementor primary colour when "Use Elementor Global Colors" is on. Worked out once on the server: a few bytes of CSS, no script.
+* New: the settings screen warns under a text colour that is hard to read on its background (badge, buttons, WhatsApp button), with the contrast number.
+
 = 3.34.0 =
 * New: table of contents (SEO & Google → Table of contents, off by default). Long product descriptions (and blog posts, if you choose) get a short linked list of their headings, so readers can jump to "How to use" or "Side effects". It is built from the headings already in the text when the page is shown; nothing is written into your products, and turning it off removes it everywhere.
 * Only texts with at least 3 headings (you can change the number) get the list. A first heading that just repeats the product name stays above the list. Main headings only, or main and sub headings. Open or folded. Plain HTML, no script.

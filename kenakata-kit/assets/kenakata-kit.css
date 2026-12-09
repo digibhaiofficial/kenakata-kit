@@ -12,7 +12,7 @@
 .kk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--kk-btn-height, 46px); padding: 12px 24px; border-radius: var(--kk-btn-radius, 6px); border: 2px solid transparent; font-family: var(--kk-font); font-size: var(--kk-btn-font-size, 15px); font-weight: var(--kk-btn-weight, 600); text-transform: var(--kk-btn-transform, none); line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
 .kk-btn--primary { background: var(--kk-primary) !important; color: var(--kk-btn-text, #fff) !important; }
 .kk-btn--primary:hover { background: var(--kk-primary-hover) !important; color: var(--kk-btn-text, #fff) !important; }
-.kk-btn--outline { background: transparent !important; color: var(--kk-primary) !important; border-color: var(--kk-primary) !important; }
+.kk-btn--outline { background: transparent !important; color: var(--kk-primary-text, var(--kk-primary)) !important; border-color: var(--kk-primary) !important; }
 .kk-btn--outline:hover { background: var(--kk-soft-primary) !important; }
 .kk-btn--block { width: 100% !important; }
 .kk-btn:focus-visible { outline: 3px solid var(--kk-text); outline-offset: 2px; }
@@ -26,7 +26,7 @@
 .kk-muted { color: var(--kk-muted); }
 .kk-notice { padding: 14px 16px; border-radius: var(--kk-radius); background: var(--kk-soft); border: 1px solid var(--kk-border); color: var(--kk-text); }
 .kk-notice--error { background: #FEF3F2; border-color: #FECDCA; color: #B42318; }
-.kk-badge { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary); font-size: 13px; font-weight: 600; }
+.kk-badge { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); font-size: 13px; font-weight: 600; }
 .kk-ew-note { padding: 12px; border: 1px dashed #c3c4c7; border-radius: 6px; font-size: 13px; color: #646970; background: #fff; }
 * + .kk-ew-note { margin-top: 12px; }
 
@@ -61,13 +61,15 @@
 .kk-pcard--flat .kk-pcard__media { border-radius: var(--kk-radius); }
 .kk-pcard__badges { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 1; pointer-events: none; }
 .kk-pcard__badge { display: inline-block; padding: 4px 9px; border-radius: 999px; background: var(--kk-badge, var(--kk-accent)); color: var(--kk-badge-text, #fff); font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: .01em; }
+/* WooCommerce's sale badge (product page gallery, other loops) drawn by the plugin: same colours as the card badge. html body: beats the theme's ".woocommerce span.onsale". */
+html body .onsale.kk-onsale { background: var(--kk-badge, var(--kk-accent)); color: var(--kk-badge-text, #fff); }
 .kk-pcard__badge--stock { background: var(--kk-text); }
 .kk-pcard.is-out-of-stock .kk-pcard__img { opacity: .55; }
 
 .kk-pcard__body { display: flex; flex-direction: column; flex: 1; gap: 6px; padding: 12px 14px 14px; min-width: 0; }
 .kk-pcard--flat .kk-pcard__body { padding-left: 2px; padding-right: 2px; }
 .kk-pcard .kk-pcard__brand { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--kk-muted); text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 1.3; }
-.kk-pcard .kk-pcard__brand:hover { color: var(--kk-primary); }
+.kk-pcard .kk-pcard__brand:hover { color: var(--kk-primary-text, var(--kk-primary)); }
 /* The brand link gets a 24 px tall click / tap area (WCAG 2.5.8, all screens) and keeps 3 px clear of the title
    link below it, so a one-line title also passes the 24 px spacing test. */
 .kk-pcard .kk-pcard__brand { padding: 5px 0 6px; margin: -5px 0 3px; }
@@ -89,7 +91,7 @@
 	letter-spacing: normal;
 }
 .kk-pcard .kk-pcard__title a { color: var(--kk-text); text-decoration: none; font: inherit; line-height: inherit; }
-.kk-pcard .kk-pcard__title a:hover { color: var(--kk-primary); }
+.kk-pcard .kk-pcard__title a:hover { color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-pcard .kk-pcard__title a:focus-visible { outline: 2px solid var(--kk-primary); outline-offset: 2px; }
 .kk-pcard__rating { display: flex; align-items: center; gap: 6px; line-height: 1; }
 .kk-pcard--align-center .kk-pcard__rating { justify-content: center; }
@@ -145,7 +147,7 @@
 .kk-pcard__actions:not(.kk-pcard__actions--single) .kk-pcard__btn--cart .kk-ico { display: none; }
 .kk-pcard a.kk-pcard__btn.loading { opacity: .7; pointer-events: none; }
 .kk-pcard a.kk-pcard__btn.added::after { content: '\2713'; margin-left: 4px; }
-.kk-pcard .added_to_cart { grid-column: 1 / -1; display: block; text-align: center; font-size: 13px; font-weight: 600; color: var(--kk-primary); text-decoration: underline; }
+.kk-pcard .added_to_cart { grid-column: 1 / -1; display: block; text-align: center; font-size: 13px; font-weight: 600; color: var(--kk-primary-text, var(--kk-primary)); text-decoration: underline; }
 /* Side cart opens by itself: no extra "View cart" link next to any Add to cart button (cards, product page, Elementor widgets). The ✓ stays. */
 .kk-drawer-auto .added_to_cart.wc-forward { display: none !important; }
 /* The header cart (Elementor "Menu Cart" / theme) opens the side cart instead: its own panel stays hidden. */
@@ -285,7 +287,7 @@ body a.kk-el-buy-now:hover, body a.kk-el-buy-now:focus-visible { background: var
 body a.kk-el-buy-now:focus-visible, body a.kk-el-account:focus-visible { outline: 3px solid var(--kk-text); outline-offset: 2px; }
 body a.kk-el-account { display: inline-flex; align-items: center; gap: 8px; color: var(--kk-text); font-family: var(--kk-font); text-decoration: none; }
 .kk-el-account svg { width: 1em; height: 1em; fill: currentColor; }
-body a.kk-el-account:hover { color: var(--kk-primary); }
+body a.kk-el-account:hover { color: var(--kk-primary-text, var(--kk-primary)); }
 
 /* =====================================================================
  * WhatsApp / call buttons, floating buttons, delivery info
@@ -306,6 +308,7 @@ body a.kk-el-account:hover { color: var(--kk-primary); }
 .kk-float__btn:hover { transform: translateY(-2px); color: var(--kk-float-ico, #fff); }
 .kk-float__btn:focus-visible { outline: 3px solid var(--kk-text); outline-offset: 3px; }
 .kk-float__btn .kk-ico { width: 28px; height: 28px; }
+.kk-float__text { color: var(--kk-float-text, inherit); }
 .kk-float__btn--call { width: calc(var(--kk-float-size, 56px) * .86); min-width: calc(var(--kk-float-size, 56px) * .86); height: calc(var(--kk-float-size, 56px) * .86); padding: 0; background: var(--kk-call, var(--kk-primary)); }
 .kk-float__btn--call .kk-ico { width: 22px; height: 22px; }
 @media (max-width: 767px) {
@@ -327,7 +330,7 @@ body a.kk-el-account:hover { color: var(--kk-primary); }
 .kk-toc__list, .kk-toc__sub { margin: 8px 0 0; padding-left: 22px; }
 .kk-toc__sub { margin-top: 4px; }
 .kk-toc li { margin: 4px 0; line-height: 1.45; }
-.kk-toc a { color: var(--kk-primary); text-decoration: none; }
+.kk-toc a { color: var(--kk-primary-text, var(--kk-primary)); text-decoration: none; }
 .kk-toc a:hover { text-decoration: underline; }
 h2[id], h3[id] { scroll-margin-top: 90px; }
 .kk-delivery__list { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -360,7 +363,7 @@ h2[id], h3[id] { scroll-margin-top: 90px; }
  * Cart icon + side cart
  * =================================================================== */
 body a.kk-cart { position: relative; display: inline-flex; align-items: center; gap: 8px; color: var(--kk-text); text-decoration: none !important; font-family: var(--kk-font); line-height: 1; }
-body a.kk-cart:hover { color: var(--kk-primary); }
+body a.kk-cart:hover { color: var(--kk-primary-text, var(--kk-primary)); }
 body a.kk-cart:focus-visible { outline: 3px solid var(--kk-primary); outline-offset: 3px; border-radius: 6px; }
 .kk-cart__icon { position: relative; display: inline-flex; }
 .kk-cart__icon .kk-ico { width: 26px; height: 26px; }
@@ -393,7 +396,7 @@ body a.kk-cart:focus-visible { outline: 3px solid var(--kk-primary); outline-off
 .kk-drawer__body .woocommerce-mini-cart-item .quantity { display: block; margin-top: 4px; color: var(--kk-muted); }
 .kk-drawer__body .woocommerce-mini-cart__total { display: flex; justify-content: space-between; margin: 16px 0; font-size: 16px; }
 .kk-drawer__body .woocommerce-mini-cart__buttons { display: grid; gap: 8px; margin: 0; }
-.kk-drawer__body .woocommerce-mini-cart__buttons a { display: flex !important; align-items: center; justify-content: center; min-height: var(--kk-btn-height, 46px); margin: 0 !important; border-radius: var(--kk-btn-radius, 6px); background: var(--kk-soft-primary) !important; color: var(--kk-primary) !important; font-weight: 700; text-decoration: none; }
+.kk-drawer__body .woocommerce-mini-cart__buttons a { display: flex !important; align-items: center; justify-content: center; min-height: var(--kk-btn-height, 46px); margin: 0 !important; border-radius: var(--kk-btn-radius, 6px); background: var(--kk-soft-primary) !important; color: var(--kk-primary-text, var(--kk-primary)) !important; font-weight: 700; text-decoration: none; }
 .kk-drawer__body .woocommerce-mini-cart__buttons a.checkout { background: var(--kk-primary) !important; color: var(--kk-btn-text, #fff) !important; }
 .kk-drawer__body .woocommerce-mini-cart__empty-message { padding: 40px 0; text-align: center; color: var(--kk-muted); }
 html.kk-drawer-open { overflow: hidden; }
@@ -535,8 +538,8 @@ html.kk-search-open, html.kk-modal-open { overflow: hidden; }
 .kk-swatches-wrap select { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; opacity: 0 !important; overflow: hidden; clip: rect(0 0 0 0); pointer-events: none; }
 .kk-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .kk-swatches .kk-swatch { display: inline-flex; align-items: center; justify-content: center; min-width: var(--kk-sw-h, 40px); min-height: var(--kk-sw-h, 40px); margin: 0; padding: 6px 14px; border: 1.5px solid var(--kk-border); border-radius: var(--kk-sw-radius, 8px); background: #fff; color: var(--kk-text); font: 600 14px/1.2 var(--kk-font); text-transform: none; letter-spacing: normal; box-shadow: none; cursor: pointer; transition: border-color .15s, background-color .15s, color .15s; }
-.kk-swatches .kk-swatch:hover { border-color: var(--kk-primary); color: var(--kk-primary); background: #fff; }
-.kk-swatches .kk-swatch.is-selected { border-color: var(--kk-primary); background: var(--kk-soft-primary); color: var(--kk-primary); }
+.kk-swatches .kk-swatch:hover { border-color: var(--kk-primary); color: var(--kk-primary-text, var(--kk-primary)); background: #fff; }
+.kk-swatches .kk-swatch.is-selected { border-color: var(--kk-primary); background: var(--kk-soft-primary); color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-swatches .kk-swatch.is-disabled { opacity: .45; text-decoration: line-through; cursor: not-allowed; border-style: dashed; color: var(--kk-muted); background: #fff; box-shadow: none; }
 .kk-swatches .kk-swatch:focus-visible { outline: 3px solid var(--kk-text); outline-offset: 2px; }
 /* The variations table becomes a simple list of "Size: M" + buttons */
@@ -603,12 +606,12 @@ form.kk-sw-form .woocommerce-variation-price .price { font-size: 20px; font-weig
 /* Free delivery bar (3.5.1) */
 .kk-fd { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--kk-border); border-radius: var(--kk-radius); background: var(--kk-soft); font-family: var(--kk-font); color: var(--kk-text); }
 .kk-fd__text { display: flex; align-items: center; gap: 8px; margin: 0 0 9px; font-size: 14px; line-height: 1.4; }
-.kk-fd__text .kk-ico { flex: none; width: 18px; height: 18px; color: var(--kk-primary); }
-.kk-fd__text .woocommerce-Price-amount { font-weight: 700; color: var(--kk-primary); }
+.kk-fd__text .kk-ico { flex: none; width: 18px; height: 18px; color: var(--kk-primary-text, var(--kk-primary)); }
+.kk-fd__text .woocommerce-Price-amount { font-weight: 700; color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-fd__track { position: relative; height: 6px; border-radius: 99px; background: var(--kk-border); overflow: hidden; }
 .kk-fd__bar { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--kk-primary); transition: width .4s ease; }
 .kk-fd.is-done .kk-fd__bar { background: var(--kk-accent); }
-.kk-fd.is-done .kk-fd__text { font-weight: 600; color: var(--kk-primary); }
+.kk-fd.is-done .kk-fd__text { font-weight: 600; color: var(--kk-primary-text, var(--kk-primary)); }
 .kk-fd--drawer { margin: 0 0 12px; }
 .kk-fd--wide { margin: 0 0 18px; }
 

@@ -44,6 +44,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sd-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; height: 56px; padding: 0 16px; background: var(--sd-card); border-bottom: 1px solid var(--sd-line); }
 .sd-brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--sd-text); text-decoration: none; }
 .sd-brand__logo { width: auto; max-width: 120px; height: 34px; object-fit: contain; }
+.sd-brand__logo--light { box-sizing: border-box; padding: 5px 8px; border-radius: 8px; background: var(--sd-brand); }
 .sd-brand__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--sd-brand); color: var(--sd-on-brand); font-weight: 700; }
 .sd-brand__name { overflow: hidden; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
 .sd-bottom { position: fixed; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; height: calc(var(--sd-bottom) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--sd-card); border-top: 1px solid var(--sd-line); box-shadow: 0 -6px 20px rgba(0, 0, 0, .05); }

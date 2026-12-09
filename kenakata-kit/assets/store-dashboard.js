@@ -370,10 +370,29 @@
 		];
 	}
 
+	/*
+	 * A white logo (made for a dark site header) disappears on the light dashboard: such a logo gets the brand colour
+	 * behind it. Measured once on a 24 x 24 copy of the loaded picture; a logo from another domain is left as it is.
+	 */
+	function lightLogo() {
+		var img = this;
+		try {
+			var c = document.createElement('canvas'), x = c.getContext('2d');
+			c.width = c.height = 24;
+			x.drawImage(img, 0, 0, 24, 24);
+			var d = x.getImageData(0, 0, 24, 24).data, sum = 0, n = 0;
+			for (var i = 0; i < d.length; i += 4) {
+				if (d[i + 3] < 128) { continue; }
+				sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255; n++;
+			}
+			if (n && sum / n > 0.85) { img.classList.add('sd-brand__logo--light'); }
+		} catch (e) { /* cross-origin picture: cannot be measured */ }
+	}
+
 	function shell() {
 		clear(app);
 		var brand = h('a', { class: 'sd-brand', href: '#/' },
-			C.logo ? h('img', { src: escUrl(C.logo), alt: '', class: 'sd-brand__logo' }) : h('span', { class: 'sd-brand__mark', text: (C.site || 'S').charAt(0) }),
+			C.logo ? h('img', { src: escUrl(C.logo), alt: '', class: 'sd-brand__logo', onload: lightLogo }) : h('span', { class: 'sd-brand__mark', text: (C.site || 'S').charAt(0) }),
 			h('span', { class: 'sd-brand__name', text: C.site }));
 		NAV.forEach(function (n) {
 			sideNav.appendChild(h('a', { class: 'sd-nav__item', href: '#/' + n[0], 'data-route': n[0] }, icon(n[1]), h('span', { text: n[2] })));

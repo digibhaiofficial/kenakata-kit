@@ -3,7 +3,7 @@
  * Plugin Name:       Kenakata Kit – WooCommerce Toolkit for Bangladesh
  * Plugin URI:        https://digibhai.com/
  * Description:       Everything a Bangladeshi WooCommerce store needs: Buy Now, simple checkout with delivery areas, fake-order protection, thank-you page, order tracking by phone, live search, login popup, product cards, brand/category carousels, WhatsApp, variation buttons, photo reviews, side cart, mobile bar, wishlist and 22 Elementor widgets. English and Bengali (বাংলা). Settings: left menu → Kenakata Kit.
- * Version:           3.35.0
+ * Version:           3.36.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 
 $GLOBALS['kk_load_ms'] = -microtime( true ); // time spent loading this plugin (Speed & health shows it)
 
-define( 'KK_VERSION', '3.35.0' );
+define( 'KK_VERSION', '3.36.0' );
 define( 'KK_FILE', __FILE__ );
 define( 'KK_DIR', __DIR__ );
 define( 'KK_URL', plugin_dir_url( __FILE__ ) );
@@ -976,6 +976,27 @@ register_deactivation_hook( __FILE__, function () {
 		insert_with_markers( $f, 'Kenakata Kit', array() );
 	}
 } );
+
+/*
+ * After an update (3.36). While WordPress replaces the plugin's files it switches the plugin off for a moment. Elementor
+ * (3.22+) keeps the finished HTML of headers, footers and pages ("element cache"); a page drawn in that moment is kept
+ * without the Kenakata Kit widgets (search, cart, account, wishlist, menu) until the template is saved again, which
+ * looks like the header lost its search bar. So the first request that runs a new version empties Elementor's saved
+ * HTML once (Elementor rebuilds it on the next visit; its CSS files stay) and asks LiteSpeed Cache, when present, to
+ * drop the pages it saved meanwhile. One small option read per request; the work happens once per version.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'kk_seen_version' ) === KK_VERSION ) {
+		return;
+	}
+	update_option( 'kk_seen_version', KK_VERSION );
+	if ( class_exists( '\Elementor\Core\Base\Document' ) && defined( '\Elementor\Core\Base\Document::CACHE_META_KEY' ) ) {
+		delete_post_meta_by_key( \Elementor\Core\Base\Document::CACHE_META_KEY );
+		if ( has_action( 'litespeed_purge_all' ) ) {
+			do_action( 'litespeed_purge_all' );
+		}
+	}
+}, 99 );
 
 // Declare compatibility with WooCommerce High-Performance Order Storage.
 add_action( 'before_woocommerce_init', function () {

@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.35.0
+Stable tag: 3.36.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,11 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.36.0 =
+* Fixed: after a plugin update, an Elementor header could lose its Kenakata Kit widgets (search, account, wishlist, cart, menu) until the header was saved again. WordPress switches a plugin off for a moment while it updates it, and Elementor's element cache kept the header drawn in that moment. Now the first page view after a new version empties Elementor's saved HTML once (its CSS files stay) and asks LiteSpeed Cache to drop the pages it saved meanwhile.
+* Fixed: on My Account, the outline "Track order" button took the filled-button text colour from the Account widget's Button style (white on white). The widget's button colours now skip the outline button, and the outline button keeps its own colours even with colours saved before.
+* Fixed: a white logo (made for a dark site header) was invisible on the light store dashboard. Such a logo now gets the dashboard's brand colour behind it, automatically.
+
 = 3.35.0 =
 * Fixed: the sale badge on the product page (and in other WooCommerce lists) now uses Design → Discount badge colour and text colour, like the badge on the product cards. Before, it took the theme's colours, so a shop needed extra CSS to make it readable.
 * New: Design → Keep text readable (off by default). When a colour is too light for the text on it, a slightly darker shade of the same colour is used for the discount badge, the text on the WhatsApp button, and links, brand names and small labels in the primary colour. It also reads the Elementor primary colour when "Use Elementor Global Colors" is on. Worked out once on the server: a few bytes of CSS, no script.

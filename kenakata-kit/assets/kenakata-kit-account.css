@@ -18,8 +18,9 @@
 .kk-account .woocommerce .button, .kk-account .woocommerce button.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 11px 20px; border: 2px solid var(--kk-primary); border-radius: var(--kk-radius); background: var(--kk-primary); color: var(--kk-btn-text, #fff) !important; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
 .kk-account .woocommerce .button:hover, .kk-account .woocommerce button.button:hover { background: var(--kk-primary-hover, var(--kk-primary)); border-color: var(--kk-primary-hover, var(--kk-primary)); color: var(--kk-btn-text, #fff) !important; }
 .kk-account .woocommerce .button:focus-visible { outline: 3px solid var(--kk-text); outline-offset: 2px; }
-.kk-account .woocommerce .button.kk-acc-btn-ghost { background: transparent !important; border-color: var(--kk-primary) !important; color: var(--kk-primary-text, var(--kk-primary)) !important; } /* !important: some themes force a filled background on every WooCommerce button */
-.kk-account .woocommerce .button.kk-acc-btn-ghost:hover { background: var(--kk-soft-primary) !important; color: var(--kk-primary-text, var(--kk-primary)) !important; }
+/* html body + a + the doubled class: beats the account widget's own button colours saved before 3.36 (those also matched this outline button) */
+.kk-account .woocommerce .button.kk-acc-btn-ghost, html body .kk-account .woocommerce a.button.kk-acc-btn-ghost.kk-acc-btn-ghost { background: transparent !important; border-color: var(--kk-primary) !important; color: var(--kk-primary-text, var(--kk-primary)) !important; } /* !important: some themes force a filled background on every WooCommerce button */
+.kk-account .woocommerce .button.kk-acc-btn-ghost:hover, html body .kk-account .woocommerce a.button.kk-acc-btn-ghost.kk-acc-btn-ghost:hover { background: var(--kk-soft-primary) !important; color: var(--kk-primary-text, var(--kk-primary)) !important; }
 .kk-account .woocommerce-info, .kk-account .woocommerce-message, .kk-account .woocommerce-error { border-radius: var(--kk-radius); }
 
 /* Visitors: login card */

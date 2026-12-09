@@ -470,7 +470,7 @@ class KK_EW_My_Account extends KK_EW_Base {
 		$this->add_responsive_control( 'acc_input_radius', array( 'label' => __( 'Corner radius', 'kenakata-kit' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 30 ) ), 'selectors' => array( $in => 'border-radius: {{SIZE}}{{UNIT}} !important;' ) ) );
 		$this->end_controls_section();
 
-		$this->add_button_style( '.kk-account .button, .kk-account button.button', 'acc_btn', __( 'Buttons', 'kenakata-kit' ), array(), true );
+		$this->add_button_style( '.kk-account .button:not(.kk-acc-btn-ghost), .kk-account button.button', 'acc_btn', __( 'Buttons', 'kenakata-kit' ), array(), true );
 
 		$this->add_box_style( 'acc_nav', __( 'Menu box', 'kenakata-kit' ), '.kk-account .woocommerce-MyAccount-navigation' );
 		$this->start_controls_section( 'acc_nav_items', array( 'label' => __( 'Menu items', 'kenakata-kit' ), 'tab' => Controls_Manager::TAB_STYLE ) );

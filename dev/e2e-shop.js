@@ -86,8 +86,9 @@ function check(name, ok, info) { if (ok) { pass++; console.log('  ✓ ' + name);
   check('wishlist ♡ turns on', await waitFor("document.querySelector('[data-kk-wl]').classList.contains('is-on') || document.querySelector('[data-kk-wl]').getAttribute('aria-pressed') === 'true'"));
   check('wishlist count goes up', await waitFor("(() => { const c = document.querySelector('[data-kk-wl-count]'); return c && c.textContent.trim() !== " + JSON.stringify(wlBefore) + "; })()"), wlBefore);
   // Instant add to cart → side cart
-  await ev("document.querySelector('[data-kk-add]').click(); return 1;");
+  await ev("window.kkSawBusy = false; const b = document.querySelector('[data-kk-add]'); new MutationObserver(function () { if (b.classList.contains('kk-busy')) window.kkSawBusy = true; }).observe(b, { attributes: true, attributeFilter: ['class'] }); b.click(); return 1;");
   check('Add to cart opens the side cart', await waitFor("document.documentElement.classList.contains('kk-drawer-open')"));
+  check('Add to cart shows a spinner while it works, and stops it after', await ev("return window.kkSawBusy === true && !document.querySelector('[data-kk-add].kk-busy');"));
   check('side cart lists the product', await waitFor("(() => { const d = document.querySelector('.kk-drawer'); return d && /\\S/.test(d.textContent) && d.querySelector('.kk-drawer__item, .woocommerce-mini-cart-item, li'); })()"));
   await shot('desktop-side-cart');
   await ev("const b = document.querySelector('[data-kk-drawer-close]'); if (b) b.click(); return 1;");

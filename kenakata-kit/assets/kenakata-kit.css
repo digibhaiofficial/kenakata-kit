@@ -147,7 +147,7 @@ html body .onsale.kk-onsale { background: var(--kk-badge, var(--kk-accent)); col
 .kk-pcard a.kk-pcard__btn:focus-visible { outline: 3px solid var(--kk-text); outline-offset: 2px; }
 .kk-pcard a.kk-pcard__btn .kk-ico { width: 18px; height: 18px; }
 .kk-pcard__actions:not(.kk-pcard__actions--single) .kk-pcard__btn--cart .kk-ico { display: none; }
-.kk-pcard a.kk-pcard__btn.loading { opacity: .7; pointer-events: none; }
+.kk-pcard a.kk-pcard__btn.kk-busy { pointer-events: none; }
 .kk-pcard a.kk-pcard__btn.added::after { content: '\2713'; margin-left: 4px; }
 .kk-pcard .added_to_cart { grid-column: 1 / -1; display: block; text-align: center; font-size: 13px; font-weight: 600; color: var(--kk-primary-text, var(--kk-primary)); text-decoration: underline; }
 /* Side cart opens by itself: no extra "View cart" link next to any Add to cart button (cards, product page, Elementor widgets). The ✓ stays. */
@@ -205,6 +205,12 @@ body.kk-no-cart-coupon .woocommerce-cart-form .coupon, body.kk-no-cart-coupon .e
 body.kk-no-checkout-coupon .woocommerce-form-coupon-toggle, body.kk-no-checkout-coupon form.checkout_coupon, body.kk-no-checkout-coupon .e-coupon-box, body.kk-no-checkout-coupon .wc-block-components-totals-coupon { display: none !important; }
 .kk-products-wrap[hidden] { display: none; }
 @keyframes kk-spin { to { transform: rotate(360deg); } }
+/* Busy buttons (3.38.0): spinner over the label, the button keeps its size */
+.kk-busy:not(#kk-x) { position: relative; color: transparent !important; pointer-events: none; }
+.kk-busy > * { visibility: hidden; }
+.kk-busy:not(#kk-x)::after { content: ""; position: absolute; inset: 0; margin: auto; width: 1.1em; height: 1.1em; max-width: 22px; max-height: 22px; box-sizing: border-box; border: 2px solid var(--kk-spin, #888); border-right-color: transparent; border-radius: 50%; background: none; font: inherit; opacity: 1; visibility: visible; animation: kk-spin .7s linear infinite; }
+.kk-search__status.is-busy::before { content: ""; display: inline-block; width: .9em; height: .9em; margin-right: 6px; vertical-align: -.1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: kk-spin .7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .kk-busy::after, .kk-search__status.is-busy::before { animation-duration: 1.6s; } }
 
 /* =====================================================================
  * Carousel (scroll-snap, no library)

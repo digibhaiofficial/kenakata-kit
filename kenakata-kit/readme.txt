@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.37.0
+Stable tag: 3.38.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,9 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.38.0 =
+* New: buttons that wait for the server now show a small spinner in their own text colour, so the shop never looks frozen: Add to cart and Buy Now on product cards and the product page, the login / registration popup, and sending a product question. Live search shows a spinner next to "Searching…". The spinner is drawn over the button, so the button keeps its size and the design does not move. After the back button, a button is never left spinning.
+
 = 3.37.0 =
 * New: Buy Now → Faster Buy Now (off by default). Buy Now opens the checkout page directly and the product is added to the cart on the way, so the customer waits for one page instead of two (an add-to-cart request, then the checkout). Works on product cards, the product page (quantity and chosen options), the sticky bar and the Buy Now widget. A variable product whose options are not chosen yet keeps the normal behaviour.
 

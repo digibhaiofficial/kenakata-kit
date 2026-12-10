@@ -14,6 +14,19 @@
 	var $ = window.jQuery;
 
 	function onReady(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+	/* Busy state (3.38.0): a small spinner in the button's own text colour, drawn over the button so its size never
+	 * changes; the label is hidden meanwhile. Clicks are ignored while busy. */
+	function busy(el, on) {
+		if (!el) return;
+		if (on) {
+			try { el.style.setProperty('--kk-spin', window.getComputedStyle(el).color); } catch (e) { /* old browser: currentColor */ }
+			el.classList.add('kk-busy'); el.setAttribute('aria-busy', 'true');
+		} else {
+			el.classList.remove('kk-busy'); el.removeAttribute('aria-busy');
+		}
+	}
+	// Back button after Buy Now: the browser may show the old page from memory with the spinner still on.
+	window.addEventListener('pageshow', function (e) { if (e.persisted) document.querySelectorAll('.kk-busy').forEach(function (el) { busy(el, false); }); });
 
 	/* ------------------------------------------------------------------
 	 * Carousels (.kk-slider): arrows, dots, autoplay, loop, keyboard
@@ -141,14 +154,14 @@
 		function search() {
 			var q = input.value.trim();
 			if (ctrl) ctrl.abort();
-			if (q.length < D.minChars) { list.innerHTML = ''; status.textContent = q.length ? T('typeMore', D.minChars) : ''; all.hidden = true; onResults(q.length > 0); return; }
-			status.textContent = T('searching');
+			if (q.length < D.minChars) { status.classList.remove('is-busy'); list.innerHTML = ''; status.textContent = q.length ? T('typeMore', D.minChars) : ''; all.hidden = true; onResults(q.length > 0); return; }
+			status.textContent = T('searching'); status.classList.add('is-busy');
 			onResults(true);
 			ctrl = window.AbortController ? new AbortController() : null;
 			fetch(D.searchUrl + (D.searchUrl.indexOf('?') > -1 ? '&' : '?') + 'q=' + encodeURIComponent(q), ctrl ? { signal: ctrl.signal } : {})
 				.then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-				.then(function (d) { render(d, q); })
-				.catch(function (e) { if (e.name !== 'AbortError') status.textContent = T('error'); });
+				.then(function (d) { status.classList.remove('is-busy'); render(d, q); })
+				.catch(function (e) { if (e.name !== 'AbortError') { status.classList.remove('is-busy'); status.textContent = T('error'); } });
 		}
 		input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 250); });
 		input.addEventListener('keydown', function (e) {
@@ -290,7 +303,7 @@
 					return fetch(D.ajax, { method: 'POST', body: body, credentials: 'same-origin' });
 				}
 				msg.textContent = ''; msg.classList.remove('is-ok');
-				btn.disabled = true; btn.classList.add('is-loading');
+				btn.disabled = true; busy(btn, true);
 				send()
 					.then(function (r) {
 						if (r.status !== 403) return r;
@@ -310,7 +323,7 @@
 						}
 					})
 					.catch(function () { msg.textContent = T('network'); btn.disabled = false; })
-					.then(function () { btn.classList.remove('is-loading'); });
+					.then(function () { busy(btn, false); });
 			});
 		});
 	}
@@ -395,16 +408,16 @@
 			body.append('product_id', id);
 			body.append('quantity', fd.get('quantity') || 1);
 			fd.forEach(function (v, k) { if (k.indexOf('attribute_') === 0) body.append(k, v); });
-			btn.classList.add('loading');
+			busy(btn, true);
 			fetch(D.wcAjax.replace('%%endpoint%%', 'add_to_cart'), { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
 				.then(function (r) { return r.json(); })
 				.then(function (res) {
-					btn.classList.remove('loading');
+					busy(btn, false);
 					if (!res || res.error) { HTMLFormElement.prototype.submit.call(form); return; }
 					btn.classList.add('added');
 					if ($) $(document.body).trigger('added_to_cart', [res.fragments, res.cart_hash, $(btn)]);
 				})
-				.catch(function () { btn.classList.remove('loading'); HTMLFormElement.prototype.submit.call(form); });
+				.catch(function () { busy(btn, false); HTMLFormElement.prototype.submit.call(form); });
 		});
 	}
 
@@ -689,7 +702,7 @@
 			var $b = $(this);
 			e.preventDefault();
 			if ($b.hasClass('loading')) return;
-			$b.removeClass('added').addClass('loading');
+			$b.removeClass('added').addClass('loading'); busy(this, true);
 			$(document.body).trigger('adding_to_cart', [$b, { product_id: $b.data('product_id') }]);
 			$.post(D.varAdd, { product_id: $b.data('product_id'), quantity: $b.data('quantity') || 1 })
 				.done(function (res) {
@@ -700,7 +713,7 @@
 					if (!window.wc_add_to_cart_params) $b.addClass('added');
 				})
 				.fail(function () { window.location = $b.attr('href'); })
-				.always(function () { $b.removeClass('loading'); });
+				.always(function () { $b.removeClass('loading'); busy($b[0], false); });
 		});
 	}
 
@@ -972,11 +985,11 @@
 				new FormData(form).forEach(function (v, k) { data[k] = v; });
 				msg.className = 'kk-qa__msg';
 				msg.textContent = '';
-				btn.disabled = true;
+				btn.disabled = true; busy(btn, true);
 				fetch(D.restUrl + 'question', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
 					.then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
 					.then(function (res) {
-						btn.disabled = false;
+						btn.disabled = false; busy(btn, false);
 						if (res.ok && res.j && res.j.ok) {
 							msg.className = 'kk-qa__msg is-ok';
 							msg.textContent = res.j.message || '';
@@ -985,7 +998,7 @@
 							msg.className = 'kk-qa__msg is-error';
 							msg.textContent = (res.j && res.j.message) || D.i18n.failed;
 						}
-					}).catch(function () { btn.disabled = false; msg.className = 'kk-qa__msg is-error'; msg.textContent = D.i18n.network; });
+					}).catch(function () { btn.disabled = false; busy(btn, false); msg.className = 'kk-qa__msg is-error'; msg.textContent = D.i18n.network; });
 			});
 		});
 		document.querySelectorAll('[data-kk-qa-search]').forEach(function (input) {
@@ -1036,7 +1049,7 @@
 				fd.forEach(function (v, k) { if (k.indexOf('attribute_') === 0) p[k] = v; });
 			}
 			e.preventDefault();
-			sub.classList.add('loading'); sub.setAttribute('aria-busy', 'true');
+			busy(sub, true);
 			window.location = fastBuyUrl(p);
 		});
 	}
@@ -1070,16 +1083,16 @@
 			var a = e.target.closest && e.target.closest('[data-kk-add],[data-kk-buy]');
 			if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return; // new tab: the product page
 			e.preventDefault();
-			if (a.classList.contains('loading')) return;
+			if (a.classList.contains('kk-busy')) return;
 			var buy = a.hasAttribute('data-kk-buy');
 			var id = a.getAttribute(buy ? 'data-kk-buy' : 'data-kk-add');
 			if (buy && D.buyFast) { // Faster Buy Now: the checkout adds the product itself (one request)
-				a.classList.add('loading'); a.setAttribute('aria-busy', 'true');
+				busy(a, true);
 				window.location = fastBuyUrl({ kk_buy_now: id, quantity: a.getAttribute('data-quantity') || 1 });
 				return;
 			}
 			if (!D.wcAjax || !window.fetch) { window.location = a.href; return; }
-			a.classList.remove('added'); a.classList.add('loading'); a.setAttribute('aria-busy', 'true');
+			a.classList.remove('added'); busy(a, true);
 			if ($ && !buy) $(document.body).trigger('adding_to_cart', [$(a), { product_id: id }]);
 			var body = new URLSearchParams();
 			body.append('product_id', id);
@@ -1090,7 +1103,7 @@
 				.then(function (res) {
 					if (!res || res.error) { window.location = (res && res.product_url) || a.href; return; }
 					if (res.redirect) { window.location = res.redirect; return; } // Buy Now → checkout (the button keeps spinning)
-					a.classList.remove('loading'); a.removeAttribute('aria-busy');
+					busy(a, false);
 					if (D.cartRedirect) { window.location = D.cartUrl; return; }
 					a.classList.add('added');
 					if ($) $(document.body).trigger('added_to_cart', [res.fragments, res.cart_hash, $(a)]);

@@ -105,6 +105,8 @@ html body .onsale.kk-onsale { background: var(--kk-badge, var(--kk-accent)); col
 .kk-pcard--align-center .kk-pcard__price .price { justify-content: center; }
 .kk-pcard__price ins { order: 1; text-decoration: none; background: none; color: inherit; font-weight: inherit; }
 .kk-pcard__price del { order: 2; margin-inline-start: 7px; font-size: .8em; font-weight: 400; color: var(--kk-muted); opacity: 1; }
+/* WooCommerce fades old prices inside "div.product" (.woocommerce div.product span.price del { opacity: .7 }), which makes them hard to read; :not(#kk-x) only lifts the priority above that rule. */
+.kk-pcard__price del:not(#kk-x) { opacity: 1; }
 /* Price range "500৳ – 800৳": keep the dash close to both prices. */
 /* The "–" between two prices. Not the amounts: WooCommerce marks those aria-hidden="true" too (range prices). */
 .kk-pcard__price .price > span[aria-hidden="true"]:not(.amount) { padding: 0 .22em; font-weight: 400; }
@@ -647,3 +649,6 @@ form.kk-sw-form .woocommerce-variation-price .price { font-size: 20px; font-weig
 /* Name shown as a logo when a brand / category has no picture (setting "Card without a picture shows"). */
 
 
+
+/* Design → Underline links in text (3.36.1, off by default): links inside paragraphs and lists of descriptions and articles are underlined, so they do not rely on colour alone. Buttons and menus are not touched. */
+.kk-underline-links :is(.woocommerce-product-details__short-description, .woocommerce-Tabs-panel, .elementor-widget-woocommerce-product-content, .elementor-widget-text-editor, .elementor-widget-theme-post-content, .entry-content, .term-description, .woocommerce-product-details__description) :is(p, li) a:not(.button):not(.elementor-button) { text-decoration: underline; text-underline-offset: 2px; }

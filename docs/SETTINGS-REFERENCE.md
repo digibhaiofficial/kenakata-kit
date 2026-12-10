@@ -63,6 +63,7 @@ Colours, font, button and form field sizes for the whole plugin. Changes here ap
 | `h_colors` | heading | Colour | Buttons, links, badges, checkout, search and popup all use these colours. |
 | `use_elementor_colors` | toggle | Use Elementor Global Colors | When on, the Primary, Accent and Text colours from Elementor Site Settings are used instead of the colours below, so the whole site stays consistent. |
 | `auto_contrast` | toggle | Keep text readable | When a colour is too light for the text on it, a slightly darker shade of the same colour is used: the discount badge, the text on the WhatsApp button, and links or brand names in the primary colour. Colours that are already easy to read stay as they are. |
+| `underline_links` | toggle | Underline links in text | Links inside product descriptions, blog posts and other text are underlined, so readers can tell them apart from normal text without relying on colour. Buttons and menus stay as they are. |
 | `color_primary` | color | Primary colour | Add to cart button, links, selected delivery area. |
 | `color_primary_hover` | color | Primary colour: hover |  |
 | `color_accent` | color | Accent colour | Buy Now button. Use a dark enough colour for white text. |

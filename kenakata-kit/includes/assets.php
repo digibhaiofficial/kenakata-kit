@@ -201,6 +201,9 @@ function kk_body_classes( $classes ) {
 	if ( kk_opt( 'card_enable' ) ) {
 		$classes[] = 'kk-cards';
 	}
+	if ( kk_opt( 'underline_links' ) ) {
+		$classes[] = 'kk-underline-links';
+	}
 	if ( kk_opt( 'cart_drawer_enable' ) && kk_opt( 'cart_drawer_takeover' ) && ! ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) ) {
 		$classes[] = 'kk-drawer-take'; // the header's own cart panel is hidden: the side cart opens instead
 	}

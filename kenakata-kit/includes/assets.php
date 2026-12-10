@@ -350,6 +350,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		'drawerTake' => kk_opt( 'cart_drawer_enable' ) && kk_opt( 'cart_drawer_takeover' ) ? 1 : 0,
 		'ajaxSingle' => kk_opt( 'cart_drawer_enable' ) && kk_opt( 'cart_drawer_ajax' ) ? 1 : 0,
 		'wcAjax'     => class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( '%%endpoint%%' ) : '',
+		'buyFast'    => kk_opt( 'buynow_enable' ) && kk_opt( 'buynow_fast' ) ? wc_get_checkout_url() : '',
 		'slider'     => array(
 			'autoplay' => kk_opt( 'cards_autoplay' ) ? 1 : 0,
 			'speed'    => max( 2, absint( kk_opt( 'cards_autoplay_speed' ) ) ) * 1000,

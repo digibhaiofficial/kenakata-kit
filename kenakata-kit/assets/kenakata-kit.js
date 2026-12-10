@@ -1013,6 +1013,34 @@
 	 *    "items in cart" cookie: new visitors and bots). With a cart, the last answer is reused from this tab
 	 *    until the cart changes; only then is the server asked once.
 	 * ---------------------------------------------------------------- */
+	function fastBuyUrl(params) {
+		var u = new URL(D.buyFast, window.location.href);
+		Object.keys(params).forEach(function (k) { u.searchParams.append(k, params[k]); });
+		return u.toString();
+	}
+	/* Faster Buy Now on the product page: the form's Buy Now goes straight to the checkout with the chosen
+	 * quantity and options. A variable product without a chosen variation keeps the normal form submit. */
+	function initFastBuyForm() {
+		if (!D.buyFast) return;
+		document.addEventListener('submit', function (e) {
+			var form = e.target, sub = e.submitter;
+			if (!form.matches || !form.matches('form.cart') || !sub || sub.name !== 'kk_buy_now' || e.defaultPrevented) return;
+			if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
+			var fd = new FormData(form);
+			var isVar = form.classList.contains('variations_form');
+			var vid = fd.get('variation_id');
+			if (isVar && (!vid || vid === '0')) return;
+			var p = { kk_buy_now: sub.value, quantity: fd.get('quantity') || 1 };
+			if (isVar) {
+				p.variation_id = vid;
+				fd.forEach(function (v, k) { if (k.indexOf('attribute_') === 0) p[k] = v; });
+			}
+			e.preventDefault();
+			sub.classList.add('loading'); sub.setAttribute('aria-busy', 'true');
+			window.location = fastBuyUrl(p);
+		});
+	}
+
 	var FRAG_KEY = 'kk_cart_fragments_2'; // _2 (3.15.1): the side cart got its own fragment
 	function cookie(name) { var m = document.cookie.match('(?:^|; )' + name + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
 	function fragStore(hash, fragments) { try { if (fragments) sessionStorage.setItem(FRAG_KEY, JSON.stringify({ hash: hash || '', f: fragments })); } catch (e) { /* private mode */ } }
@@ -1045,6 +1073,11 @@
 			if (a.classList.contains('loading')) return;
 			var buy = a.hasAttribute('data-kk-buy');
 			var id = a.getAttribute(buy ? 'data-kk-buy' : 'data-kk-add');
+			if (buy && D.buyFast) { // Faster Buy Now: the checkout adds the product itself (one request)
+				a.classList.add('loading'); a.setAttribute('aria-busy', 'true');
+				window.location = fastBuyUrl({ kk_buy_now: id, quantity: a.getAttribute('data-quantity') || 1 });
+				return;
+			}
 			if (!D.wcAjax || !window.fetch) { window.location = a.href; return; }
 			a.classList.remove('added'); a.classList.add('loading'); a.setAttribute('aria-busy', 'true');
 			if ($ && !buy) $(document.body).trigger('adding_to_cart', [$(a), { product_id: id }]);
@@ -1086,6 +1119,7 @@
 		initReviews();
 		initVariationAdd();
 		initCart();
+		initFastBuyForm();
 		initGridPaging();
 		initRecent();
 		document.querySelectorAll('.kk-search').forEach(initSearch);

@@ -161,6 +161,7 @@ Takes the customer straight to checkout in one click. Shown on product cards and
 | `buynow_loop` | toggle | Show on product cards | Choose which buttons show, and how, in the "Product cards" tab. |
 | `buynow_single` | toggle | Show on product pages | Next to Add to cart. Works with quantity and variations. |
 | `buynow_clear_cart` | toggle | Buy only this product | When on, Buy Now empties the cart first. |
+| `buynow_fast` | toggle | Faster Buy Now | Buy Now opens the checkout page directly and adds the product on the way, so the customer waits for one page instead of two (usually 1–2 seconds faster). Turn it off if a checkout or payment plugin behaves strangely. |
 
 #### Checkout (`checkout`)
 

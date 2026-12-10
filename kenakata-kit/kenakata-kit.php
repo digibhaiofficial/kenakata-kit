@@ -3,7 +3,7 @@
  * Plugin Name:       Kenakata Kit – WooCommerce Toolkit for Bangladesh
  * Plugin URI:        https://digibhai.com/
  * Description:       Everything a Bangladeshi WooCommerce store needs: Buy Now, simple checkout with delivery areas, fake-order protection, thank-you page, order tracking by phone, live search, login popup, product cards, brand/category carousels, WhatsApp, variation buttons, photo reviews, side cart, mobile bar, wishlist and 22 Elementor widgets. English and Bengali (বাংলা). Settings: left menu → Kenakata Kit.
- * Version:           3.36.1
+ * Version:           3.37.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 
 $GLOBALS['kk_load_ms'] = -microtime( true ); // time spent loading this plugin (Speed & health shows it)
 
-define( 'KK_VERSION', '3.36.1' );
+define( 'KK_VERSION', '3.37.0' );
 define( 'KK_FILE', __FILE__ );
 define( 'KK_DIR', __DIR__ );
 define( 'KK_URL', plugin_dir_url( __FILE__ ) );
@@ -93,6 +93,7 @@ function kk_defaults() {
 		'buynow_single'         => 1,
 		'buynow_text'           => 'Buy Now',
 		'buynow_clear_cart'     => 0,
+		'buynow_fast'           => 0,     // 3.37.0: Buy Now opens the checkout in one request
 		'cart_bot_guard'        => 1,          // cart links from outside the shop (bots) do not touch the cart
 
 		// Checkout.

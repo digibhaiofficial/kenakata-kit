@@ -90,6 +90,19 @@ check "kk_add (instant add) returns fragments" 'grep -q "fragments" /tmp/body'
 check "kk_add sets the cart cookie" 'grep -q woocommerce_items_in_cart /tmp/c1'
 curl -s -o /tmp/body -X POST -d "product_id=$PID&quantity=1&buy=1" "$URL/?wc-ajax=kk_add"
 check "Buy Now (kk_add buy=1) answers with the checkout address" 'grep -q "redirect" /tmp/body'
+# Faster Buy Now (3.37.0): GET checkout?kk_buy_now= adds and renders the checkout in the same request.
+wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["buynow_fast"] = 1; kk_update_settings( $s );' >/dev/null
+COP=$(wpc option get woocommerce_checkout_page_id)
+rm -f /tmp/c3
+code=$(curl -s -o /tmp/body -w "%{http_code}" -b /tmp/c3 -c /tmp/c3 -e "$URL/" "$URL/?page_id=$COP&kk_buy_now=$PID&quantity=1")
+check "Faster Buy Now: checkout renders directly (no redirect) with the product in the cart" '[ "$code" = "200" ] && grep -q "history.replaceState" /tmp/body && grep -q "woocommerce_items_in_cart" /tmp/c3 && grep -q "form[^>]*checkout" /tmp/body'
+code=$(curl -s -o /dev/null -w "%{http_code}" -b /tmp/c3 -c /tmp/c3 -e "$URL/" "$URL/?page_id=$COP&kk_buy_now=$PID&quantity=1")
+check "Faster Buy Now: a reload keeps working (already in cart)" '[ "$code" = "200" ]'
+code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/?page_id=$COP&kk_buy_now=$PID")
+check "Faster Buy Now: checkout link from outside the shop goes to the product page (bot guard)" '[ "$code" = "302" ]'
+code=$(curl -s -o /dev/null -w "%{http_code}" -e "$URL/" "$URL/?page_id=$CARDS&kk_buy_now=$PID")
+check "Faster Buy Now: a Buy Now link to another page still redirects to the checkout" '[ "$code" = "302" ]'
+wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["buynow_fast"] = 0; kk_update_settings( $s );' >/dev/null
 code=$(curl -s -o /dev/null -w "%{http_code}" "$URL/?wc-ajax=kk_add")
 check "kk_add refuses GET (405) → $code" '[ "$code" = 405 ]'
 check "live search REST answers" 'curl -s "$URL/?rest_route=/kenakata/v1/search&q=Saree" | grep -q "Saree"'
@@ -580,6 +593,13 @@ if command -v node >/dev/null 2>&1; then
 	sed 's/^/  /' /tmp/e2e-shop.log | grep -v "passed, " 
 	EP=$(grep -c "✓" /tmp/e2e-shop.log); EF=$(grep -c "✗" /tmp/e2e-shop.log)
 	PASSES=$((PASSES+EP)); FAILS=$((FAILS+EF))
+	echo "== Faster Buy Now in a real browser"
+	kkset '{"buynow_fast":1}'
+	KK_FAST_BUY=1 node "$(dirname "$0")/../e2e-shop.js" "$URL" "$UIP" "$WLP" "$PID" /tmp/kk-shop-e2e > /tmp/e2e-fast.log 2>&1
+	sed 's/^/  /' /tmp/e2e-fast.log | grep -v "passed, "
+	EP=$(grep -c "✓" /tmp/e2e-fast.log); EF=$(grep -c "✗" /tmp/e2e-fast.log)
+	PASSES=$((PASSES+EP)); FAILS=$((FAILS+EF))
+	kkset '{"buynow_fast":0}'
 else
 	echo "  (node not found: browser test skipped)"
 fi

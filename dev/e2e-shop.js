@@ -55,6 +55,27 @@ function check(name, ok, info) { if (ok) { pass++; console.log('  ✓ ' + name);
   await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
 
+  if (process.env.KK_FAST_BUY) {
+    // Faster Buy Now (3.37.0): Buy Now opens the checkout itself; the address bar ends up clean.
+    console.log('Faster Buy Now');
+    const onCheckout = "!!document.querySelector('form.checkout') && !/kk_buy_now/.test(location.href)";
+    await go(`${BASE}/?page_id=${UI}`);
+    await ev("document.querySelector('[data-kk-buy]').click(); return 1;");
+    await sleep(800); await waitFor("document.readyState === 'complete'", 15000);
+    check('card Buy Now lands on the checkout (clean address)', await waitFor(onCheckout, 15000), await ev('return location.href'));
+    check('the product is in the order', await waitFor("document.querySelectorAll('.woocommerce-checkout-review-order-table .cart_item').length > 0", 15000));
+    await go(`${BASE}/?p=${PID}`);
+    await ev("const q = document.querySelector('form.cart input.qty'); if (q) q.value = 3; document.querySelector('form.cart [name=kk_buy_now]').click(); return 1;");
+    await sleep(800); await waitFor("document.readyState === 'complete'", 15000);
+    check('product page Buy Now lands on the checkout (clean address)', await waitFor(onCheckout, 15000), await ev('return location.href'));
+    await shot('fast-buy-checkout');
+    check('no JavaScript errors from the plugin', errors.length === 0, errors);
+    console.log(`\n${pass} passed, ${fail} failed. Screenshots: ${OUT}`);
+    ws.close(); proc.kill();
+    try { fs.rmSync(prof, { recursive: true, force: true }); } catch (e) { /* locked on Windows */ }
+    process.exit(fail ? 1 : 0);
+  }
+
   console.log('Shop page (cards, wishlist, side cart, search, login popup)');
   await go(`${BASE}/?page_id=${UI}`);
   await shot('desktop-shop');

@@ -217,6 +217,20 @@ add_action( 'wp_loaded', function () {
 	if ( null === WC()->cart ) {
 		wc_load_cart();
 	}
+	// Faster Buy Now (3.37.0): the button opens the checkout itself with ?kk_buy_now=. The product goes into the cart
+	// here and the checkout page renders in the same request: one server round trip instead of two.
+	$fast = kk_buy_now_is_fast_request();
+	if ( $fast && ! $variation_id ) {
+		$res = kk_quick_add( $product_id, $quantity, true ); // simple products, or a variable product's default variation
+		if ( is_wp_error( $res ) ) {
+			wc_add_notice( $res->get_error_message(), 'error' );
+			wp_safe_redirect( get_permalink( $product_id ) );
+			exit;
+		}
+		wc_clear_notices();
+		kk_buy_now_clean_address();
+		return;
+	}
 	if ( kk_opt( 'buynow_clear_cart' ) ) {
 		WC()->cart->empty_cart();
 	}
@@ -243,9 +257,45 @@ add_action( 'wp_loaded', function () {
 		}
 	}
 	wc_clear_notices();
+	if ( $fast ) {
+		kk_buy_now_clean_address();
+		return;
+	}
 	wp_safe_redirect( wc_get_checkout_url() );
 	exit;
 }, 15 );
+
+/** Is this a GET request for the checkout page itself (Faster Buy Now)? Checked by path: is_checkout() is not known yet. */
+function kk_buy_now_is_fast_request() {
+	if ( ! kk_opt( 'buynow_fast' ) ) {
+		return false;
+	}
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
+	if ( 'GET' !== $method ) {
+		return false;
+	}
+	$uri   = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
+	$url   = wc_get_checkout_url();
+	$path  = (string) wp_parse_url( $url, PHP_URL_PATH );
+	$query = array();
+	wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+	if ( untrailingslashit( $uri ) !== untrailingslashit( $path ) ) {
+		return false;
+	}
+	if ( ! empty( $query['page_id'] ) ) { // plain permalinks: /?page_id=N
+		return isset( $_GET['page_id'] ) && absint( $query['page_id'] ) === absint( wp_unslash( $_GET['page_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	}
+	return '' !== untrailingslashit( $path ) && untrailingslashit( $path ) !== untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
+}
+
+/** Faster Buy Now: show the plain checkout address in the address bar (a reload then just shows the checkout). */
+function kk_buy_now_clean_address() {
+	nocache_headers();
+	header( 'X-Robots-Tag: noindex', true );
+	add_action( 'wp_head', function () {
+		echo "<script>try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}</script>\n";
+	}, 1 );
+}
 
 // Theme loops when the Kenakata card is off: add Buy Now next to Add to cart.
 if ( kk_opt( 'buynow_loop' ) && ! kk_opt( 'card_enable' ) ) {

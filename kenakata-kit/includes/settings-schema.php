@@ -153,6 +153,7 @@ function kk_fields() {
 		'buynow_loop'          => kk_f( 'buynow', 'toggle', __( 'Show on product cards', 'kenakata-kit' ), __( 'Choose which buttons show, and how, in the "Product cards" tab.', 'kenakata-kit' ) ),
 		'buynow_single'        => kk_f( 'buynow', 'toggle', __( 'Show on product pages', 'kenakata-kit' ), __( 'Next to Add to cart. Works with quantity and variations.', 'kenakata-kit' ) ),
 		'buynow_clear_cart'    => kk_f( 'buynow', 'toggle', __( 'Buy only this product', 'kenakata-kit' ), __( 'When on, Buy Now empties the cart first.', 'kenakata-kit' ) ),
+		'buynow_fast'          => kk_f( 'buynow', 'toggle', __( 'Faster Buy Now', 'kenakata-kit' ), __( 'Buy Now opens the checkout page directly and adds the product on the way, so the customer waits for one page instead of two (usually 1–2 seconds faster). Turn it off if a checkout or payment plugin behaves strangely.', 'kenakata-kit' ) ),
 
 		/* ---------------- Checkout ---------------- */
 		'co_enable'            => kk_f( 'checkout', 'toggle', __( 'Enable simple checkout', 'kenakata-kit' ), __( 'Shows the fields below instead of the long WooCommerce form. Turn off to get the original WooCommerce form back.', 'kenakata-kit' ) ),

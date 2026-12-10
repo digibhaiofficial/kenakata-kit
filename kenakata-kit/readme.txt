@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 3.36.1
+Stable tag: 3.37.0
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,9 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.37.0 =
+* New: Buy Now → Faster Buy Now (off by default). Buy Now opens the checkout page directly and the product is added to the cart on the way, so the customer waits for one page instead of two (an add-to-cart request, then the checkout). Works on product cards, the product page (quantity and chosen options), the sticky bar and the Buy Now widget. A variable product whose options are not chosen yet keeps the normal behaviour.
+
 = 3.36.1 =
 * Fixed: old (struck-through) prices on product cards could be faded by WooCommerce's own style on some pages, making them hard to read. They now always show at full strength in the muted colour.
 * New: Design → Underline links in text (off by default). Links inside product descriptions, blog posts and other text get an underline, so they do not rely on colour alone (an accessibility check in PageSpeed).

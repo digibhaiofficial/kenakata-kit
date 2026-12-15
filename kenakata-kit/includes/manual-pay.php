@@ -217,8 +217,12 @@ add_action( 'wc_ajax_kk_mp_upload', function () {
 	if ( empty( $check['ext'] ) || false === $info || ! in_array( $info['mime'] ?? '', $mimes, true ) ) {
 		wp_send_json( array( 'error' => __( 'Please choose a JPG, PNG or WebP picture.', 'kenakata-kit' ) ), 400 );
 	}
+	// 3.38.1: the extension comes from the picture itself, never from the customer's file name. Names like IMG_0012.JPG,
+	// photo.jpeg or Screenshot.PNG were kept as .JPG/.jpeg/.PNG and then not found again (kk_mp_tmp_file looks for
+	// jpg/png/webp), so the screenshot was lost although the customer saw a tick.
+	$exts  = array( 'image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp' );
 	$token = wp_generate_password( 32, false, false );
-	$dest  = kk_mp_private_dir() . '/tmp-' . $token . '.' . $check['ext'];
+	$dest  = kk_mp_private_dir() . '/tmp-' . $token . '.' . $exts[ $info['mime'] ];
 	if ( ! @move_uploaded_file( $f['tmp_name'], $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		wp_send_json( array( 'error' => __( 'The picture could not be uploaded. Please try again.', 'kenakata-kit' ) ), 500 );
 	}

@@ -375,7 +375,8 @@ curl -s -o /dev/null -b /tmp/c3 -c /tmp/c3 -X POST -d "product_id=$PID&quantity=
 curl -sL -o /tmp/body -b /tmp/c3 -c /tmp/c3 "$URL/?page_id=$(wpc option get woocommerce_checkout_page_id)"
 CN=$(grep -oP 'name="woocommerce-process-checkout-nonce" value="\K[^"]+' /tmp/body | head -1)
 check "checkout shows bKash / Nagad with numbers, Send Money / Payment, advance amount" 'grep -q "payment_method_kk_mobile_pay" /tmp/body && grep -q "01728366779" /tmp/body && grep -q "Send Money" /tmp/body && grep -q "&quot;Payment&quot;\|\"Payment\"" /tmp/body && grep -q "kk-mp__amount" /tmp/body && grep -q "manual-pay" /tmp/body && clean /tmp/body'
-curl -s -o /tmp/body -b /tmp/c3 -F "shot=@$REPO/dev/ci/shot.png;type=image/png" "$URL/?wc-ajax=kk_mp_upload"
+# 3.38.1: an upper-case file name (as phones make them) must still end up on the order (checked below: "shot")
+curl -s -o /tmp/body -b /tmp/c3 -F "shot=@$REPO/dev/ci/shot.png;type=image/png;filename=Payment.PNG" "$URL/?wc-ajax=kk_mp_upload"
 TOK=$(grep -oP '"token":"\K[A-Za-z0-9]+' /tmp/body)
 check "screenshot upload gives a token" '[ ${#TOK} = 32 ]'
 printf '<?php echo 1;' > /tmp/evil.png

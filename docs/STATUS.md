@@ -1,6 +1,6 @@
 # Kenakata Kit — project status (read this first)
 
-Last updated: 15 Dec 2026 · current version **3.38.0** (changes since 3.30: section 8; every version: `kenakata-kit/readme.txt`).
+Last updated: 15 Dec 2026 · current version **3.38.1** (changes since 3.30: section 8; every version: `kenakata-kit/readme.txt`).
 **Pause:** the owner stops all work on 16 Dec 2026 for 2–3 months or longer. To resume: this file, then `../CLAUDE.md`, then run the tests in section 3 before changing anything.
 Owner: DigiBhai.com (talks Bengali; is not a programmer). Kenakata Kit is a stand-alone product sold to any
 Bangladeshi WooCommerce shop; it belongs to no particular website. Docs index: `README.md` in this folder.
@@ -8,7 +8,7 @@ Bangladeshi WooCommerce shop; it belongs to no particular website. Docs index: `
 ## 0. Resume here (after the pause)
 1. Read this file, then `../CLAUDE.md`. The day-by-day log of the last work day is on the owner's PC:
    `D:\kenakata-kit\docs-handover\` and `D:\kenakata-kit\Final-Report-2026-12\` (neither is in git).
-2. State on 15 Dec 2026: 3.38.0 is released and runs on the owner's live shops. No known bug. Nothing half-done.
+2. State on 15 Dec 2026: 3.38.1 is released and runs on the owner's live shops. No known bug. Nothing half-done.
 3. First checks: `git pull`; compare WordPress, WooCommerce and Elementor versions with "Tested up to" in `readme.txt`;
    run the three tests of section 3 (`node dev/lint.js`, `dev/ci/smoke.sh`, `node dev/e2e-dashboard.js`) before any change.
 4. Then look at the open items (section 6) and ask the owner what he wants next (roadmap: section 7).
@@ -116,6 +116,7 @@ The older detailed research (market comparison, plugin removal plan): Claude art
 | 3.36.0–3.36.1 | Elementor header keeps its widgets after a plugin update; white logo visible on the store dashboard; old prices at full strength; "Underline links in text" (off by default) |
 | 3.37.0 | "Faster Buy Now" (off by default): checkout opens directly and adds the product, one request instead of two |
 | 3.38.0 | Spinner on buttons that wait for the server |
+| 3.38.1 | Fix: bKash/Nagad payment screenshots named .JPG, .jpeg or .PNG are kept with the order again |
 
 Not released yet (no version bump needed, goes out with the next version): readme "Tested up to: 7.2", the smoke-test theme
 fix above, and these documents (settings reference regenerated from the 3.38.0 code, features list completed).

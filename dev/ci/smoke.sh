@@ -11,7 +11,9 @@ PASSES=0
 ok()   { PASSES=$((PASSES+1)); echo "  ✓ $1"; }
 bad()  { FAILS=$((FAILS+1));  echo "  ✗ $1"; }
 check(){ if eval "$2"; then ok "$1"; else bad "$1"; fi; }
-wpc()  { wp --path="$WP" --allow-root "$@"; }
+# --context=cli: WP-CLI 3.0 loads the admin for plugin commands by default ("auto"); a redirect on admin_init (WooCommerce
+# after activation) then ends the command and the rest of the test runs without Kenakata Kit (CI red since 10 Dec 2026).
+wpc()  { wp --path="$WP" --allow-root --context=cli "$@"; }
 
 echo "== Install WordPress ${WP_VERSION:-latest} + WooCommerce ${WC_VERSION:-latest}"
 # Local mode (no MySQL, no wordpress.org): LOCAL_WP=<WordPress folder> LOCAL_WC_ZIP=<woocommerce.zip>

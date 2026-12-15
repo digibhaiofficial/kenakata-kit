@@ -243,7 +243,7 @@ add_filter( 'body_class', function ( $classes ) {
 } );
 
 /** The bar markup (also used by the admin preview). */
-function kk_bbar_render( array $items = null, array $opts = array() ) {
+function kk_bbar_render( ?array $items = null, array $opts = array() ) { // ?array: PHP 8.4 deprecates an implicitly nullable parameter
 	$items    = null === $items ? kk_bbar_items() : $items;
 	$style    = isset( $opts['style'] ) ? $opts['style'] : kk_opt( 'bbar_style' );
 	$featured = isset( $opts['featured'] ) ? $opts['featured'] : kk_opt( 'bbar_featured' );

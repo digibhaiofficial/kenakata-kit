@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 3.38.1
+Stable tag: 3.38.2
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,10 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.38.2 =
+* Ready for newer PHP: the bottom bar no longer uses a parameter form that PHP 8.4 marks as deprecated (no notice in debug logs on PHP 8.4 and later).
+* Checked with WordPress 7.2, WooCommerce 11.3 and Elementor 4.4 ("tested up to" updated, so WooCommerce no longer warns that the plugin is untested).
+
 = 3.38.1 =
 * Fixed: bKash / Nagad / Rocket by hand: a payment screenshot whose file name ended in capital letters or .jpeg (for example IMG_0012.JPG from an iPhone, photo.jpeg, Screenshot.PNG) showed a tick at checkout but was not attached to the order; when the screenshot was required, checkout then asked for it again. The file type is now taken from the picture itself.
 

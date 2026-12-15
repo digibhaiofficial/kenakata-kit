@@ -27,7 +27,7 @@ kenakata-kit/                 ← this project folder (open it in Claude Code)
 │  ├─ lint.js                 syntax check of all PHP (php-parser) + JS (node --check)
 │  ├─ calls.js                lists external functions/methods used by given PHP files (to verify they exist)
 │  ├─ mock-server.js          fake WordPress for the dashboard (sample data, XSS probes, ?lang=bn, ?manager=1, ?badnonce=1)
-│  ├─ e2e-dashboard.js        clicks through the whole dashboard in headless Edge/Chrome, 48 checks, screenshots
+│  ├─ e2e-dashboard.js        clicks through the whole dashboard in headless Edge/Chrome, 70 checks, screenshots
 │  ├─ shots-dashboard.js      screenshots of every dashboard screen, desktop + phone, optional Bengali
 │  ├─ build-zip.py            builds dist/kenakata-kit-<version>.zip (forward-slash paths, kenakata-kit/ root)
 │  ├─ i18n/                   i18n-build.js + Bengali dictionaries ([bengali, english] pairs)

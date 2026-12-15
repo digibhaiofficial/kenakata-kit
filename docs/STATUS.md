@@ -1,8 +1,21 @@
 # Kenakata Kit — project status (read this first)
 
-Last updated: 30 Nov 2026 · current version **3.32.3** (phone tap areas; 3.32.2: widget count text; 3.32.1: update-list fix; 3.32.0: editor styles fix, theme-proof buttons, smaller main stylesheet, see `kenakata-kit/readme.txt`).
+Last updated: 15 Dec 2026 · current version **3.38.0** (changes since 3.30: section 8; every version: `kenakata-kit/readme.txt`).
+**Pause:** the owner stops all work on 16 Dec 2026 for 2–3 months or longer. To resume: this file, then `../CLAUDE.md`, then run the tests in section 3 before changing anything.
 Owner: DigiBhai.com (talks Bengali; is not a programmer). Kenakata Kit is a stand-alone product sold to any
 Bangladeshi WooCommerce shop; it belongs to no particular website. Docs index: `README.md` in this folder.
+
+## 0. Resume here (after the pause)
+1. Read this file, then `../CLAUDE.md`. The day-by-day log of the last work day is on the owner's PC:
+   `D:\kenakata-kit\docs-handover\` and `D:\kenakata-kit\Final-Report-2026-12\` (neither is in git).
+2. State on 15 Dec 2026: 3.38.0 is released and runs on the owner's live shops. No known bug. Nothing half-done.
+3. First checks: `git pull`; compare WordPress, WooCommerce and Elementor versions with "Tested up to" in `readme.txt`;
+   run the three tests of section 3 (`node dev/lint.js`, `dev/ci/smoke.sh`, `node dev/e2e-dashboard.js`) before any change.
+4. Then look at the open items (section 6) and ask the owner what he wants next (roadmap: section 7).
+5. To ship a change: bump the version in both places in `kenakata-kit/kenakata-kit.php`, changelog in `readme.txt`,
+   Bengali texts in `dev/i18n/`, all tests green, `git tag vX.Y.Z`, push (or the owner double-clicks
+   `D:\kenakata-kit\PUSH-TO-GITHUB.bat`), update the owner's shops, check them live without placing an order.
+6. To check a live shop again, ask the owner for access first (section 4).
 
 ## 1. What this is
 A WordPress + WooCommerce plugin for Bangladeshi online shops: "everything for selling and orders" in one
@@ -37,9 +50,18 @@ every version: `kenakata-kit/readme.txt`.
 
 ## 3. How work is done
 - Code rules, tests and the release steps: `../CLAUDE.md` (also valid for other AI agents; `../AGENTS.md` points there).
-- Tests (all pass on 3.32.3, 30 Nov 2026): `node dev/lint.js` → 0 errors ·
-  `dev/ci/smoke.sh` on real WordPress + WooCommerce (SQLite), including the shop browser test `dev/e2e-shop.js` and a
-  size budget → 225 passed, 0 failed (includes all 23 Elementor widgets drawn without Elementor) · `node dev/e2e-dashboard.js` → 70 passed, 0 failed (it can fail a few checks when run right after the smoke test on a busy machine: run it again) · Elementor widgets without Elementor: `dev/elementor-test/` (README there; report `docs/reports/ELEMENTOR-WIDGETS-TEST-2026-11-30.md`). GitHub runs lint + smoke on PHP 7.4 and 8.3 on every push.
+- Tests (all pass on 3.38.0, 15 Dec 2026, WordPress 7.2 + WooCommerce 11.3.2, PHP 8.3): `node dev/lint.js` → 59 PHP + 14 JS
+  files, 0 errors · `dev/ci/smoke.sh` on real WordPress + WooCommerce (SQLite or MySQL), including the shop browser test
+  `dev/e2e-shop.js` and a size budget → 241 passed, 0 failed · `node dev/e2e-dashboard.js` → 70 passed, 0 failed (it can
+  fail a few checks when run right after the smoke test on a busy machine: run it again) · Elementor widgets without
+  Elementor: `dev/elementor-test/` (README there; report `docs/reports/ELEMENTOR-WIDGETS-TEST-2026-11-30.md`). GitHub runs
+  lint + smoke on PHP 7.4 and 8.3 on every push.
+- Running the smoke test without wordpress.org (only GitHub reachable): clone `WordPress/WordPress` (tag) and
+  `WordPress/sqlite-database-integration`, download `woocommerce.zip` from WooCommerce's GitHub releases, then set
+  `LOCAL_WP`, `LOCAL_WC_ZIP` and `LOCAL_SQLITE=<clone>/packages/plugin-sqlite-database-integration`.
+- WordPress 7.2's default theme (Ipsum) uses block style variations, and WordPress's own `block-style-variation-styles`
+  needs `wp-block-library`. So "Block editor styles only where blocks are used" cannot remove that file there: expected,
+  not a bug. The smoke test uses Twenty Twenty-Five for that check.
 - Release = commit + tag → push (by the AI directly when the Claude GitHub App is installed, otherwise the owner
   double-clicks `D:\kenakata-kit\PUSH-TO-GITHUB.bat`) → GitHub builds and signs the zip → shops see "Update
   available" (checked every 6 h, or License → "Check for updates now" (or Dashboard → Updates → Check again)). Details: `RELEASE-AND-UPDATES.md`.
@@ -82,3 +104,18 @@ Still open (small improvements, no new features):
 - Optional SMS gateway module (any Bangladeshi HTTP API) and OTP only for risky orders.
 - Dashboard 2: new-order notifications, PWA, change log, Owner/Manager/Packer roles, create orders from the dashboard.
 The older detailed research (market comparison, plugin removal plan): Claude artifact "Kenakata Kit: মাস্টার প্লান".
+
+## 8. What changed in 3.31–3.38
+| Version | Main changes |
+|---|---|
+| 3.31.0 | Elementor widgets reviewed on computer, tablet and phone; editor previews look like the live page; bigger tap areas |
+| 3.32.0–3.32.3 | Editor styles fixed, buttons keep their shape under any theme, main stylesheet 36 → 31 KB, update-list fix, phone tap areas |
+| 3.33.0 | New widget "Menu (desktop + mobile)"; Google-Extended moved to the AI answer engines switch; robots.txt clean-up |
+| 3.34.0 | Table of contents for long product descriptions and posts (off by default) |
+| 3.35.0 | Sale badge follows the badge colours; "Keep text readable" (off by default); contrast warning in settings |
+| 3.36.0–3.36.1 | Elementor header keeps its widgets after a plugin update; white logo visible on the store dashboard; old prices at full strength; "Underline links in text" (off by default) |
+| 3.37.0 | "Faster Buy Now" (off by default): checkout opens directly and adds the product, one request instead of two |
+| 3.38.0 | Spinner on buttons that wait for the server |
+
+Not released yet (no version bump needed, goes out with the next version): readme "Tested up to: 7.2", the smoke-test theme
+fix above, and these documents (settings reference regenerated from the 3.38.0 code, features list completed).

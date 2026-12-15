@@ -1,7 +1,7 @@
 # Kenakata Kit
 
 WooCommerce toolkit for Bangladeshi online shops, by [DigiBhai.com](https://digibhai.com/).
-English + বাংলা. Works with any theme; 15+ Elementor widgets.
+English + বাংলা. Works with any theme; 23 Elementor widgets.
 
 ## ডাউনলোড ও ইনস্টল
 1. **[Releases](../../releases/latest)** পাতা থেকে `kenakata-kit-<version>.zip` নামান। সবুজ "Code → Download ZIP" বোতামটা ব্যবহার করবেন না।

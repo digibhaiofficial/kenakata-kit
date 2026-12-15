@@ -8,7 +8,7 @@ tab are listed in [SETTINGS-REFERENCE.md](SETTINGS-REFERENCE.md). **Pro** = need
 ## Selling
 | Feature | What it does for the shop | Tab | Code |
 |---|---|---|---|
-| Buy Now | A button next to Add to cart that goes straight to checkout with that product | Buy Now Button | `includes/buy-now.php` |
+| Buy Now | A button next to Add to cart that goes straight to checkout with that product. Optional "Faster Buy Now" (3.37, off by default): the checkout opens directly and adds the product on the way, one request instead of two | Buy Now Button | `includes/buy-now.php` |
 | Simple checkout | Short Bangladeshi checkout: name, 11-digit phone, address, delivery area (inside / outside Dhaka) with its own charge; optional district → thana lists (64 districts, 572 thanas) | Checkout | `includes/checkout.php`, `includes/data/bd-thanas.php` |
 | Free-delivery bar | "Buy ৳X more for free delivery" in cart and checkout | Checkout | `includes/free-delivery.php` |
 | Thank-you page | Own order-confirmation page with order details | Thank-you page | `includes/orders.php` |
@@ -55,8 +55,8 @@ stock, categories and brands, customers, sales report. Code: `includes/store-das
 | Questions & answers | "Questions" tab on product pages | Questions & answers | `includes/qa.php` |
 | Wishlist | ♡ button, wishlist page, count | Wishlist | `includes/wishlist.php` |
 | Live search | Results with image and price while typing; names first, then SKU | Live Search | `includes/search.php` |
-| Colours & design | Brand colours, font, sizes for all Kenakata parts | Colours & design | `includes/assets.php` |
-| Elementor widgets | 20+ widgets in the "Kenakata Kit" category | Elementor widgets | `includes/elementor/` |
+| Colours & design | Brand colours, font, sizes for all Kenakata parts; "Keep text readable" (darkens colours that are too light) and "Underline links in text", both off by default; contrast warning in the settings | Colours & design | `includes/assets.php` |
+| Elementor widgets | 23 widgets in the "Kenakata Kit" category, incl. "Menu (desktop + mobile)" (3.33) | Elementor widgets | `includes/elementor/` |
 
 ## Customers
 Login popup with phone or email, My Account page, floating WhatsApp / call buttons — tabs Login popup and
@@ -69,6 +69,7 @@ WhatsApp & call; code `includes/account.php`, `includes/my-account.php`, `includ
 | Speed & health | Load WooCommerce files only on shop pages, block-editor styles only where used, bot and AI-crawler control (robots.txt), checks with links to fix | Speed & health | `includes/speed.php` |
 | Cron health | Warns when WordPress scheduled jobs stop running | Speed & health | `includes/cron-health.php` |
 | SEO & Google | Delivery charge/time and return policy in the product data (Rank Math or WooCommerce schema); "How much does it cost?" answer with live price `[kk_price_faq]` | SEO & Google | `includes/seo-extras.php` |
+| Table of contents | Linked list of headings on top of long product descriptions and posts; built when the page is shown, nothing is written into the products (3.34) | SEO & Google | `includes/toc.php` |
 | Export / import | All settings as one .json file | Tools | `includes/admin.php` |
 | Updates | Signed updates from GitHub releases, shown in Dashboard → Updates | — | `includes/updater.php` |
 | Bengali / English | Full Bengali translation; the user guide is Bengali | — | `languages/`, `docs/index.html` |

@@ -33,6 +33,7 @@ Admin: left menu **Kenakata Kit**. Labels are the English source; the shop owner
 | `mnav_enable` | Bottom Bar | mobile | An app-like menu at the bottom on phones. |
 | `seo_schema_enable` | Delivery & returns for Google | seo | Delivery charge, time and return policy in the product data. |
 | `seo_pricefaq_enable` | Price answer | seo | "How much does it cost?" with the live price on product pages. |
+| `seo_toc_enable` | Table of contents | seo | Linked list of headings on long descriptions. |
 | `sec_hide_users` | Hide user names | security | Lowers hacking risk. |
 | `sec_force_https` | Always https | security | Redirects http to https. |
 
@@ -63,7 +64,7 @@ Colours, font, button and form field sizes for the whole plugin. Changes here ap
 | `h_colors` | heading | Colour | Buttons, links, badges, checkout, search and popup all use these colours. |
 | `use_elementor_colors` | toggle | Use Elementor Global Colors | When on, the Primary, Accent and Text colours from Elementor Site Settings are used instead of the colours below, so the whole site stays consistent. |
 | `auto_contrast` | toggle | Keep text readable | When a colour is too light for the text on it, a slightly darker shade of the same colour is used: the discount badge, the text on the WhatsApp button, and links or brand names in the primary colour. Colours that are already easy to read stay as they are. |
-| `underline_links` | toggle | Underline links in text | Links inside product descriptions, blog posts and other text are underlined, so readers can tell them apart from normal text without relying on colour. Buttons and menus stay as they are. |
+| `underline_links` | toggle | Underline links in text | Links inside product descriptions, blog posts and other text are underlined, so readers (and Google's accessibility check) can tell them apart from normal text without relying on colour. Buttons and menus stay as they are. |
 | `color_primary` | color | Primary colour | Add to cart button, links, selected delivery area. |
 | `color_primary_hover` | color | Primary colour: hover |  |
 | `color_accent` | color | Accent colour | Buy Now button. Use a dark enough colour for white text. |
@@ -642,6 +643,13 @@ Extra product information for Google and AI search: delivery charges and the ret
 | `seo_pricefaq_tag` | select | Question heading |  |
 | `seo_pricefaq_title` | text | Question | {name} = product name. |
 | `seo_pricefaq_text` | textarea | Answer | One paragraph per line. {name} = product, {price} = current price, {stock} = in stock or not, {site} = shop name, {delivery} = delivery charges from WooCommerce shipping. Write only what is true for your shop. |
+| `h_seo_toc` | heading | Table of contents | A short linked list of the headings at the top of long descriptions, so readers jump to "How to use" or "Side effects". Built from the headings already in the text; nothing is written into your products. Rank Math then counts it as a table of contents. |
+| `seo_toc_enable` | toggle | Add a table of contents |  |
+| `seo_toc_where` | select | Where |  |
+| `seo_toc_levels` | select | Headings in the list |  |
+| `seo_toc_min` | number | Only when the text has at least | headings. Short descriptions stay as they are. |
+| `seo_toc_title` | text | Title |  |
+| `seo_toc_open` | toggle | Show the list open | Off: only the title shows until it is tapped. |
 
 #### Speed & health (`speed`)
 
@@ -658,8 +666,8 @@ Make the site lighter, stop login bots, and see a checkup of speed and security 
 | `h_bots` | heading | Less load from bots | On a busy shop most page views that cannot be served from the cache come from bots. These switches keep useful crawlers (Google, Bing, Facebook, WhatsApp) and stop the rest. |
 | `speed_robots_shop` | toggle | Keep crawlers off search, sort and filter pages | Adds rules to robots.txt so search engines skip ?s=, ?orderby=, filters, cart, checkout and account pages: endless page combinations that can never be cached. Products, categories and posts stay fully indexed. |
 | `speed_bot_block` | toggle | Block SEO-tool and scraper bots | Ahrefs, Semrush, MJ12, DotBot, PetalBot, Bytespider, Baidu, Yandex and similar get a tiny "Forbidden" answer instead of a full page. They bring no customers in Bangladesh. (If you use Ahrefs or Semrush for your own SEO, leave this off.) |
-| `speed_ai_block` | toggle | Block AI training crawlers | GPTBot, ClaudeBot, CCBot, Google-Extended and Meta download whole shops to train AI models; they send no customers. Normal Google search is not affected. |
-| `speed_ai_search_block` | toggle | Block AI answer engines | ChatGPT search, Perplexity and Claude open a page when someone asks them a question, and show a link to your shop in the answer. Usually best left off (allowed): they bring customers. |
+| `speed_ai_block` | toggle | Block AI training crawlers | GPTBot, ClaudeBot, CCBot and Meta download whole shops to train AI models; they send no customers. Normal Google search and AI answers (ChatGPT search, Claude, Gemini) are not affected. |
+| `speed_ai_search_block` | toggle | Block AI answer engines | ChatGPT search, Perplexity, Claude and Google's Gemini apps (Google-Extended) read your pages to answer questions, and show a link to your shop in the answer. Usually best left off (allowed): they bring customers. Normal Google search is not affected. |
 | `h_turnstile` | heading | Stop bots: Cloudflare Turnstile | A free check from Cloudflare that real people usually do not even notice. Get the two keys at dash.cloudflare.com → Turnstile → Add site (your site does not need to use Cloudflare). |
 | `turnstile_enable` | toggle | Use Cloudflare Turnstile |  |
 | `turnstile_site` | text | Site key |  |
@@ -713,6 +721,7 @@ _No stored fields (information or tools screen)._
 
 | Widget class | Title | File |
 |---|---|---|
+| `KK_EW_Menu` | Menu (desktop + mobile) | includes/elementor/menu.php |
 | `KK_EW_Buy_Now` | Buy Now Button | includes/elementor/misc.php |
 | `KK_EW_Live_Search` | Live Search | includes/elementor/misc.php |
 | `KK_EW_Cart_Icon` | Cart Icon | includes/elementor/misc.php |

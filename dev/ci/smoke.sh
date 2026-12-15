@@ -411,6 +411,11 @@ curl -s -o /dev/null -b /tmp/c4 -c /tmp/c4 -X POST -d "product_id=$PID&quantity=
 check "switched off → not offered at checkout" '! grep -q "payment_method_kk_mobile_pay" /tmp/body && clean /tmp/body'
 
 echo "== 3.16.1: block editor styles only where blocks are used"
+# Not with WordPress 7.2's default theme (Ipsum): it uses block style variations, and WordPress's own
+# "block-style-variation-styles" needs wp-block-library. The plugin dequeues it, WordPress prints it as that
+# dependency, and the page needs it (traced 15 Dec 2026). Twenty Twenty-Five has no such dependency.
+OLD_THEME=$(wpc option get stylesheet)
+wpc theme activate twentytwentyfive >/dev/null 2>&1 || true
 BP=$(wpc post create --post_type=post --post_status=publish --post_title="Block post" --post_content='<!-- wp:paragraph --><p>Hello blocks</p><!-- /wp:paragraph -->' --porcelain)
 wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["speed_block_css"] = 1; kk_update_settings( $s );'
 curl -sL -o /tmp/body "$URL/?page_id=$CARDS"
@@ -422,6 +427,7 @@ curl -sL -o /tmp/body "$URL/?page_id=$CARDS"
 check "also when another plugin adds it back late" '! grep -q "wp-block-library-css" /tmp/body && clean /tmp/body'
 rm -f "$WP/wp-content/mu-plugins/kk-late-blocks.php"
 wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["speed_block_css"] = 0; kk_update_settings( $s );'
+wpc theme activate "$OLD_THEME" >/dev/null 2>&1 || true
 
 echo "== 3.16.2: header cart icon opens the side cart"
 wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["cart_drawer_enable"] = 1; $s["cart_drawer_takeover"] = 1; kk_update_settings( $s );'

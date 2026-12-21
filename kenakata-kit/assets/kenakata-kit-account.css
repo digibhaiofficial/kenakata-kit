@@ -35,7 +35,10 @@
 .kk-account .woocommerce-form-login__rememberme input { width: 18px; height: 18px; margin: 0; accent-color: var(--kk-primary); }
 .kk-account .lost_password { margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--kk-border); text-align: center; font-size: 14px; }
 .kk-account .lost_password a { color: var(--kk-primary-text, var(--kk-primary)); font-weight: 600; }
-.kk-account.is-guest .u-columns.col2-set { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.kk-account.is-guest .u-columns.col2-set { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+/* WooCommerce gives .col2-set clearfix ::before/::after; in a grid they become empty cells (3.38.3). */
+.kk-account.is-guest .u-columns.col2-set::before,
+.kk-account.is-guest .u-columns.col2-set::after { display: none; }
 .kk-account.is-guest .u-columns .u-column1, .kk-account.is-guest .u-columns .u-column2 { float: none; width: auto; }
 
 /* Lost / reset password */

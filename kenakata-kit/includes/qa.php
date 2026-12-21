@@ -151,6 +151,15 @@ add_action( 'rest_api_init', function () {
 			if ( $today >= 5 ) {
 				return $err( __( 'You have sent several questions today. Please call or WhatsApp us instead.', 'kenakata-kit' ) );
 			}
+			// Without an object cache every guard is a row in wp_options: at most 60 questions an hour site-wide,
+			// so a bot farm cannot fill the database (3.38.3). Real shoppers never come near this.
+			if ( ! wp_using_ext_object_cache() ) {
+				$n_hour = (int) get_transient( 'kk_qa_count' );
+				if ( $n_hour >= 60 ) {
+					return $err( __( 'Please wait a minute before sending another question.', 'kenakata-kit' ) );
+				}
+				set_transient( 'kk_qa_count', $n_hour + 1, HOUR_IN_SECONDS );
+			}
 			$id = wp_insert_comment( array(
 				'comment_post_ID'      => $pid,
 				'comment_author'       => $name,

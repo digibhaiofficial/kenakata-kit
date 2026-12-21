@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 3.38.2
+Stable tag: 3.38.3
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,12 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.38.3 =
+* Fixed: on computers, the My account page for logged-out visitors showed an empty space on the left, the Login form on the right and the Register form below it. Login and Register now sit side by side.
+* Fixed: product questions now also have a site-wide hourly limit (like the wishlist), so bots cannot fill the database.
+* Fixed: Faster Buy Now keeps the checkout address on sites with plain permalinks (?page_id=…), so a reload still shows the checkout.
+* Update screen shows "tested up to WordPress 7.2". Automatic tests moved to the newest GitHub runners (Node 24).
+
 = 3.38.2 =
 * Ready for newer PHP: the bottom bar no longer uses a parameter form that PHP 8.4 marks as deprecated (no notice in debug logs on PHP 8.4 and later).
 * Checked with WordPress 7.2, WooCommerce 11.3 and Elementor 4.4 ("tested up to" updated, so WooCommerce no longer warns that the plugin is untested).

@@ -128,7 +128,7 @@ function kk_update_allowed() {
 
 /** WordPress version the release was tested with (the CI runs every release on the newest WordPress). */
 if ( ! defined( 'KK_TESTED_WP' ) ) {
-	define( 'KK_TESTED_WP', '7.1' );
+	define( 'KK_TESTED_WP', '7.2' );
 }
 
 /** Plugin icons for the Updates screens. */

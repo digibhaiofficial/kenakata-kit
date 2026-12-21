@@ -293,7 +293,10 @@ function kk_buy_now_clean_address() {
 	nocache_headers();
 	header( 'X-Robots-Tag: noindex', true );
 	add_action( 'wp_head', function () {
-		echo "<script>try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}</script>\n";
+		// Remove only the Buy Now arguments; keep the rest (?page_id=N on sites with plain permalinks, 3.38.3).
+		echo "<script>try{var u=new URL(location.href),p=u.searchParams;['kk_buy_now','ss_buy_now','quantity','variation_id','product_id','add-to-cart'].forEach(function(k){p.delete(k)});"
+			. "Array.from(p.keys()).forEach(function(k){if(k.indexOf('attribute_')===0)p.delete(k)});"
+			. "history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}</script>\n";
 	}, 1 );
 }
 

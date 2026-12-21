@@ -573,12 +573,17 @@ wpc eval '$s = (array) get_option( "kk_settings", array() ); $s["speed_bot_block
 
 echo "== SEO & Google (product schema delivery/returns, price answer)"
 curl -sL -o /tmp/body "$URL/?p=$PID"
-check "SEO extras off by default: no price block, no shipping data" '! grep -q "kk-price-faq" /tmp/body && ! grep -q "shippingDetails" /tmp/body'
+# WooCommerce 11.4+ puts its own shippingDetails in the Offer; count it so the checks below know (CI 3.38.3).
+WCSHIP=$(grep -o '"shippingDetails"' /tmp/body | wc -l | tr -d ' ')
+echo "  (WooCommerce's own shippingDetails in the page: $WCSHIP)"
+check "SEO extras off by default: no price block, no Kenakata return policy" '! grep -q "kk-price-faq" /tmp/body && ! grep -q "MerchantReturnFiniteReturnWindow" /tmp/body'
 wpc eval '$z = new WC_Shipping_Zone(); $z->set_zone_name( "CI Bangladesh" ); $z->add_location( "BD", "country" ); $z->save(); foreach ( array( array( "Inside Dhaka", 80 ), array( "Outside Dhaka", 150 ) ) as $r ) { $i = $z->add_shipping_method( "flat_rate" ); update_option( "woocommerce_flat_rate_" . $i . "_settings", array( "title" => $r[0], "cost" => $r[1], "tax_status" => "none", "enabled" => "yes" ) ); } $s = (array) get_option( "kk_settings", array() ); $s["seo_schema_enable"] = 1; $s["seo_return_mode"] = "days"; $s["seo_pricefaq_enable"] = 1; kk_update_settings( $s );'
 wpc post update "$PID" --post_content='<p>A cotton saree for daily wear.</p>' >/dev/null
 curl -sL -o /tmp/body "$URL/?p=$PID"
 check "product page: price block shown exactly once, no PHP errors" '[ "$(grep -o "class=\"kk-price-faq\"" /tmp/body | wc -l)" = 1 ] && clean /tmp/body'
-check "product schema has shipping details (80 + 150) and the return policy" 'grep -q "\"shippingDetails\"" /tmp/body && grep -q "\"value\":80" /tmp/body && grep -q "\"value\":150" /tmp/body && grep -q "MerchantReturnFiniteReturnWindow" /tmp/body'
+check "product schema has shipping details (80 + 150, or WooCommerce's own) and the return policy" 'grep -q "\"shippingDetails\"" /tmp/body && grep -q "MerchantReturnFiniteReturnWindow" /tmp/body && { [ "$WCSHIP" != 0 ] || { grep -q "\"value\":80" /tmp/body && grep -q "\"value\":150" /tmp/body; }; }'
+check "shippingDetails not added twice when WooCommerce has its own" '[ "$WCSHIP" = 0 ] || [ "$(grep -o "\"shippingDetails\"" /tmp/body | wc -l | tr -d " ")" = "$WCSHIP" ]'
+grep -o '"shippingDetails".\{0,400\}' /tmp/body | head -c 900; echo
 check "price block shows the live price and the delivery charges" 'grep -o "<div class=\"kk-price-faq\">.*" /tmp/body | grep -q "1,500" && grep -o "<div class=\"kk-price-faq\">.*" /tmp/body | grep -q "Inside Dhaka"'
 code=$(get "$URL/wp-admin/admin.php?page=kenakata-kit&tab=seo")
 check "SEO & Google tab opens, no PHP errors" '[ "$code" = 200 ] && grep -q "seo_schema_enable" /tmp/body && clean /tmp/body'

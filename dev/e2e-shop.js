@@ -16,7 +16,7 @@ const BROWSER = BROWSERS.find((b) => fs.existsSync(b));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let pass = 0;
 let fail = 0;
-function check(name, ok, info) { if (ok) { pass++; console.log('  ✓ ' + name); } else { fail++; console.log('  ✗ ' + name + (info !== undefined ? '  → ' + JSON.stringify(info).slice(0, 300) : '')); } }
+function check(name, ok, info) { if (ok) { pass++; console.log('  ✓ ' + name); } else { fail++; console.log('  ✗ ' + name + (info !== undefined ? '  → ' + JSON.stringify(info).slice(0, 900) : '')); } }
 
 (async () => {
   if (!BASE || !UI || !PID) { console.log('usage: node dev/e2e-shop.js <siteUrl> <uiPageId> <wishlistPageId> <productId> [outDir]'); process.exit(2); }
@@ -65,9 +65,9 @@ function check(name, ok, info) { if (ok) { pass++; console.log('  ✓ ' + name);
     check('card Buy Now lands on the checkout (clean address)', await waitFor(onCheckout, 15000), await ev('return location.href'));
     check('the product is in the order', await waitFor("document.querySelectorAll('.woocommerce-checkout-review-order-table .cart_item').length > 0", 15000));
     await go(`${BASE}/?p=${PID}`);
-    await ev("const q = document.querySelector('form.cart input.qty'); if (q) q.value = 3; document.querySelector('form.cart [name=kk_buy_now]').click(); return 1;");
+    const pre = await ev("const q = document.querySelector('form.cart input.qty'); if (q) q.value = 3; const f = document.querySelector('form.cart'); sessionStorage.removeItem('kkdiag'); window.addEventListener('submit', function (e) { try { sessionStorage.setItem('kkdiag', JSON.stringify({ sub: e.submitter && e.submitter.name, prevented: e.defaultPrevented })); } catch (x) {} }); const info = { valid: f.checkValidity(), qty: q ? q.outerHTML.slice(0, 220) : '-', action: f.getAttribute('action'), method: f.getAttribute('method'), fast: !!(window.kkData && window.kkData.buyFast) }; document.querySelector('form.cart [name=kk_buy_now]').click(); return JSON.stringify(info);");
     await sleep(800); await waitFor("document.readyState === 'complete'", 15000);
-    check('product page Buy Now lands on the checkout (clean address)', await waitFor(onCheckout, 15000), await ev("var n = document.querySelector('.woocommerce-error, .wc-block-components-notice-banner, .woocommerce-notices-wrapper'); return location.href + ' | notice: ' + (n ? n.innerText.trim().slice(0, 200) : '-') + ' | qty field: ' + !!document.querySelector('form.cart input.qty');"));
+    check('product page Buy Now lands on the checkout (clean address)', await waitFor(onCheckout, 15000), pre + ' || ' + await ev("var n = Array.prototype.map.call(document.querySelectorAll('.woocommerce-error, .woocommerce-message, .woocommerce-info, .wc-block-components-notice-banner'), function (x) { return x.innerText.trim().slice(0, 120); }).join(' / '); var nav = performance.getEntriesByType('navigation')[0]; return location.href + ' | notices: ' + (n || '-') + ' | submit: ' + sessionStorage.getItem('kkdiag') + ' | nav: ' + (nav ? nav.type : '-') + ' | ref: ' + document.referrer;"));
     await shot('fast-buy-checkout');
     check('no JavaScript errors from the plugin', errors.length === 0, errors);
     console.log(`\n${pass} passed, ${fail} failed. Screenshots: ${OUT}`);

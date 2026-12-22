@@ -1,6 +1,6 @@
 # Kenakata Kit — project status (read this first)
 
-Last updated: 22 Dec 2026 · current version **3.38.3** (changes since 3.30: section 8; every version: `kenakata-kit/readme.txt`).
+Last updated: 22 Dec 2026 · current version **3.38.4** (changes since 3.30: section 8; every version: `kenakata-kit/readme.txt`).
 **Pause:** the owner stops all work on 16 Dec 2026 for 2–3 months or longer. To resume: this file, then `../CLAUDE.md`, then run the tests in section 3 before changing anything.
 Owner: DigiBhai.com (talks Bengali; is not a programmer). Kenakata Kit is a stand-alone product sold to any
 Bangladeshi WooCommerce shop; it belongs to no particular website. Docs index: `README.md` in this folder.
@@ -8,7 +8,7 @@ Bangladeshi WooCommerce shop; it belongs to no particular website. Docs index: `
 ## 0. Resume here (after the pause)
 1. Read this file, then `../CLAUDE.md`. The day-by-day log of the last work day is on the owner's PC:
    `D:\kenakata-kit\docs-handover\` and `D:\kenakata-kit\Final-Report-2026-12\` (neither is in git).
-2. State on 22 Dec 2026: 3.38.3 is released and runs on the owner's live shops. No known bug on current WooCommerce (one on WooCommerce 8.9: section 6, item 5). Nothing half-done.
+2. State on 22 Dec 2026: 3.38.4 is released and runs on the owner's live shops. No known bug on current WooCommerce (one on WooCommerce 8.9: section 6, item 5). Nothing half-done.
 3. First checks: `git pull`; compare WordPress, WooCommerce and Elementor versions with "Tested up to" in `readme.txt`;
    run the three tests of section 3 (`node dev/lint.js`, `dev/ci/smoke.sh`, `node dev/e2e-dashboard.js`) before any change.
 4. Then look at the open items (section 6) and ask the owner what he wants next (roadmap: section 7).
@@ -96,10 +96,8 @@ Still open (small improvements, no new features):
 3. Cart page "Proceed to checkout" button follows the theme/WooCommerce colour, not the plugin's primary colour —
    owner to decide.
 4. Store dashboard cannot yet create orders, refunds or coupons (counts as a new feature: discuss first).
-5. CI (15 Dec 2026): PHP 8.3 + latest WordPress/WooCommerce 241 passed, 0 failed. PHP 7.4 + WP 6.4 + WooCommerce 8.9.3: 240 passed, 1 failed:
-   "Faster Buy Now: product page Buy Now lands on the checkout" stays on the product page (card Buy Now works). Faster Buy Now
-   is off by default and the owner's shops run WooCommerce 11.3, where it passes. Look at this first when work resumes
-   (reproduce with WC_VERSION=8.9.3). (The plain-permalink clean-address bug was fixed in 3.38.3.)
+5. CI (22 Dec 2026, 3.38.4): both jobs (PHP 8.3 + latest WordPress/WooCommerce 11.4, and PHP 7.4 + WP 6.4 + WooCommerce 8.9.3)
+   pass. The old WooCommerce 8.9 failure (product page Faster Buy Now) was the block regex fixed in 3.38.4.
 
 ## 7. Roadmap (not started — discuss with the owner before building)
 - Marketing: Meta Pixel + Conversions API, GA4, GTM, TikTok; one light product feed for Google and Facebook
@@ -123,6 +121,7 @@ The older detailed research (market comparison, plugin removal plan): Claude art
 | 3.38.1 | Fix: bKash/Nagad payment screenshots named .JPG, .jpeg or .PNG are kept with the order again |
 | 3.38.2 | PHP 8.4 ready (no deprecated parameter form); tested up to WooCommerce 11.3 and Elementor 4.4. CI green again on the latest WordPress (WP-CLI 3.0 needs `--context=cli`) |
 | 3.38.3 | My account (logged out, desktop): WooCommerce clearfix pseudo-elements no longer become empty grid cells; Q&A site-wide hourly cap (60); Faster Buy Now clean address keeps ?page_id; tested up to WP 7.2; GitHub Actions checkout/setup-node v5 (Node 24) |
+| 3.38.4 | Product page Buy Now button kept inside WooCommerce 8.x's "Add to Cart with Options" block (block themes): the block's regex replaced every `<button type="submit"`; ours now has `name` first. CI green on WooCommerce 8.9 too |
 
 Not released yet (no version bump needed, goes out with the next version): readme "Tested up to: 7.2", the smoke-test theme
 fix above, and these documents (settings reference regenerated from the 3.38.0 code, features list completed).

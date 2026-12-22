@@ -4,7 +4,7 @@ Plugin URI: https://digibhai.com/
 Requires at least: 6.3
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 3.38.3
+Stable tag: 3.38.4
 License: GPLv2 or later
 
 Everything a Bangladeshi WooCommerce store usually needs. Settings: left admin menu → Kenakata Kit.
@@ -30,6 +30,9 @@ Full guide (Bengali): Kenakata Kit → Full guide (docs/index.html).
 Older [ss_…] shortcodes keep working. Options: see the guide or Kenakata Kit → Shortcodes.
 
 == Changelog ==
+= 3.38.4 =
+* Fixed: with a block theme (for example Twenty Twenty-Four) and WooCommerce 8.x, the Buy Now button on the product page was missing, because WooCommerce's "Add to Cart with Options" block replaced it. It now shows next to Add to cart.
+
 = 3.38.3 =
 * Fixed: on computers, the My account page for logged-out visitors showed an empty space on the left, the Login form on the right and the Register form below it. Login and Register now sit side by side.
 * Fixed: product questions now also have a site-wide hourly limit (like the wishlist), so bots cannot fill the database.

@@ -329,7 +329,9 @@ if ( kk_opt( 'buynow_single' ) ) {
 		if ( ! $product || ! $product->is_purchasable() || ! $product->is_in_stock() || ! ( $product->is_type( 'simple' ) || $product->is_type( 'variable' ) ) ) {
 			return;
 		}
-		printf( '<button type="submit" name="kk_buy_now" value="%1$d" class="button alt kk-buy-now kk-buy-now--single">%2$s</button>', absint( $product->get_id() ), esc_html( kk_opt( 'buynow_text' ) ) );
+		// name before type: WooCommerce's "Add to Cart with Options" block (block themes, WooCommerce 8.x) looks for
+		// '<button type="submit"' with a regex and replaced every match with its own button, so Buy Now vanished (3.38.4).
+		printf( '<button name="kk_buy_now" type="submit" value="%1$d" class="button alt kk-buy-now kk-buy-now--single">%2$s</button>', absint( $product->get_id() ), esc_html( kk_opt( 'buynow_text' ) ) );
 	} );
 }
 

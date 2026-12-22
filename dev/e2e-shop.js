@@ -67,7 +67,7 @@ function check(name, ok, info) { if (ok) { pass++; console.log('  ✓ ' + name);
     await go(`${BASE}/?p=${PID}`);
     await ev("const q = document.querySelector('form.cart input.qty'); if (q) q.value = 3; document.querySelector('form.cart [name=kk_buy_now]').click(); return 1;");
     await sleep(800); await waitFor("document.readyState === 'complete'", 15000);
-    check('product page Buy Now lands on the checkout (clean address)', await waitFor(onCheckout, 15000), await ev('return location.href'));
+    check('product page Buy Now lands on the checkout (clean address)', await waitFor(onCheckout, 15000), await ev("var n = document.querySelector('.woocommerce-error, .wc-block-components-notice-banner, .woocommerce-notices-wrapper'); return location.href + ' | notice: ' + (n ? n.innerText.trim().slice(0, 200) : '-') + ' | qty field: ' + !!document.querySelector('form.cart input.qty');"));
     await shot('fast-buy-checkout');
     check('no JavaScript errors from the plugin', errors.length === 0, errors);
     console.log(`\n${pass} passed, ${fail} failed. Screenshots: ${OUT}`);
